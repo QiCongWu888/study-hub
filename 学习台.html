@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>心理学学习台</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#1f2937; --navy:#1f3864; --blue:#1f4e79; --gray:#6b7280;
+          --line:#d7dee8; --bg:#f5f7fa; --gold:#c9a227; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.75; }
+  header { background:var(--navy); color:#fff; padding:22px 28px; }
+  header h1 { margin:0 0 6px; font-size:22px; letter-spacing:1px; }
+  header p { margin:0; color:#c7d4e8; font-size:13px; }
+  .bar { height:8px; background:#0f2447; border-radius:4px; margin-top:12px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:var(--gold); transition:width .3s; }
+  nav { display:flex; gap:0; background:#fff; border-bottom:1px solid var(--line);
+        position:sticky; top:0; z-index:9; flex-wrap:wrap; }
+  nav button { border:0; background:none; padding:13px 18px; font-size:14px; cursor:pointer;
+               color:var(--gray); border-bottom:3px solid transparent; font-family:inherit; }
+  nav button.on { color:var(--blue); border-bottom-color:var(--blue); font-weight:700; }
+  main { max-width:1000px; margin:0 auto; padding:24px 20px 60px; }
+  section { display:none; } section.on { display:block; }
+  h2 { font-size:17px; color:var(--blue); margin:6px 0 12px;
+       padding-bottom:6px; border-bottom:2px solid var(--navy); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px;
+          padding:16px 18px; margin-bottom:14px; }
+  .today { border-left:5px solid var(--gold); }
+  .today .hint { color:var(--gray); font-size:12.5px; }
+  .row { display:flex; gap:10px; align-items:flex-start; padding:7px 0;
+         border-bottom:1px dashed #e8edf4; }
+  .row:last-child { border-bottom:0; }
+  .row input { margin-top:6px; width:17px; height:17px; accent-color:var(--blue); }
+  .row label { flex:1; cursor:pointer; }
+  .tag { display:inline-block; font-size:11.5px; color:#fff; background:var(--blue);
+         border-radius:3px; padding:1px 7px; margin-right:6px; }
+  .tag.g { background:var(--gold); }
+  table { width:100%; border-collapse:collapse; font-size:13px; background:#fff; }
+  th,td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  th { background:var(--blue); color:#fff; font-weight:600; }
+  tbody tr:nth-child(even) { background:#f8fafc; }
+  tbody tr.done td { color:#94a3b8; text-decoration:line-through; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ul.links { list-style:none; margin:0; padding:0; }
+  ul.links li { padding:6px 0; border-bottom:1px dashed #e8edf4; font-size:13.5px; }
+  ul.links li:last-child { border-bottom:0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+  .kv { font-size:13px; color:var(--gray); }
+  .stamp { font-size:12px; color:var(--gray); margin-top:10px; }
+  @media print { nav{display:none} section{display:block!important} header{color:#000;background:#fff} }
+  .scroll { overflow-x:auto; }
+  @media (max-width: 700px) {
+    main { padding:16px 12px 50px; }
+    table { font-size:11.5px; min-width:620px; }
+    th,td { padding:5px 6px; }
+    header h1 { font-size:18px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>心理学学习台 · 从「爱看人」到「能交付」</h1>
+  <p>12 周 · 每天 25 分钟 · 书 + 课 + 一个动作 + 一条记录 &nbsp;|&nbsp; 进度保存在本机浏览器</p>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+<nav>
+  <button class="on" data-t="today">今日</button>
+  <button data-t="plan">12 周清单</button>
+  <button data-t="topics">12 篇选题</button>
+  <button data-t="res">资源库</button>
+  <button data-t="lad">能力阶梯</button>
+  <button data-t="job">面试话术</button>
+  <button data-t="pub">发布与投稿</button>
+  <button data-t="book">书单</button>
+</nav>
+<main>
+  <section id="today" class="on">
+    <h2>今天的任务</h2>
+    <div class="card today" id="todayCard"></div>
+    <div class="card">
+      <h2 style="border:0;margin:0 0 8px;font-size:15px">每天两块时间，分开做</h2>
+      <div class="row"><input type="checkbox" id="d2"><label for="d2"><b>📱 手机 10 分钟</b> —— 通勤、课间、排队时看，不用坐下</label></div>
+      <div class="row"><input type="checkbox" id="d1"><label for="d1"><b>💻 书桌 20–30 分钟</b> —— 读书 + 记录，要动笔</label></div>
+      <div class="row"><input type="checkbox" id="d3"><label for="d3"><b>🎯 一个动作</b> —— 见今日卡片</label></div>
+      <div class="row"><input type="checkbox" id="d4"><label for="d4"><b>🗒 一条记录</b> —— 情境 / 原话 / 我的推断，三栏各一句</label></div>
+      <p class="stamp" id="stamp"></p>
+    </div>
+  </section>
+
+  <section id="plan">
+    <h2>12 周 · 84 天清单</h2>
+    <div class="card" style="padding:10px 12px">
+      <span class="kv">勾选会保存在本机。周六那行是「本周产出」，写完 800 字发出去再打勾。</span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="scroll"><table id="tbl"><thead><tr>
+        <th style="width:34px"></th><th style="width:80px">日期</th><th style="width:44px">周</th>
+        <th style="width:200px">📱 手机 10 分</th><th style="width:210px">💻 书桌 20–30 分</th>
+        <th style="width:200px">🎯 动作</th><th style="width:170px">产出 / 工具</th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <h2>12 篇选题：周六坐下就能写</h2>
+    <div class="card" style="padding:10px 12px">
+      <span class="kv">每周只配一个标题、一句观点、一个素材来源、一句开头。坐下之前不用想写什么，坐下之后只做一件事：把素材写成 800–1200 字。</span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table><thead><tr><th style="width:44px">周</th><th style="width:200px">标题</th><th style="width:230px">核心观点（一句）</th><th style="width:210px">素材从哪来</th><th>开头第一句</th></tr></thead><tbody><tr><td><b>W1</b></td><td><b>《我为什么会记错一个人的话》</b></td><td>记忆不是录像，是每次重播时重新拼一遍——所以「他当时明明说」这句话，通常不可靠。</td><td>自己记错的三次对话，用聊天记录或旁人回忆核对</td><td>我一直以为我记得那天他说的话，直到我把聊天记录翻出来。</td></tr><tr><td><b>W2</b></td><td><b>《确认偏误在我身上的一次》</b></td><td>人不是先看证据再下结论，是先下结论再找证据。</td><td>偏差卡里最扎心的那条，写下当时被你排除的相反证据</td><td>那件事我判断得很笃定，因为我只问了三个会同意我的人。</td></tr><tr><td><b>W3</b></td><td><b>《三个预测，中了几个》</b></td><td>判断力不是「感觉准」，是「有记录」——没有记录的准，都是事后诸葛。</td><td>一周预测打分表，把预测和结果并排放</td><td>上周我写了七个预测，中了三个，但我当时觉得七个都对。</td></tr><tr><td><b>W4</b></td><td><b>《同一个行为，三种解释》</b></td><td>只给得出一种解释的人，通常错得最自信。</td><td>一个具体场景 + 三种都成立的原因 + 你怎么排除掉其中两个</td><td>他在会上一直没说话。我第一反应是「他有意见」，这个反应本身值得写。</td></tr><tr><td><b>W5</b></td><td><b>《食堂里的三个模式》</b></td><td>人在群体里会自动选位置，而位置决定了谁会跟你说话。</td><td>群体观察 4 次，记座位、进出时间、结伴方式</td><td>我在食堂同一张桌子坐了四天，看同一批人怎么选座位。</td></tr><tr><td><b>W6</b></td><td><b>《第一次访谈：我犯的三个错》</b></td><td>访谈不是提问，是忍住不问——你一追问，对方就开始配合你，而不是告诉你。</td><td>第一场访谈的录音，标出自己打断对方的次数</td><td>我准备了十二个问题，问完第十个才发现，前九个都是我想听的答案。</td></tr><tr><td><b>W7</b></td><td><b>《一个人怎么讲自己的故事》</b></td><td>人不是按事实讲自己，是按「想成为谁」讲自己。</td><td>访谈对象讲人生经历那一段，注意他怎么排序、省略了什么</td><td>他讲自己的顺序很奇怪：先说现在，再说大学，最后才提父母。</td></tr><tr><td><b>W8</b></td><td><b>《系统 1 骗了我几次》</b></td><td>直觉在熟悉的场景里很准，在陌生的场景里很贵。</td><td>偏差卡 10 张里挑 3 个真实踩坑</td><td>我以为「看起来靠谱」和「真的靠谱」是一回事，直到我组队踩了坑。</td></tr><tr><td><b>W9</b></td><td><b>《我对他人的三个假设，错了》</b></td><td>我们对别人的判断，多半是对自己经验的复读。</td><td>50 次预测打分里偏差最大的三次</td><td>我给他贴了个「不合群」的标签，后来才知道他那段时间在照顾生病的家人。</td></tr><tr><td><b>W10</b></td><td><b>《一次被说服的全过程》</b></td><td>说服不是讲道理，是降低对方说「不」的成本。</td><td>一次真实的被说服经历，拆成五步复盘</td><td>他没跟我争论，只是把我要做的事从三件减到了一件。</td></tr><tr><td><b>W11</b></td><td><b>《一个 n=1 实验的设计》</b></td><td>改变一个变量观察一周，比想一年有用。</td><td>自己的小实验：假设 / 前测 / 干预 / 后测</td><td>我想验证「早上写东西比晚上写得好」，于是记了十四天的字数。</td></tr><tr><td><b>W12</b></td><td><b>《我的 12 篇：写给自己看的复盘》</b></td><td>写了 12 篇之后，我改掉的三个判断习惯。</td><td>12 篇合集里重复出现三次以上的自我纠正</td><td>十二篇写完，我发现我反复在犯同一个错：太快下结论，太慢改口。</td></tr></tbody></table></div></div>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">写不出来时的三个急救</h3>
+      <ul class="links">
+        <li><b>先写开头那一句</b> —— 它已经在上面写好了，抄下来，第二句自然就有了</li>
+        <li><b>先写素材，不写观点</b> —— 把观察到的三件事按时间写下来，观点最后补</li>
+        <li><b>写 400 字也算完成</b> —— 发出去比写完美重要，下一篇再改</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="res">
+    <h2>资源库</h2>
+    <div class="card"><h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">系统课程</h3><ul class="links"><li><a href="https://oyc.yale.edu/psychology/psyc-110" target="_blank" rel="noopener">耶鲁《心理学导论》Paul Bloom（免费视频+文字稿）</a></li><li><a href="https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/" target="_blank" rel="noopener">MIT OCW 9.00SC Introduction to Psychology</a></li><li><a href="https://www.youtube.com/playlist?list=PL8dPuuaLjXtOPRKzVLY0jJY-uHOH9KVU6" target="_blank" rel="noopener">Crash Course Psychology（40 集，每集 10 分钟）</a></li><li><a href="https://www.coursera.org/learn/intropsychology" target="_blank" rel="noopener">Coursera 耶鲁心理学导论（可旁听）</a></li><li><a href="https://www.icourse163.org/" target="_blank" rel="noopener">中国大学 MOOC 心理学导论</a></li></ul></div><div class="card"><h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">教材与知识库</h3><ul class="links"><li><a href="https://nobaproject.com/" target="_blank" rel="noopener">Noba Project（模块化免费教材，最推荐）</a></li><li><a href="https://openstax.org/details/books/psychology-2e" target="_blank" rel="noopener">OpenStax Psychology 2e（免费完整教材）</a></li><li><a href="https://www.simplypsychology.org/" target="_blank" rel="noopener">Simply Psychology（概念速查）</a></li><li><a href="https://dictionary.apa.org/" target="_blank" rel="noopener">APA Dictionary of Psychology（术语权威）</a></li></ul></div><div class="card"><h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">真实案例与多角度解析</h3><ul class="links"><li><a href="https://psyche.co/" target="_blank" rel="noopener">Psyche / Aeon（深度长文，学者执笔）</a></li><li><a href="https://behavioralscientist.org/" target="_blank" rel="noopener">Behavioral Scientist（行为科学解读）</a></li><li><a href="https://theconversation.com/us/topics/psychology" target="_blank" rel="noopener">The Conversation（学者写的时事解读）</a></li><li><a href="https://hiddenbrain.org/" target="_blank" rel="noopener">NPR Hidden Brain（播客，故事+解释）</a></li><li><a href="https://www.scientificamerican.com/mind-and-brain/" target="_blank" rel="noopener">《科学美国人》Mind 频道</a></li></ul></div><div class="card"><h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">研究方法与开放数据</h3><ul class="links"><li><a href="https://osf.io/" target="_blank" rel="noopener">OSF 开放科学框架（预注册、数据、原始研究）</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed（检索原始论文）</a></li><li><a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a></li><li><a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" rel="noopener">Khan Academy 统计与概率（补统计底子）</a></li><li><a href="https://www.uccs.edu/lbecker/effect-size" target="_blank" rel="noopener">Effect Size 计算器</a></li></ul></div><div class="card"><h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">技能训练（访谈/沟通）</h3><ul class="links"><li><a href="https://www.google.com/search?q=%E8%B4%A8%E6%80%A7%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95+pdf" target="_blank" rel="noopener">《质性研究方法》配套讲义（搜 PDF 版）</a></li><li><a href="https://www.niemanstoryboard.org/" target="_blank" rel="noopener">The Interview Book（采访技巧）</a></li><li><a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/" target="_blank" rel="noopener">Purdue OWL：APA 引用格式</a></li></ul></div><div class="card"><h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">写作与输出</h3><ul class="links"><li><a href="https://www.paulgraham.com/" target="_blank" rel="noopener">Paul Graham 文集（写作与思考范本）</a></li><li><a href="https://www.ted.com/talks/steven_pinkner_language_as_a_window_into_our_minds" target="_blank" rel="noopener">《风格感觉》作者 Pinker 的 TED 演讲</a></li><li><a href="https://www.zhihu.com/topic/19559424" target="_blank" rel="noopener">Medium / 知乎 心理学话题（找参照）</a></li></ul></div>
+  </section>
+
+  <section id="lad">
+    <h2>四级阶梯：什么算「会了」</h2>
+    <div class="card"><table><thead><tr><th style="width:90px">层级</th><th>能力</th><th>达标证据</th></tr></thead><tbody><tr><td><b>L1 观察</b></td><td>把事实和推断分开写</td><td>连续 30 天不断，每条注明「这是事实 / 这是推断」</td></tr><tr><td><b>L2 解释</b></td><td>一个行为能给出 3 种解释并找到反例</td><td>完成 20 次多解释训练，每次附反例</td></tr><tr><td><b>L3 预测</b></td><td>先写预测，事后记命中率</td><td>50 次预测，命中率有数（哪怕只有 60%）</td></tr><tr><td><b>L4 干预</b></td><td>设计一个小改变并验证</td><td>3 个 n=1 实验，有前测后测和结论</td></tr></tbody></table></div>
+    <div class="card">
+      <h2 style="border:0;margin:0 0 8px;font-size:15px">最终交付物（面试时拿得出手）</h2>
+      <ul class="links">
+        <li><b>100 条结构化行为记录</b> —— 事实与推断分栏，可直接展示</li>
+        <li><b>20 场半结构化访谈</b> —— 每场有提纲、逐字稿要点、三条洞察</li>
+        <li><b>12 篇人物/行为分析</b> —— 公开发表，累计字数过万</li>
+        <li><b>3 个 n=1 实验</b> —— 有假设、前测、干预、后测、结论</li>
+        <li><b>1 份作品集 PDF</b> —— 以上四样的精选本，8–12 页</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="job">
+    <h2>面试话术：把兴趣说成能力</h2>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">故事一：我怎么学会看人</h3><p style="margin:0 0 6px">情境：长期记录身边人的言行 → 行动：每天一条，事实与推断分栏，累计 100 条 → 结果：能复述对话细节，判断有依据</p><p class="kv" style="margin:0">用在哪：面试官问「你的优势是什么」时用</p></div><div class="card"><h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">故事二：我第一次做用户访谈</h3><p style="margin:0 0 6px">情境：为了搞清楚同学为什么不用某个功能 → 行动：写提纲、访谈 5 人、做编码 → 结果：发现真实原因和最初的假设相反</p><p class="kv" style="margin:0">用在哪：面试官问「你怎么做需求分析」时用</p></div><div class="card"><h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">故事三：我用数据推翻了自己的判断</h3><p style="margin:0 0 6px">情境：以为某个设计更好 → 行动：做了一次 A/B 和小样本记录 → 结果：数据不支持，改回原方案</p><p class="kv" style="margin:0">用在哪：面试官问「举一个你判断错的例子」时用</p></div>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">被问「你一个学软件的，为什么搞心理学」</h3>
+      <p style="margin:0">「因为我发现两件事：一是很多人说的和做的不是一回事；二是我能靠这个判断需求。我做用户访谈的时候，比只会写代码的人更容易问出真东西。我把它变成了方法：100 条结构化记录、20 场访谈、12 篇公开分析。」</p>
+    </div>
+  </section>
+
+  <section id="pub">
+    <h2>发布与投稿：把文章变成名声和钱</h2>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">平台怎么分工（别全平台运营，会累死）</h3>
+      <table><thead><tr><th style="width:110px">平台</th><th>作用</th><th style="width:150px">怎么做</th></tr></thead><tbody>
+        <tr><td><b>知乎</b>（主阵地）</td><td>搜索长尾流量，文章能被反复搜到；面试官搜你名字能看到</td><td>每周一篇 800–1500 字，回答相关问题再同步发文章</td></tr>
+        <tr><td><b>公众号</b>（沉淀）</td><td>自己的地盘，方便做合集、放作品集链接</td><td>知乎发完，原文同步一份，不用重新写</td></tr>
+        <tr><td><b>小红书</b>（钩子）</td><td>涨粉快，适合把一篇文章拆成三张图</td><td>每周挑一篇拆 3 图，标题写场景不写概念</td></tr>
+        <tr><td><b>豆瓣小组</b>（试水）</td><td>心理学讨论氛围好，适合发未成稿的观察</td><td>每月一次，看反馈再决定要不要展开</td></tr>
+      </tbody></table>
+      <p class="kv" style="margin:10px 0 0">推荐顺序：<b>先知乎，跑顺了再开公众号，最后才是小红书。</b>一开始三平台同时做，必然全断。</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">投稿：先投出去，再谈钱</h3>
+      <table><thead><tr><th style="width:150px">渠道</th><th>适合投什么</th><th style="width:130px">怎么找</th></tr></thead><tbody>
+        <tr><td>心理学类公众号征稿</td><td>观察类、科普类长文（2000–4000 字）</td><td>搜「心理学 征稿」，看最新征稿启事</td></tr>
+        <tr><td>校园媒体 / 校报</td><td>校园观察、人物访谈</td><td>问辅导员或宣传部</td></tr>
+        <tr><td>知乎盐选 / 专栏活动</td><td>成系列的文章</td><td>知乎创作中心看活动</td></tr>
+        <tr><td>比赛（职规赛、大创）</td><td>研究报告、作品集</td><td>学院通知群</td></tr>
+      </tbody></table>
+      <p class="kv" style="margin:10px 0 0"><b>收入预期要诚实：</b>早期稿费常见区间是每篇 100–500 元，多数平台不给钱只给曝光；公众号赞赏一个月可能只有几十块。<b>第一年别指望这个赚钱</b>，它赚的是"面试时能拿出来"和"有人认识你"。</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">投稿记录（发一次记一行）</h3>
+      <div class="scroll"><table><thead><tr>
+        <th style="width:90px">日期</th><th style="width:120px">平台</th><th>标题</th><th style="width:80px">状态</th><th style="width:150px">反馈</th>
+      </tr></thead><tbody>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      </tbody></table></div>
+      <p class="kv" style="margin:10px 0 0">状态填：待投 / 已投 / 已采用 / 被拒。<b>被拒不改稿，直接换一家投</b>——同一篇投三家是常态，不是丢人。</p>
+    </div>
+  </section>
+
+  <section id="book">
+    <h2>书单（线下买这些，按顺序）</h2>
+    <div class="card"><table><thead><tr><th style="width:150px">书名</th><th style="width:110px">作者</th><th>为什么读它</th></tr></thead><tbody><tr><td><b>《这才是心理学》</b></td><td>Stanovich</td><td>第一本，教你分辨伪心理学</td></tr><tr><td><b>《社会心理学》</b></td><td>Myers</td><td>教材级，人和群体的规律</td></tr><tr><td><b>《思考，快与慢》</b></td><td>Kahneman</td><td>判断与偏差的源头</td></tr><tr><td><b>《影响力》</b></td><td>Cialdini</td><td>说服的六个开关</td></tr><tr><td><b>《进化心理学》</b></td><td>Buss</td><td>解释「为什么人这样」的另一视角</td></tr><tr><td><b>《人格心理学》</b></td><td>Burger</td><td>稳定差异怎么描述</td></tr><tr><td><b>《高难度谈话》</b></td><td>Stone / Patton</td><td>把观察变成对话</td></tr><tr><td><b>《谈判力》</b></td><td>Fisher / Ury</td><td>谈判是心理学的现金流</td></tr><tr><td><b>《叙事心理学》选读</b></td><td>McAdams</td><td>人怎么讲自己的故事</td></tr><tr><td><b>《学会提问》</b></td><td>Browne</td><td>批判性思维的入门工具</td></tr></tbody></table></div>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:14px;color:var(--blue)">买书原则</h3>
+      <p style="margin:0">一次只买一本，读完再买下一本。教材类（社会心理学、人格心理学）买二手就够，工具类（影响力、高难度谈话）买新书方便做笔记。</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const DAYS = [{"date": "2026-11-27", "week": 1, "day": 1, "book": "《这才是心理学》第 1–2 章", "course": "Crash Course 心理学 第 1–2 集", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2026-11-28", "week": 1, "day": 2, "book": "《这才是心理学》第 1–2 章", "course": "Crash Course 心理学 第 1–2 集", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2026-11-29", "week": 1, "day": 3, "book": "《这才是心理学》第 1–2 章", "course": "Crash Course 心理学 第 1–2 集", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2026-11-30", "week": 1, "day": 4, "book": "《这才是心理学》第 1–2 章", "course": "Crash Course 心理学 第 1–2 集", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2026-12-01", "week": 1, "day": 5, "book": "《这才是心理学》第 1–2 章", "course": "Crash Course 心理学 第 1–2 集", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2026-12-02", "week": 1, "day": 6, "book": "《这才是心理学》第 1–2 章", "course": "Crash Course 心理学 第 1–2 集", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《我为什么会记错一个人的话》", "tool": ""}, {"date": "2026-12-03", "week": 1, "day": 7, "book": "《这才是心理学》第 1–2 章", "course": "Crash Course 心理学 第 1–2 集", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《我为什么会记错一个人的话》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}, {"date": "2026-12-04", "week": 2, "day": 1, "book": "《这才是心理学》第 3–4 章", "course": "Crash Course 第 3–4 集", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2026-12-05", "week": 2, "day": 2, "book": "《这才是心理学》第 3–4 章", "course": "Crash Course 第 3–4 集", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2026-12-06", "week": 2, "day": 3, "book": "《这才是心理学》第 3–4 章", "course": "Crash Course 第 3–4 集", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2026-12-07", "week": 2, "day": 4, "book": "《这才是心理学》第 3–4 章", "course": "Crash Course 第 3–4 集", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2026-12-08", "week": 2, "day": 5, "book": "《这才是心理学》第 3–4 章", "course": "Crash Course 第 3–4 集", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2026-12-09", "week": 2, "day": 6, "book": "《这才是心理学》第 3–4 章", "course": "Crash Course 第 3–4 集", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《确认偏误在我身上的一次》", "tool": ""}, {"date": "2026-12-10", "week": 2, "day": 7, "book": "《这才是心理学》第 3–4 章", "course": "Crash Course 第 3–4 集", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《确认偏误在我身上的一次》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}, {"date": "2026-12-11", "week": 3, "day": 1, "book": "《这才是心理学》第 5–6 章", "course": "Crash Course 第 5–6 集", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2026-12-12", "week": 3, "day": 2, "book": "《这才是心理学》第 5–6 章", "course": "Crash Course 第 5–6 集", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2026-12-13", "week": 3, "day": 3, "book": "《这才是心理学》第 5–6 章", "course": "Crash Course 第 5–6 集", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2026-12-14", "week": 3, "day": 4, "book": "《这才是心理学》第 5–6 章", "course": "Crash Course 第 5–6 集", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2026-12-15", "week": 3, "day": 5, "book": "《这才是心理学》第 5–6 章", "course": "Crash Course 第 5–6 集", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2026-12-16", "week": 3, "day": 6, "book": "《这才是心理学》第 5–6 章", "course": "Crash Course 第 5–6 集", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《三个预测，中了几个》", "tool": ""}, {"date": "2026-12-17", "week": 3, "day": 7, "book": "《这才是心理学》第 5–6 章", "course": "Crash Course 第 5–6 集", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《三个预测，中了几个》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}, {"date": "2026-12-18", "week": 4, "day": 1, "book": "《这才是心理学》第 7–8 章", "course": "Crash Course 第 7–9 集（社会心理学）", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2026-12-19", "week": 4, "day": 2, "book": "《这才是心理学》第 7–8 章", "course": "Crash Course 第 7–9 集（社会心理学）", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2026-12-20", "week": 4, "day": 3, "book": "《这才是心理学》第 7–8 章", "course": "Crash Course 第 7–9 集（社会心理学）", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2026-12-21", "week": 4, "day": 4, "book": "《这才是心理学》第 7–8 章", "course": "Crash Course 第 7–9 集（社会心理学）", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2026-12-22", "week": 4, "day": 5, "book": "《这才是心理学》第 7–8 章", "course": "Crash Course 第 7–9 集（社会心理学）", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2026-12-23", "week": 4, "day": 6, "book": "《这才是心理学》第 7–8 章", "course": "Crash Course 第 7–9 集（社会心理学）", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《同一个行为，三种解释》", "tool": ""}, {"date": "2026-12-24", "week": 4, "day": 7, "book": "《这才是心理学》第 7–8 章", "course": "Crash Course 第 7–9 集（社会心理学）", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《同一个行为，三种解释》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}, {"date": "2026-12-25", "week": 5, "day": 1, "book": "《社会心理学》第 1–2 章", "course": "Noba：Social Psychology 模块", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2026-12-26", "week": 5, "day": 2, "book": "《社会心理学》第 1–2 章", "course": "Noba：Social Psychology 模块", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2026-12-27", "week": 5, "day": 3, "book": "《社会心理学》第 1–2 章", "course": "Noba：Social Psychology 模块", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2026-12-28", "week": 5, "day": 4, "book": "《社会心理学》第 1–2 章", "course": "Noba：Social Psychology 模块", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2026-12-29", "week": 5, "day": 5, "book": "《社会心理学》第 1–2 章", "course": "Noba：Social Psychology 模块", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2026-12-30", "week": 5, "day": 6, "book": "《社会心理学》第 1–2 章", "course": "Noba：Social Psychology 模块", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《食堂里的三个模式》", "tool": ""}, {"date": "2026-12-31", "week": 5, "day": 7, "book": "《社会心理学》第 1–2 章", "course": "Noba：Social Psychology 模块", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《食堂里的三个模式》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}, {"date": "2027-01-01", "week": 6, "day": 1, "book": "《社会心理学》第 3–4 章", "course": "Noba：Conformity / Attitudes 模块", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2027-01-02", "week": 6, "day": 2, "book": "《社会心理学》第 3–4 章", "course": "Noba：Conformity / Attitudes 模块", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2027-01-03", "week": 6, "day": 3, "book": "《社会心理学》第 3–4 章", "course": "Noba：Conformity / Attitudes 模块", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2027-01-04", "week": 6, "day": 4, "book": "《社会心理学》第 3–4 章", "course": "Noba：Conformity / Attitudes 模块", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2027-01-05", "week": 6, "day": 5, "book": "《社会心理学》第 3–4 章", "course": "Noba：Conformity / Attitudes 模块", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2027-01-06", "week": 6, "day": 6, "book": "《社会心理学》第 3–4 章", "course": "Noba：Conformity / Attitudes 模块", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《第一次访谈：我犯的三个错》", "tool": ""}, {"date": "2027-01-07", "week": 6, "day": 7, "book": "《社会心理学》第 3–4 章", "course": "Noba：Conformity / Attitudes 模块", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《第一次访谈：我犯的三个错》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}, {"date": "2027-01-08", "week": 7, "day": 1, "book": "《社会心理学》第 5–6 章", "course": "Crash Course 第 10–12 集（发展）", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2027-01-09", "week": 7, "day": 2, "book": "《社会心理学》第 5–6 章", "course": "Crash Course 第 10–12 集（发展）", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2027-01-10", "week": 7, "day": 3, "book": "《社会心理学》第 5–6 章", "course": "Crash Course 第 10–12 集（发展）", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2027-01-11", "week": 7, "day": 4, "book": "《社会心理学》第 5–6 章", "course": "Crash Course 第 10–12 集（发展）", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2027-01-12", "week": 7, "day": 5, "book": "《社会心理学》第 5–6 章", "course": "Crash Course 第 10–12 集（发展）", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2027-01-13", "week": 7, "day": 6, "book": "《社会心理学》第 5–6 章", "course": "Crash Course 第 10–12 集（发展）", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《一个人怎么讲自己的故事》", "tool": ""}, {"date": "2027-01-14", "week": 7, "day": 7, "book": "《社会心理学》第 5–6 章", "course": "Crash Course 第 10–12 集（发展）", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《一个人怎么讲自己的故事》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}, {"date": "2027-01-15", "week": 8, "day": 1, "book": "《思考，快与慢》第 1–5 章", "course": "Noba：Judgment & Decision Making", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2027-01-16", "week": 8, "day": 2, "book": "《思考，快与慢》第 1–5 章", "course": "Noba：Judgment & Decision Making", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2027-01-17", "week": 8, "day": 3, "book": "《思考，快与慢》第 1–5 章", "course": "Noba：Judgment & Decision Making", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2027-01-18", "week": 8, "day": 4, "book": "《思考，快与慢》第 1–5 章", "course": "Noba：Judgment & Decision Making", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2027-01-19", "week": 8, "day": 5, "book": "《思考，快与慢》第 1–5 章", "course": "Noba：Judgment & Decision Making", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2027-01-20", "week": 8, "day": 6, "book": "《思考，快与慢》第 1–5 章", "course": "Noba：Judgment & Decision Making", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《系统 1 骗了我几次》", "tool": ""}, {"date": "2027-01-21", "week": 8, "day": 7, "book": "《思考，快与慢》第 1–5 章", "course": "Noba：Judgment & Decision Making", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《系统 1 骗了我几次》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}, {"date": "2027-01-22", "week": 9, "day": 1, "book": "《思考，快与慢》第 6–10 章", "course": "Crash Course 第 13–15 集（人格）", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2027-01-23", "week": 9, "day": 2, "book": "《思考，快与慢》第 6–10 章", "course": "Crash Course 第 13–15 集（人格）", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2027-01-24", "week": 9, "day": 3, "book": "《思考，快与慢》第 6–10 章", "course": "Crash Course 第 13–15 集（人格）", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2027-01-25", "week": 9, "day": 4, "book": "《思考，快与慢》第 6–10 章", "course": "Crash Course 第 13–15 集（人格）", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2027-01-26", "week": 9, "day": 5, "book": "《思考，快与慢》第 6–10 章", "course": "Crash Course 第 13–15 集（人格）", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2027-01-27", "week": 9, "day": 6, "book": "《思考，快与慢》第 6–10 章", "course": "Crash Course 第 13–15 集（人格）", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《我对他人的三个假设，错了》", "tool": "工具 1（30 行）：统计一段访谈逐字稿的高频词，输出前 20 个"}, {"date": "2027-01-28", "week": 9, "day": 7, "book": "《思考，快与慢》第 6–10 章", "course": "Crash Course 第 13–15 集（人格）", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《我对他人的三个假设，错了》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}, {"date": "2027-01-29", "week": 10, "day": 1, "book": "《影响力》第 1–3 章", "course": "Noba：Influence & Persuasion", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2027-01-30", "week": 10, "day": 2, "book": "《影响力》第 1–3 章", "course": "Noba：Influence & Persuasion", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2027-01-31", "week": 10, "day": 3, "book": "《影响力》第 1–3 章", "course": "Noba：Influence & Persuasion", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2027-02-01", "week": 10, "day": 4, "book": "《影响力》第 1–3 章", "course": "Noba：Influence & Persuasion", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2027-02-02", "week": 10, "day": 5, "book": "《影响力》第 1–3 章", "course": "Noba：Influence & Persuasion", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2027-02-03", "week": 10, "day": 6, "book": "《影响力》第 1–3 章", "course": "Noba：Influence & Persuasion", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《一次被说服的全过程》", "tool": "工具 2：把访谈问题自动分成开放式 / 封闭式 / 引导式三类"}, {"date": "2027-02-04", "week": 10, "day": 7, "book": "《影响力》第 1–3 章", "course": "Noba：Influence & Persuasion", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《一次被说服的全过程》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}, {"date": "2027-02-05", "week": 11, "day": 1, "book": "《影响力》第 4–6 章", "course": "Crash Course 第 16–18 集", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2027-02-06", "week": 11, "day": 2, "book": "《影响力》第 4–6 章", "course": "Crash Course 第 16–18 集", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2027-02-07", "week": 11, "day": 3, "book": "《影响力》第 4–6 章", "course": "Crash Course 第 16–18 集", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2027-02-08", "week": 11, "day": 4, "book": "《影响力》第 4–6 章", "course": "Crash Course 第 16–18 集", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2027-02-09", "week": 11, "day": 5, "book": "《影响力》第 4–6 章", "course": "Crash Course 第 16–18 集", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2027-02-10", "week": 11, "day": 6, "book": "《影响力》第 4–6 章", "course": "Crash Course 第 16–18 集", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《一个 n=1 实验的设计》", "tool": "工具 3：统计对话里的情绪词，生成一张简单图表"}, {"date": "2027-02-11", "week": 11, "day": 7, "book": "《影响力》第 4–6 章", "course": "Crash Course 第 16–18 集", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《一个 n=1 实验的设计》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}, {"date": "2027-02-12", "week": 12, "day": 1, "book": "《这才是心理学》第 9–12 章（重读）", "course": "复习 + 作品集整理", "mobile": "看 Crash Course 一集（B 站搜「Crash Course 心理学」）", "desk": "读书 10 分钟 + 写 1 条三栏记录", "drill": "观察记录：情境 / 原话 / 我的推断，三栏各一句", "output": "", "tool": ""}, {"date": "2027-02-13", "week": 12, "day": 2, "book": "《这才是心理学》第 9–12 章（重读）", "course": "复习 + 作品集整理", "mobile": "读 Psyche 一篇长文（psyche.co，手机上直接看）", "desk": "读书 10 分钟 + 做完偏差卡", "drill": "偏差卡：挑一个认知偏差，找一个身边的真实例子", "output": "", "tool": ""}, {"date": "2027-02-14", "week": 12, "day": 3, "book": "《这才是心理学》第 9–12 章（重读）", "course": "复习 + 作品集整理", "mobile": "听 Hidden Brain 一期（通勤路上，播客 App 搜）", "desk": "读书 10 分钟 + 做预测打分", "drill": "预测打分：写下对某人明天的预判，次日核对对错", "output": "", "tool": ""}, {"date": "2027-02-15", "week": 12, "day": 4, "book": "《这才是心理学》第 9–12 章（重读）", "course": "复习 + 作品集整理", "mobile": "读 Noba 一个模块（nobaproject.com，选 10 分钟能读完的）", "desk": "读书 10 分钟 + 做多解释训练", "drill": "多解释：同一个行为，给出三种都可能成立的原因", "output": "", "tool": ""}, {"date": "2027-02-16", "week": 12, "day": 5, "book": "《这才是心理学》第 9–12 章（重读）", "course": "复习 + 作品集整理", "mobile": "看耶鲁公开课一集（1.5 倍速，只看 10 分钟）", "desk": "读书 10 分钟 + 写 6 句追问", "drill": "追问句：为下一次访谈写 3 句「为什么」和 3 句「然后呢」", "output": "", "tool": ""}, {"date": "2027-02-17", "week": 12, "day": 6, "book": "《这才是心理学》第 9–12 章（重读）", "course": "复习 + 作品集整理", "mobile": "读 The Conversation 一篇（theconversation.com）", "desk": "读书 10 分钟 + 找一个反例", "drill": "找反例：主动找一条能推翻自己判断的证据", "output": "《我的 12 篇：写给自己看的复盘》", "tool": "收口：3 个工具 + 12 篇文章，整理成 8–12 页作品集 PDF"}, {"date": "2027-02-18", "week": 12, "day": 7, "book": "《这才是心理学》第 9–12 章（重读）", "course": "复习 + 作品集整理", "mobile": "复盘：本周存下的 3 篇文章，挑 1 篇重读并写一句", "desk": "本周产出：《《我的 12 篇：写给自己看的复盘》》，用已有的写作块（周六 2 小时）写完并发出去", "drill": "周复盘：本周哪条判断错了？错在哪一步", "output": "", "tool": ""}];
+
+function ymd(d){ return d.toISOString().slice(0,10); }
+function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+// tabs
+document.querySelectorAll('nav button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById(b.dataset.t).classList.add('on');
+  };
+});
+
+// 今日
+const t=todayStr();
+const day = DAYS.find(d=>d.date===t) || DAYS[0];
+document.getElementById('todayCard').innerHTML =
+  '<div style="font-size:13px;color:#6b7280">'+(DAYS.find(d=>d.date===t)?'今天 · '+t:'清单从 '+DAYS[0].date+' 开始，先看第一天的安排')+'</div>'+
+  '<div style="font-size:16px;margin:6px 0 10px"><span class="tag">第 '+day.week+' 周</span>'+(day.output?'<span class="tag g">本周产出</span>':'')+'</div>'+
+  '<div class="row"><span>📱 <b>手机 10 分钟</b>：'+day.mobile+'</span></div>'+
+  '<div class="row"><span>💻 <b>书桌</b>：'+day.desk+'</span></div>'+
+  '<div class="row"><span>📖 <b>本周书</b>：'+day.book+'</span></div>'+
+  '<div class="row"><span>🎯 <b>动作</b>：'+day.drill+'</span></div>'+
+  (day.output?'<div class="row"><span>✍️ <b>本周产出</b>：'+day.output+'</span></div>':'')+
+  (day.tool?'<div class="row"><span>🛠 <b>工具任务</b>：'+day.tool+'</span></div>':'');
+
+// 表格
+const tb=document.querySelector('#tbl tbody');
+DAYS.forEach((d,i)=>{
+  const tr=document.createElement('tr');
+  const key='psy-'+d.date;
+  tr.innerHTML='<td><input type="checkbox" data-k="'+key+'"></td>'+
+    '<td>'+d.date.slice(5)+'</td><td>W'+d.week+'</td>'+
+    '<td>'+d.mobile+'</td><td>'+d.desk+'</td><td>'+d.drill+'</td>'+
+    '<td>'+(d.output||'')+(d.tool?'<br><b>🛠 '+d.tool+'</b>':'')+'</td>';
+  tb.appendChild(tr);
+});
+
+// 持久化
+function load(){ try { return JSON.parse(localStorage.getItem('psy')||'{}'); } catch(e){ return {}; } }
+function save(o){ localStorage.setItem('psy',JSON.stringify(o)); }
+let state=load();
+document.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+  if(cb.dataset.k && state[cb.dataset.k]){ cb.checked=true; cb.closest('tr').classList.add('done'); }
+  if(!cb.dataset.k && state[cb.id]) cb.checked=true;
+  cb.onchange=()=>{
+    const k=cb.dataset.k||cb.id;
+    if(cb.checked) state[k]=1; else delete state[k];
+    save(state);
+    if(cb.dataset.k) cb.closest('tr').classList.toggle('done',cb.checked);
+    prog();
+  };
+});
+function prog(){
+  const total=DAYS.length;
+  let done=0; DAYS.forEach(d=>{ if(state['psy-'+d.date]) done++; });
+  document.getElementById('prog').style.width=(done/total*100)+'%';
+  document.getElementById('stamp').textContent='已完成 '+done+' / '+total+' 天'+(done?'  ·  继续保持':'  ·  从今天开始');
+}
+prog();
+</script>
+</body>
+</html>

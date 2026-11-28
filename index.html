@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学习总站 · 四条能力线</title>
+<style>
+:root { --bg:#fff; --fg:#1a1a1a; --dim:#6b7280; --line:#e5e7eb; --blue:#1d4ed8; --soft:#f6f8fb;
+        --grn:#0f7b42; --red:#b91c1c; --amber:#92400e; --amberbg:#fffbeb; }
+@media (prefers-color-scheme:dark) {
+  :root { --bg:#12141a; --fg:#e8eaed; --dim:#9aa0a6; --line:#2a2f3a; --blue:#7aa2ff; --soft:#1a1e27;
+          --grn:#5fd08a; --red:#ff8b8b; --amber:#f0c987; --amberbg:#241f14; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+.tw { width:100%; overflow-x:auto; }.task { display:flex; gap:14px; padding:12px 14px; border:1px solid var(--line); border-radius:10px; margin:9px 0; background:var(--soft); }.task .meta { min-width:108px; font-size:13px; color:var(--dim); line-height:1.5; }.task .meta b { color:var(--fg); font-size:14px; }.task .body { flex:1; min-width:0; }.task .why { font-size:12.5px; color:var(--dim); margin-top:5px; }.task .cv { font-size:12.5px; color:var(--grn); margin-top:2px; }.task.done { opacity:.55; }.task.done .body>label>span { text-decoration:line-through; }@media (max-width:700px) { .task { flex-direction:column; gap:6px; } .task .meta { min-width:0; } }
+.wrap { max-width:1180px; margin:0 auto; padding:0 20px 80px; }
+header { padding:28px 0 10px; border-bottom:3px solid var(--blue); margin-bottom:8px; }
+h1 { margin:0 0 6px; font-size:29px; letter-spacing:.5px; }
+.sub { color:var(--dim); font-size:14px; }
+nav { position:sticky; top:0; z-index:9; background:var(--bg); border-bottom:1px solid var(--line);
+  padding:8px 0; display:flex; flex-wrap:wrap; gap:6px; }
+nav a { display:block; margin:0; font-size:13px; color:var(--blue); text-decoration:none;
+  padding:4px 9px; border:1px solid var(--line); border-radius:999px; white-space:nowrap; }
+@media (max-width:900px) {
+  nav a { font-size:12px; padding:3px 7px; }
+  nav { gap:5px; }
+}
+nav a:hover { background:var(--soft); }
+section { margin:34px 0; }
+h2 { font-size:21px; margin:0 0 4px; padding-left:11px; border-left:4px solid var(--blue); }
+.lead { color:var(--dim); font-size:14px; margin:6px 0 14px; }
+h3 { font-size:16px; margin:22px 0 8px; }
+table { width:100%; min-width:680px; border-collapse:collapse; font-size:14px; margin:10px 0 6px; word-break:break-word; }
+th { background:var(--soft); text-align:left; font-weight:600; }
+th,td { border:1px solid var(--line); padding:7px 9px; vertical-align:top; }
+tr:nth-child(even) td { background:#fafbfd; }
+@media (prefers-color-scheme:dark) { tr:nth-child(even) td { background:#171b23; } }
+.grn { color:var(--grn); } .red { color:var(--red); } .dim { color:var(--dim); }
+.card { border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:var(--soft); margin:12px 0; }
+.note { border-left:3px solid var(--amber); background:var(--amberbg); color:#5b4708;
+  padding:10px 14px; font-size:14px; border-radius:0 8px 8px 0; margin:14px 0; }
+@media (prefers-color-scheme:dark) { .note { color:var(--amber); } }
+details.yr { border:1px solid var(--line); border-radius:10px; margin:10px 0; padding:0 14px; }
+details.yr summary { cursor:pointer; font-weight:600; padding:12px 0; font-size:15px; }
+.radar { border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:10px 0; }
+.radar h4 { margin:2px 0 6px; font-size:14px; color:var(--blue); }
+.radar ul { margin:0; padding-left:20px; font-size:14px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:760px) { .grid2 { grid-template-columns:1fr; } }
+.count { display:inline-block; font-size:13px; padding:2px 9px; border-radius:999px;
+  background:var(--soft); border:1px solid var(--line); margin-left:8px; }
+.big { font-size:15px; }
+button { font:inherit; font-size:13px; padding:5px 12px; border-radius:8px; cursor:pointer;
+  border:1px solid var(--line); background:var(--soft); color:var(--fg); }
+button:hover { border-color:var(--blue); color:var(--blue); }
+.bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; margin:8px 0; }
+.bar > i { display:block; height:100%; width:0; background:var(--grn); transition:width .25s; }
+label.chk { display:flex; gap:9px; align-items:flex-start; }
+input[type=checkbox] { margin-top:6px; width:17px; height:17px; }
+footer { margin-top:50px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:13px; }
+@media (max-width:960px) {
+  body { font-size:15px; }
+  .wrap { padding:0 14px 70px; }
+  h1 { font-size:24px; } h2 { font-size:19px; }
+  table { font-size:12.6px; } th,td { padding:5px 6px; }
+  .tw { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+}
+</style></head><body>
+<div class="wrap">
+<header>
+  <h1>学习总站 · 四条能力线</h1>
+  <div class="sub">今天 <b id="today"></b> · 一个页面看清：今天做什么、每条线在哪一步、四年走到哪</div>
+  <div class="sub" style="margin-top:8px">我的博客 <a href="https://qicongwu888.github.io/" target="_blank" rel="noopener"><b>启明记</b> ↗</a> · 每篇周记先发这里，再贴到别处</div>
+</header>
+
+<nav>
+  <a href="#t0">今天</a>
+  <a href="#t1">① 算法</a>
+  <a href="#t2">② 安全</a>
+  <a href="#t3">③ 人</a>
+  <a href="#t4">④ 项目</a>
+  <a href="#t5">四年</a>
+  <a href="#t6">证书</a>
+  <a href="#t7">雷达</a>
+  <a href="#t8">写作</a>
+  <a href="#t9">时间</a>
+</nav>
+
+<section id="t0">
+  <h2>今天做什么 <span class="count" id="cnt">0 / 0</span><span class="count" id="period"></span></h2>
+  <p class="lead">按你的课表空档排的。周一满课到 22:00，所以周一不排主项目——排了也做不成。
+  打勾存在这台电脑的浏览器里，换浏览器不同步。</p>
+  <div class="bar"><i id="pbar"></i></div>
+  <div id="planbox"></div>
+  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+    <button onclick="exportCSV()">导出打卡记录 CSV</button>
+    <button onclick="clearToday()">清空今天的勾</button>
+  </div>
+  <div class="note"><b>三条铁律</b>：① 每天只做表里这几条，不加戏 ② 前 3 天做不满很正常，先把「今天有没有打开这个页面」变成习惯
+  ③ 哪条连续一周没做成，就把它删掉，别留着自责</div>
+</section>
+
+<section id="t1">
+  <h2>① 写代码与算法</h2>
+  <p class="lead">能力：能写、能限时算出来 · 对口岗位：软件开发 / 后端 / 算法工程 · 现在投入：每周 5 小时</p>
+  <div class="card big">
+    <b>现在这一阶段只有一件事：把蓝桥杯保底省三的题单刷完。</b><br>
+    题量：周二 2 道、周三 4 道、周四 2 道（含前一天的错题重写）、周五限时 2 道、周六 4 道、周日补欠。
+    一周 12 道上下，加上重写大约 15 遍手感。
+  </div>
+  <div class="card" style="margin:12px 0">
+    <b>这周刷哪个题单：</b><a href="洛谷刷题表.md">洛谷刷题表（七周排法）</a> ·
+    <a href="https://www.luogu.com.cn/training/list" target="_blank" rel="noopener">题单广场</a> ·
+    <a href="https://www.luogu.com.cn/training/100" target="_blank" rel="noopener">入门1 顺序结构</a> ·
+    <a href="https://www.luogu.com.cn/training/106" target="_blank" rel="noopener">算法1-1 模拟与高精度</a><br>
+    规则：一周只开一个新题单；卡住 15 分钟就看题解；错题记进 <code>01_每日清单\错题本.md</code>。
+  </div>
+  <div class="tw"><table>
+    <tr><th>资源</th><th>干什么</th><th>怎么用</th></tr>
+    <tr><td><a href="https://www.luogu.com.cn/problem/list">洛谷题库</a></td><td>刷题主战场</td><td>按官方题单顺序走，别自己乱点</td></tr>
+    <tr><td><a href="https://dasai.lanqiao.cn/">蓝桥杯官网</a></td><td>报名、章程、真题</td><td>12-18 14:00 前必须报上</td></tr>
+    <tr><td><a href="https://www.lanqiao.cn/">蓝桥云课</a></td><td>真题环境（和考场一样）</td><td>寒假开始每周 1 套真题</td></tr>
+    <tr><td>本地文档</td><td>蓝桥杯保底省三计划（7 页）</td><td>文档\蓝桥杯保底省三计划.pdf</td></tr>
+  </table></div>
+  <div class="note">省二和省三在简历上几乎没区别，都是一行「省级X等奖」；真正跳变的是省一（国赛门票）。
+  所以在 2027-02-28 拿一套真题自测：≥90 冲省一、70–90 稳省二、&lt;70 老实保省三。</div>
+</section>
+
+<section id="t2">
+  <h2>② 安全与合规</h2>
+  <p class="lead">能力：看得懂攻击、守得住系统、说得出法条 · 对口岗位：安全运营 / 等保测评 / 甲方安全 · 现在投入：每天 25 分钟（寒假起 6–8 小时/周）</p>
+  <div class="grid2">
+    <div class="card"><b>大一上只做 W1–W4</b><br>
+      W1 立规矩装环境 · W2 网络与抓包 · W3 Linux 与日志 · W4 Web 与 OWASP 防守视角。
+      第五周（加固与等保）等寒假再开，不然会挤掉蓝桥杯和期末。</div>
+    <div class="card"><b>每天 25 分钟怎么做</b><br>
+      周一读一页 OWASP · 周二 Kali 五条命令 · 周三 Wireshark 抓一次包 · 周四读一条法条 ·
+      周五写 100 字 · 周六整理 40 分钟 · 周日排下周。</div>
+  </div>
+  <h3>12 周 · 每周用哪个资源、每天 25 分钟做什么</h3>
+  <div class="tw"><table>
+    <tr><th>周</th><th>这周只用这个资源</th><th>每天 25 分钟怎么做</th><th>周末交什么</th></tr>
+    <tr><td>W1</td><td>安全台「合规红线」页 + 攻防世界注册</td><td>一装环境（Kali 虚拟机，可挪到周六 60 分钟）· 二 Kali 敲 5 条命令 · 三 读网安法 27 条 · 四 读刑法 285 条 · 五 写 100 字"我只做防守，为什么" · 六 整理 · 日 排下周</td><td>一份「能做 / 不做」清单</td></tr>
+    <tr><td>W2</td><td>《网络是怎样连接的》第 1–2 章 + Wireshark</td><td>一 读 IP 与端口 · 二 抓一次 DNS 查询 · 三 抓一次 HTTP 请求 · 四 看 TCP 三次握手 · 五 写 100 字结论 · 六 复盘 · 日 排下周</td><td>抓包笔记 3 张</td></tr>
+    <tr><td>W3</td><td>《Linux 命令行与 shell 脚本》前 5 章</td><td>一 文件与权限 · 二 grep/sed 各 3 例 · 三 看 /var/log 里三类日志 · 四 写一条日志过滤命令 · 五 记 100 字 · 六 复盘 · 日 排下周</td><td>10 条常用命令速查卡</td></tr>
+    <tr><td>W4</td><td>OWASP Top 10（中文版）+ DVWA 本地靶场</td><td>一 读注入 · 二 读失效访问控制 · 三 读配置错误 · 四 读组件漏洞 · 五 写"这十类怎么防" · 六 复盘 · 日 排下周</td><td>一页「十类风险 → 对应防守动作」</td></tr>
+    <tr><td>W5</td><td>等保 GB/T 22239-2019 免费 PDF（寒假开）</td><td>每天 40 分钟：一 读第 5 章 · 二 读第 6 章 · 三 整理控制项 · 四 对照自己电脑看差距 · 五 写 200 字 · 六 复盘</td><td>等保控制项清单</td></tr>
+    <tr><td>W6</td><td>Wireshark 过滤 + SIEM 入门（Wazuh 文档）</td><td>每天 40 分钟：装 Wazuh 单机 → 灌日志 → 配 3 条规则 → 看告警</td><td>3 条能报警的规则</td></tr>
+    <tr><td>W7</td><td>NIST 800-61r2（应急响应六步）</td><td>每天 40 分钟：准备→识别→抑制→根除→恢复→复盘，每步写一段自己场景的做法</td><td>一份应急响应流程卡</td></tr>
+    <tr><td>W8</td><td>Volatility + YARA 文档</td><td>每天 40 分钟：内存取证取 1 个样本 → 写 1 条 YARA 规则</td><td>1 条能命中的 YARA 规则</td></tr>
+    <tr><td>W9</td><td>MITRE ATT&amp;CK（在线，不用买书）</td><td>每天 40 分钟：挑 5 个技术，各写「怎么发现」</td><td>5 个技术的检测思路</td></tr>
+    <tr><td>W10</td><td>社会工程学防御（安全台第 5 页）</td><td>每天 30 分钟：收集 10 个真实骗术案例 → 提炼 5 条防线</td><td>《给家里人的防骗一页纸》</td></tr>
+    <tr><td>W11</td><td>TryHackMe（免费房间）或 HTB 免费机器</td><td>每天 40 分钟：只打自己注册的靶场，记每步证据</td><td>2 份靶场记录</td></tr>
+    <tr><td>W12</td><td>全部资源收口</td><td>每天 40 分钟：整理 12 周笔记 → 做成 8 页作品集</td><td><b>安全作品集 v1</b></td></tr>
+  </table></div>
+  <div class="note"><b>资源太多怎么办</b>：只按上面这列开。没写进"这周只用这个资源"的东西，就是这周不看——28 个资源是一年的量，不是一周的量。</div>
+  <p class="big"><a href="安全台.html"><b>→ 打开安全台（12 周计划、28 个资源、9 条法条、预算 1000 元）</b></a></p>
+  <h3>合规红线（放在最显眼的位置）</h3>
+  <div class="card"><ul style="margin:0;padding-left:22px"><li>只测自己搭的环境、学校授权的靶场、明确书面授权的系统</li><li>不做未授权扫描、不碰同学账号、不下载来路不明的样本到本机</li><li>被治安处罚一次，5 年内不得从事网络安全关键岗位（网安法 63 条）</li><li>客户数据只在授权范围与授权期内使用，交付后删除副本</li><li>所有涉及钱的承诺写在合同里，口头承诺不算</li></ul></div>
+</section>
+
+<section id="t3">
+  <h2>③ 理解人</h2>
+  <p class="lead">能力：观察、提问、写清楚 · 对口岗位：用户研究 / AI 产品 / 技术+心理复合岗 · 现在投入：每天 10 分钟手机 + 30 分钟书桌</p>
+  <div class="card big">
+    这条路是你和其他软工学生最不一样的地方：<b>别人只会写代码，你还能说清「人为什么这么做」。</b><br>
+    交付物是四样：100 条结构化观察记录、20 场半结构化访谈、12 篇文章、一份面试作品集。
+  </div>
+  <p class="big"><a href="学习台.html"><b>→ 打开心理学习台（今日任务、12 周清单、资源库、能力阶梯、面试话术）</b></a></p>
+  <h3>12 周 · 每周读哪本书、每天 30 分钟做什么</h3>
+  <p>每天固定两块：<b>手机 10 分钟</b>（通勤/排队看一集课或一段长文）+ <b>书桌 20–30 分钟</b>（读书 + 做一个动作 + 记一条）。两块都做完算一天，只做一块也算，但别空着。</p>
+  <div class="tw"><table>
+    <tr><th>周</th><th>这周只读这本</th><th>手机 10 分钟看什么</th><th>书桌 20–30 分钟做什么</th><th>周末交什么</th></tr>
+    <tr><td>W1</td><td>《这才是心理学》第 1–2 章</td><td>B 站搜「Crash Course 心理学」第 1 集</td><td>读 15 页 + 记 3 条「事实 / 推断」</td><td>21 条观察笔记</td></tr>
+    <tr><td>W2</td><td>第 3–4 章</td><td>第 2 集</td><td>读 15 页 + 写 1 条「我原来的想法错在哪」</td><td>第 1 篇 800 字</td></tr>
+    <tr><td>W3</td><td>第 5–6 章</td><td>回看第 1 集</td><td>读 15 页 + 找 1 个「可证伪」的例子</td><td>21 条观察笔记</td></tr>
+    <tr><td>W4</td><td>第 7–8 章 + 小结</td><td>第 3 集</td><td>读 15 页 + 列 5 个「这不是科学」的说法</td><td>第 2 篇</td></tr>
+    <tr><td>W5</td><td>《社会心理学》第 1–2 章</td><td>Noba 网站「社会心理学」章节</td><td>读 15 页 + 记 1 个从众 / 服从案例</td><td>21 条观察笔记</td></tr>
+    <tr><td>W6</td><td>第 3–4 章</td><td>Noba「态度与说服」</td><td>读 15 页 + 观察身边 1 次说服过程</td><td>第 3 篇</td></tr>
+    <tr><td>W7</td><td>第 5–6 章</td><td>Noba「群体行为」</td><td>读 15 页 + 写 1 次群体决策失误</td><td>21 条观察笔记</td></tr>
+    <tr><td>W8</td><td>《思考，快与慢》第一部分</td><td>B 站搜「系统 1 系统 2」</td><td>读 15 页 + 记 3 个自己的直觉错误</td><td>第 4 篇</td></tr>
+    <tr><td>W9</td><td>第二部分</td><td>同上第 2 集</td><td>读 15 页 + 做 1 次「锚定效应」小实验（问 5 个人同一个价格）</td><td>21 条 + 工具：词频脚本</td></tr>
+    <tr><td>W10</td><td>《影响力》第 1–2 章</td><td>B 站搜「互惠 承诺一致」</td><td>读 15 页 + 记 2 个自己被说服的经历</td><td>第 5 篇</td></tr>
+    <tr><td>W11</td><td>第 3–4 章</td><td>B 站搜「社会认同 喜好」</td><td>读 15 页 + 写 1 页「怎么用在我做的产品上」</td><td>工具：情绪词统计</td></tr>
+    <tr><td>W12</td><td>全部回看</td><td>挑一集最有用的重看</td><td>100 条观察分类 → 提炼成 1 页</td><td><b>心理作品集 v1</b></td></tr>
+  </table></div>
+  <div class="note"><b>25 个资源怎么用</b>：一周只碰一本书 + 一个视频源。学习台「资源库」里没写进这一列的东西，这周不看。看到一半想换 = 永远看不完。</div>
+
+  <div class="note">别停在「我觉得他这人挺有意思」。每条记录必须分两栏：<b>事实</b>（他说了什么、做了什么）与<b>推断</b>（我猜为什么）。分不开，就等于没练。</div>
+</section>
+
+<section id="t4">
+  <h2>④ 做项目找工作</h2>
+  <p class="lead">能力：把学过的东西变成能演示、能追问、能复现的作品 · 对口岗位：软通/华为生态的 Java 与 AI 应用岗</p>
+  <div class="note">简历上只放 3 个项目：<b>02 Java 权限系统</b>（过技术面）、<b>03 知识库 RAG</b>（证明会 AI 不只是调 API）、
+  <b>01 AIoT 平台</b>（让你在一百份长得一样的简历里被记住）。其余 7 个是加分位，按学期插进去，不占主线。</div>
+  <div class="tw"><table>
+    <tr><th>#</th><th>项目</th><th>学期</th><th>状态</th><th>下一步</th><th>简历上那一行</th></tr>
+    <tr><td>01</td><td><b>AIoT 环境监测与智能告警平台</b></td><td>大一下 2027-03~06</td><td class='dim'>未开始</td><td>先把 ESP32 点亮、温湿度上云</td><td>ESP32+MQTT+FastAPI，单机 7×24 稳定上报 20 万条</td></tr><tr><td>02</td><td><b>Spring Boot 权限管理系统</b></td><td>大二上 2027-09~12</td><td class='dim'>未开始</td><td>等 Java 基础过完再开</td><td>RBAC 五角色 30+ 接口，鉴权 P99 45ms→8ms</td></tr><tr><td>03</td><td><b>企业知识库问答（RAG）</b></td><td>大二上~寒假 2027-11~2028-02</td><td class='dim'>未开始</td><td>先补向量检索与评测</td><td>500 份文档 100 题评测集，召回 87% 准确 76%</td></tr><tr><td>04</td><td><b>MindSpore + 昇腾推理</b></td><td>大二下 2028-04~06</td><td class='dim'>未开始</td><td>跟课做，投入不超过 1 个月</td><td>同结构 PyTorch 对比，精度差&lt;1%，单张&lt;100ms</td></tr><tr><td>05</td><td><b>智能体多工具系统</b></td><td>大二下~大三上 2028-04~10</td><td class='dim'>未开始</td><td>先写 3 个工具 + 成功统计</td><td>function calling 三工具，20 任务成功率 82%</td></tr><tr><td>06</td><td><b>鸿蒙 ArkTS 应用</b></td><td>暑假 2028</td><td class='dim'>未开始</td><td>等实习同期做，别拖</td><td>上架一个鸿蒙应用</td></tr><tr><td>07</td><td><b>LoRA 微调对比实验</b></td><td>大三上 2028-09~11</td><td class='dim'>未开始</td><td>租 4090，先跑通再调</td><td>基座 vs 微调对比表 + 显存/耗时</td></tr><tr><td>08</td><td><b>AIoT 安全评估</b></td><td>大三上 2028-09~12</td><td class='dim'>未开始</td><td>只做授权范围内的八类检查</td><td>八类漏洞清单 + 修复报告</td></tr><tr><td>09</td><td><b>技术博客 + 开源</b></td><td>大一上 2026-11 起</td><td class='grn'>进行中</td><td>每周一篇，已上线 启明记</td><td>自写静态生成器 + 博客 4 篇</td></tr><tr><td>10</td><td><b>实习 + 毕设</b></td><td>大三下~大四 2029-03~2030-06</td><td class='dim'>未开始</td><td>大二下开始投递</td><td>实习 6 个月 + 转正意向</td></tr>
+  </table></div>
+</section>
+
+<section id="t5">
+  <h2>四年路线</h2>
+  <p class="lead">点开每一年看学期安排。判断标准只有一个：到那一学期结束，手里有没有能拿出来的东西。</p>
+  <details class='yr'><summary>大一（2026-09 ~ 2027-06）</summary><div class="tw"><table><tr><th>时间</th><th>主线</th><th>副线</th><th>这学期必须拿到的</th></tr><tr><td>大一上 2026 秋</td><td>09 技术博客起步</td><td>Python / Linux / Git</td><td class='grn'>12-18 前报上蓝桥杯；期末 1/4–1/17</td></tr><tr><td>大一寒假 2027-01~02</td><td>01 AIoT 打底</td><td>MQTT / 寒假减量</td><td class='grn'>板子点亮、本机看板</td></tr><tr><td>大一下 2027 春</td><td>01 AIoT 平台</td><td>蓝桥杯省赛 4/10–11、软考试考</td><td class='grn'>设备连续 7 天在线</td></tr><tr><td>暑假 2027</td><td>01 重构 + Docker</td><td>RAG 入门</td><td class='grn'>一条命令起全套</td></tr></table></div></details><details class='yr'><summary>大二（2027-09 ~ 2028-06）</summary><div class="tw"><table><tr><th>时间</th><th>主线</th><th>副线</th><th>这学期必须拿到的</th></tr><tr><td>大二上 2027 秋</td><td>02 Java 系统 + 03 知识库</td><td>软考中级 11 月（146 元）</td><td class='grn'>两个项目都有公网地址</td></tr><tr><td>寒假 2028</td><td>03 收尾 + 评测集</td><td>安全基线</td><td class='grn'>知识库 v1.0 + 100 题评测集</td></tr><tr><td>大二下 2028 春</td><td>04 MindSpore + 05 Agent</td><td>华为 ICT、蓝桥杯物联网</td><td class='grn'>华为生态项目落地</td></tr><tr><td>暑假 2028</td><td>06 鸿蒙应用 + 实习 8 周</td><td>实习投递</td><td class='grn'>上架一个鸿蒙应用 + 拿到暑期实习</td></tr></table></div></details><details class='yr'><summary>大三（2028-09 ~ 2029-06）</summary><div class="tw"><table><tr><th>时间</th><th>主线</th><th>副线</th><th>这学期必须拿到的</th></tr><tr><td>大三上 2028 秋</td><td>07 微调 + 08 安全评估</td><td>HCIA-AI（约 1400 元）</td><td class='grn'>微调对比表 + 安全报告</td></tr><tr><td>大三下 2029 春</td><td>10 实习 6 个月 + 毕设开题</td><td>转正沟通</td><td class='grn'>拿到转正意向</td></tr></table></div></details><details class='yr'><summary>大四（2029-09 ~ 2030-06）</summary><div class="tw"><table><tr><th>时间</th><th>主线</th><th>副线</th><th>这学期必须拿到的</th></tr><tr><td>大四上 2029 秋</td><td>10 毕设 + 秋招</td><td>软考高级（试考）</td><td class='grn'>签三方</td></tr><tr><td>大四下 2030 春</td><td>答辩 + 入职准备</td><td>—</td><td class='grn'>毕业 + 入职</td></tr></table></div></details>
+</section>
+
+<section id="t6">
+  <h2>证书与比赛 <span class="count" id="cd">—</span></h2>
+  <p class="lead">按时间排，标了「必做」的就是不能错过的。</p>
+  <div class="tw"><table>
+    <tr><th>时间</th><th>事项</th><th>说明</th><th>取舍</th></tr>
+    <tr><td>2026-12-18 14:00</td><td><b>蓝桥杯报名截止</b></td><td>300 元，需指导教师</td><td class='red'>必做</td></tr><tr><td>2027-01-04 ~ 01-17</td><td><b>期末考试周</b></td><td>先把绩点守住</td><td class='red'>必做</td></tr><tr><td>2027-04-10 / 11</td><td><b>蓝桥杯省赛（第 18 届）</b></td><td>训练按省一（200 题/15 套真题）</td><td class='dim'>已报名就去</td></tr><tr><td>2027-05 下旬</td><td><b>软考（试考）</b></td><td>感受题型，不设目标</td><td class='dim'>选做</td></tr><tr><td>2027-11 上旬</td><td><b>软考中级</b></td><td>广东 73 元/科，中级 146 元</td><td class='red'>必做</td></tr><tr><td>2028-06</td><td><b>华为 ICT 大赛</b></td><td>有队友再上</td><td class='dim'>选做</td></tr><tr><td>2028-09</td><td><b>HCIA-AI</b></td><td>约 1400 元，配合项目 04</td><td class='dim'>选做</td></tr><tr><td>2028 年内</td><td><b>鸿蒙 HCIA（H14-211）</b></td><td>200 USD，配合项目 06</td><td class='dim'>选做</td></tr><tr><td>2029-11</td><td><b>软考高级（试考）</b></td><td>别影响秋招</td><td class='dim'>选做</td></tr>
+  </table></div>
+  <div class="note">花钱的顺序：蓝桥杯 300 元 &gt; 软考中级 146 元 &gt; HCIA-AI 约 1400 元。
+  大一上只花蓝桥杯这一笔，其余等「确实要用」再花。</div>
+</section>
+
+<section id="t7">
+  <h2>技能雷达</h2>
+  <p class="lead">每学期末（1 月、7 月）把每一格重判一次：在用的、该试的、只观察的、该淘汰的。</p>
+  <div class='radar'><h4>采用（每天在用的）</h4><ul><li>Python</li><li>Java 17 / Spring Boot</li><li>SQL / MySQL</li><li>Git / GitHub</li><li>Prompt 与结构化输出</li><li>RAG 基础</li></ul></div><div class='radar'><h4>试验（这学期动手的）</h4><ul><li>MCP / function calling</li><li>vLLM 本地推理</li><li>Wireshark / 抓包</li><li>Docker Compose</li></ul></div><div class='radar'><h4>观察（先看不动手）</h4><ul><li>端侧小模型</li><li>具身智能</li><li>AI 心理测评</li><li>鸿蒙特有 API</li></ul></div><div class='radar'><h4>淘汰（别投入时间）</h4><ul><li>JSP / jQuery</li><li>无评测的 AI 套壳</li><li>爬虫写进简历</li><li>纯刷课不产出</li></ul></div>
+</section>
+
+<section id="t8">
+  <h2>写作与复盘</h2>
+  <p class="lead">写作不是文采，是把你做过的事讲清楚的能力。面试时说得清，是因为先写清楚过。</p>
+  <div class="card" style="margin:12px 0"><div class="big">博客：启明记</div>
+  <p><b>地址：</b><a href="https://qicongwu888.github.io/" target="_blank" rel="noopener">qicongwu888.github.io</a></p>
+  <p><b>怎么写：</b>本地写 <code>D:\2-代码项目\myblog\content\</code> 下的 .md → 双击 <code>发布.bat</code> → 约 1 分钟上线。<b>不要</b>在网页上直接改。</p>
+  <p><b>一篇的标准：</b>一个具体报错 + 一个具体判断 + 一个具体数字。</p></div>
+  <div class="tw"><table><tr><td>每周一篇，800 字左右</td><td>写这周真踩过的坑：错在哪、怎么想通的、下次怎么防</td></tr><tr><td>四个能写的素材</td><td>① 一道题的 WA 与修复 ② 一次环境报错 ③ 一个工具用法 ④ 一本书里的一条结论</td></tr><tr><td>发布方式</td><td>D:\2-代码项目\myblog 里新建 content\日期-标题.md，双击 发布.bat</td></tr><tr><td>已上线</td><td>https://qicongwu888.github.io/ （启明记，4 篇）</td></tr></table></div>
+  <div class="note">每周一篇的最低标准：<b>有一个具体的报错、一个具体的判断、一个具体的数字</b>。三个都没有，就是流水账。</div>
+</section>
+
+<section id="t9">
+  <h2>一周时间表 <span class="count" id="sdow">今天</span></h2>
+  <p class="lead">精确到分钟。按你的真实课表排的：周一满课到 22:00 所以不排刷题；周三下午 13:50–17:20 是最大的一块；周二、四晚上和周末是主力。</p>
+  <div class="card" style="margin:10px 0">
+    <b>四种颜色</b>：<span class="red">红 = 专业课</span>（不能动，跟不上要重修）· <span class="dim">灰 = 水课</span>（在里面做作业和英语）·
+    <span class="grn">绿 = 高效块</span>（只刷题、写代码、写文章）· 其余 = 生活与缓冲。
+  </div>
+  <div class="note"><b>三条铁律</b>：① 作业和英语必须在水课清掉，晚上 21:00 后的高效块只留给蓝桥杯 ② 水课不写代码不刷题（写出来是错的，等于双倍时间）
+  ③ 点名、随堂测、要发言，立刻放下手上的事。</div>
+
+  <details id="sd0"><summary>周一 · 满课到 22:00（不排刷题）</summary>
+    <div class="tw"><table>
+      <tr><th>时间</th><th>类型</th><th>做什么</th></tr>
+      <tr><td>06:50–07:20</td><td>生活</td><td>起床、洗漱、拉伸 10 分钟</td></tr>
+      <tr><td>07:20–07:50</td><td>生活</td><td>早饭 + 走到信义楼</td></tr>
+      <tr><td>08:00–09:40</td><td><span class="red">课</span></td><td>高等数学（信义楼 303）——这门不能摸鱼</td></tr>
+      <tr><td>09:40–10:00</td><td>英语</td><td>课间 15 分钟背单词，手机就够</td></tr>
+      <tr><td>10:00–11:40</td><td><span class="dim">水课</span></td><td>思政 / 形势与政策（信义楼 207）→ 掏当天课后作业出来做</td></tr>
+      <tr><td>11:40–12:30</td><td>生活</td><td>午饭</td></tr>
+      <tr><td>12:30–13:40</td><td>生活</td><td>午休 25 分钟 + 英语单词 15 分钟</td></tr>
+      <tr><td>14:00–15:40</td><td><span class="red">课</span></td><td>人工智能 + 信息技术（明辨楼 206）</td></tr>
+      <tr><td>16:00–17:40</td><td><span class="red">课</span></td><td>体育（中山公园）</td></tr>
+      <tr><td>17:40–18:30</td><td>生活</td><td>晚饭</td></tr>
+      <tr><td>18:30–18:55</td><td>生活</td><td>自由 / 发呆，别安排事</td></tr>
+      <tr><td>19:00–20:40</td><td><span class="red">课</span></td><td>日语（致知楼 205；实际排到 22:00）</td></tr>
+      <tr><td>20:40–21:20</td><td>生活</td><td>回宿舍、洗漱</td></tr>
+      <tr><td>21:20–21:50</td><td>记录</td><td>今天 5 行 + 明天三件事</td></tr>
+      <tr><td>21:50–22:10</td><td>复盘</td><td>只看错题，不做新题（手机看，别开电脑）</td></tr>
+      <tr><td>22:10–23:00</td><td>生活</td><td>预睡，23:00 熄灯</td></tr>
+    </table></div>
+    <div class="note">这一天唯一的任务：<b>把作业和单词清掉，别欠到周二</b>。</div>
+  </details>
+
+  <details id="sd1"><summary>周二 · 蓝桥杯 2.5 小时（主力时段一）</summary>
+    <div class="tw"><table>
+      <tr><th>时间</th><th>类型</th><th>做什么</th></tr>
+      <tr><td>06:50–07:20</td><td>生活</td><td>起床、洗漱</td></tr>
+      <tr><td>07:20–07:50</td><td>生活</td><td>早饭 + 通勤</td></tr>
+      <tr><td>08:00–09:40</td><td><span class="dim">水课</span></td><td>心理健康（博学楼 206）→ 心理线读书 40 分钟（这课内容和心理线重叠）</td></tr>
+      <tr><td>10:00–11:40</td><td>课 / 作业</td><td>高语（明辨楼 205，单周）；双周空 → 写作业</td></tr>
+      <tr><td>11:40–12:30</td><td>生活</td><td>午饭</td></tr>
+      <tr><td>12:30–13:40</td><td>生活</td><td>午休 + 英语单词 15 分钟</td></tr>
+      <tr><td>14:00–15:40</td><td><span class="red">课</span></td><td>大学英语（信义楼 407）</td></tr>
+      <tr><td>16:00–17:40</td><td>作业</td><td>当天作业（水课没清完的在这里补）</td></tr>
+      <tr><td>17:40–18:40</td><td>生活</td><td>晚饭 + 休息</td></tr>
+      <tr><td>19:00–21:30</td><td><span class="grn">高效</span></td><td><b>蓝桥杯 3 题</b>：先易后难，卡住 20 分钟就看题解，每题写一句思路</td></tr>
+      <tr><td>21:30–22:00</td><td>健身</td><td>弹力带 / 单杠 25 分钟</td></tr>
+      <tr><td>22:00–22:15</td><td>记录</td><td>5 行 + 明天三件事</td></tr>
+      <tr><td>22:15–23:00</td><td>生活</td><td>洗漱、预睡</td></tr>
+    </table></div>
+  </details>
+
+  <details id="sd2"><summary>周三 · 蓝桥杯 3 小时（最大的一块）</summary>
+    <div class="tw"><table>
+      <tr><th>时间</th><th>类型</th><th>做什么</th></tr>
+      <tr><td>07:30–08:00</td><td>生活</td><td>早饭</td></tr>
+      <tr><td>08:00–09:40</td><td><span class="dim">水课</span></td><td>计算机产业素养（百川楼 205）→ 整理待办、回消息（这门老师会转，别指望干重活）</td></tr>
+      <tr><td>10:00–11:40</td><td><span class="dim">水课</span></td><td>职业规划（博学楼 406）→ 英语泛读 1 篇</td></tr>
+      <tr><td>11:40–12:30</td><td>生活</td><td>午饭</td></tr>
+      <tr><td>12:30–13:40</td><td>生活</td><td>午休</td></tr>
+      <tr><td>13:50–15:50</td><td><span class="grn">高效</span></td><td><b>蓝桥杯 3 题</b>：把最难的一批放这里（今天脑子最清醒）</td></tr>
+      <tr><td>15:50–16:10</td><td>生活</td><td>起来走动、喝水</td></tr>
+      <tr><td>16:10–17:20</td><td><span class="grn">高效</span></td><td><b>蓝桥杯 1 题 + 昨天错题重写</b></td></tr>
+      <tr><td>17:20–18:10</td><td>生活</td><td>晚饭</td></tr>
+      <tr><td>18:10–18:50</td><td>作业</td><td>当天作业（周三通常最少）</td></tr>
+      <tr><td>19:00–20:40</td><td><span class="red">课</span></td><td>日语（致知楼 205）</td></tr>
+      <tr><td>20:40–21:25</td><td>健身</td><td>45 分钟：户外跑 / 单杠 / 弹力带</td></tr>
+      <tr><td>21:25–22:00</td><td>记录</td><td>5 行 + 错题回看</td></tr>
+    </table></div>
+    <div class="note">这一天是整周的地基。<b>周三塌了，这周的 10 小时就没了</b>。</div>
+  </details>
+
+  <details id="sd3"><summary>周四 · 蓝桥杯 2.5 小时（主力时段二）</summary>
+    <div class="tw"><table>
+      <tr><th>时间</th><th>类型</th><th>做什么</th></tr>
+      <tr><td>06:50–07:50</td><td>生活</td><td>起床、早饭、通勤</td></tr>
+      <tr><td>08:00–09:40</td><td><span class="red">课</span></td><td>高语（明辨楼 206）</td></tr>
+      <tr><td>10:00–11:40</td><td>课 / 作业</td><td>体育（12–13 周）；其余周 → 作业</td></tr>
+      <tr><td>11:40–12:30</td><td>生活</td><td>午饭</td></tr>
+      <tr><td>12:30–13:40</td><td>生活</td><td>午休 + 单词 15 分钟</td></tr>
+      <tr><td>14:00–15:40</td><td><span class="red">课</span></td><td>大学英语（信义楼 506）</td></tr>
+      <tr><td>16:00–17:40</td><td><span class="dim">水课</span></td><td>思政（信义楼 306）→ 作业</td></tr>
+      <tr><td>17:40–18:30</td><td>生活</td><td>晚饭</td></tr>
+      <tr><td>19:00–21:30</td><td><span class="grn">高效</span></td><td><b>蓝桥杯 2–3 题 + 昨天错题重写</b>（重写比做新题有用）</td></tr>
+      <tr><td>21:30–22:00</td><td>健身</td><td>25 分钟</td></tr>
+      <tr><td>22:00–22:15</td><td>记录</td><td>5 行</td></tr>
+    </table></div>
+  </details>
+
+  <details id="sd4"><summary>周五 · 限时训练 + 写作</summary>
+    <div class="tw"><table>
+      <tr><th>时间</th><th>类型</th><th>做什么</th></tr>
+      <tr><td>06:50–07:50</td><td>生活</td><td>起床、早饭、通勤</td></tr>
+      <tr><td>08:00–09:40</td><td><span class="red">课</span></td><td>高等数学（信义楼 303）</td></tr>
+      <tr><td>09:40–11:40</td><td>作业</td><td>空档：清作业 + 补本周欠的</td></tr>
+      <tr><td>11:40–12:30</td><td>生活</td><td>午饭</td></tr>
+      <tr><td>12:30–13:40</td><td>生活</td><td>午休</td></tr>
+      <tr><td>14:00–15:40</td><td><span class="dim">水课</span></td><td>军事理论（博学楼 113）→ 英语泛读</td></tr>
+      <tr><td>15:40–16:30</td><td>缓冲</td><td>杂事 / 回消息（超过 50 分钟就砍掉这一段）</td></tr>
+      <tr><td>16:30–19:00</td><td><span class="grn">高效</span></td><td><b>限时 2 题</b>：60 分钟计时做完，剩下时间对答案、记坑</td></tr>
+      <tr><td>19:00–19:40</td><td>生活</td><td>晚饭</td></tr>
+      <tr><td>19:40–21:00</td><td>健身 / 自由</td><td>爱动就动，不想动就休息</td></tr>
+      <tr><td>21:00–22:00</td><td>写作</td><td>博客（两周 1 篇）：一个报错 + 一个判断 + 一个数字</td></tr>
+      <tr><td>22:00–22:10</td><td>记录</td><td>5 行 + 本周总结三条</td></tr>
+    </table></div>
+  </details>
+
+  <details id="sd5"><summary>周六 · 刷题 3 小时 + 项目 2.5 小时</summary>
+    <div class="tw"><table>
+      <tr><th>时间</th><th>类型</th><th>做什么</th></tr>
+      <tr><td>07:30–08:10</td><td>生活</td><td>起床、早饭（周末可以多睡 40 分钟，别再多）</td></tr>
+      <tr><td>09:00–10:40</td><td><span class="grn">高效</span></td><td><b>蓝桥杯 2 题</b></td></tr>
+      <tr><td>10:40–11:00</td><td>生活</td><td>休息</td></tr>
+      <tr><td>11:00–12:00</td><td><span class="grn">高效</span></td><td><b>蓝桥杯 2 题</b></td></tr>
+      <tr><td>12:00–13:00</td><td>生活</td><td>午饭</td></tr>
+      <tr><td>13:00–14:00</td><td>生活</td><td>午休</td></tr>
+      <tr><td>14:00–16:30</td><td><span class="grn">高效</span></td><td><b>项目写代码</b>：AIoT / 博客 / 小工具，只推进一步，推完提交</td></tr>
+      <tr><td>16:30–17:30</td><td>健身</td><td>户外 / 单杠</td></tr>
+      <tr><td>17:30–18:30</td><td>生活</td><td>晚饭</td></tr>
+      <tr><td>19:00–20:30</td><td>复盘</td><td>本周错题重做</td></tr>
+      <tr><td>20:30–21:00</td><td>记录</td><td>放松 / 记录</td></tr>
+    </table></div>
+  </details>
+
+  <details id="sd6"><summary>周日 · 真题 / 补欠 + 周五计划会</summary>
+    <div class="tw"><table>
+      <tr><th>时间</th><th>类型</th><th>做什么</th></tr>
+      <tr><td>08:00–08:40</td><td>生活</td><td>早饭</td></tr>
+      <tr><td>09:00–11:30</td><td><span class="grn">高效</span></td><td>单周：<b>补欠的题</b>；双周：<b>真题上半</b>（09:00–13:00 整套 4 小时，不查资料）</td></tr>
+      <tr><td>11:30–13:00</td><td>生活</td><td>午饭 + 休息</td></tr>
+      <tr><td>13:00–15:00</td><td><span class="grn">高效</span></td><td>真题下半（真题日）／平时：把本周欠的清掉</td></tr>
+      <tr><td>15:00–16:00</td><td>心理</td><td>书桌 30 分钟 + 手机 10 分钟</td></tr>
+      <tr><td>16:00–17:00</td><td>健身</td><td>有氧</td></tr>
+      <tr><td>17:00–18:00</td><td>生活</td><td>晚饭</td></tr>
+      <tr><td>19:30–20:00</td><td>计划</td><td><b>周会 30 分钟</b>：上周哪塌了、下周七个格子只定三件事</td></tr>
+      <tr><td>20:00–20:30</td><td>记录</td><td>周复盘：完成率、最卡的一件事、下周一的第一个动作</td></tr>
+    </table></div>
+  </details>
+
+  <div class="note"><b>本周时间总账</b>：高效块 21.5 小时（周二 2.5 + 周三 5 + 周四 2.5 + 周五 2.5 + 周六 3 + 周日 4.5 + 周一 0.5 里的碎片）·
+  水课可用 6.5 小时（作业 3 / 英语 2 / 安全与心理 1.5）· 健身 4 小时。<b>合计 28 小时</b>。详细账在 <a href="时间账.md">时间账.md</a>。</div>
+</section>
+
+<footer>
+  学习总站 v1 · 生成于 2026-11-28 · 子站：<a href="学习台.html">心理学习台</a> ·
+  <a href="安全台.html">安全台</a> · <a href="https://qicongwu888.github.io/" target="_blank" rel="noopener">博客（启明记）</a> · 文档在 <code>D:\学习总站\文档\</code> · <a href="洛谷刷题表.md">洛谷刷题表</a> · <a href="时间账.md">时间账</a> · <a href="书单-待下单.md">买书清单</a>
+</footer>
+</div>
+<script>
+const PLAN = {"1": [["12:40–12:55", "英语", "听或读 15 分钟，手机放远点", "英语", "所有技术岗", "能读英文文档"], ["21:50–22:00", "心理", "手机 10 分钟：看一节课或一段长文", "理解人", "用户研究/产品", "能说清人为什么这么做"], ["22:00–22:10", "记录", "今天 5 行：做完什么、卡在哪、明天三件事", "复盘", "所有岗位", "每周有连续性记录"]], "2": [["12:40–12:55", "英语", "听或读 15 分钟", "英语", "所有技术岗", "能读英文文档"], ["19:00–21:30", "主项目", "蓝桥杯 2 题（洛谷入门题单）+ 每题写一句思路", "算法", "软件开发", "Python 解题 200 题"], ["21:30–21:55", "安全", "25 分钟：本周 W2，按安全台今日模板做", "安全", "安全运营", "懂基础攻防与法条"], ["22:00–22:10", "心理", "手机 10 分钟", "理解人", "用户研究", "能说清人为什么这么做"], ["22:10–22:20", "记录", "5 行记录 + 明天三件事", "复盘", "所有岗位", "每周有连续性记录"]], "3": [["14:30–17:00", "主项目", "蓝桥杯 4 题（整块时间，先易后难，卡 20 分钟看题解）", "算法", "软件开发", "Python 解题 200 题"], ["17:00–17:30", "心理", "书桌 30 分钟：读 20 页 + 写 3 条观察", "理解人", "用户研究", "100 条结构化观察记录"], ["19:00–19:15", "英语", "听或读 15 分钟", "英语", "所有技术岗", "能读英文文档"], ["22:00–22:10", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]], "4": [["19:00–20:45", "主项目", "蓝桥杯 2 题 + 把昨天的错题重写一遍", "算法", "软件开发", "Python 解题 200 题"], ["20:45–21:10", "安全", "25 分钟：安全台今日模板", "安全", "安全运营", "懂基础攻防与法条"], ["21:20–21:30", "心理", "手机 10 分钟", "理解人", "用户研究", "能说清人为什么这么做"], ["21:30–21:40", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]], "5": [["16:30–18:30", "主项目", "本周周测：2 题限时 60 分钟，剩下时间对答案", "算法", "软件开发", "能限时独立解题"], ["18:30–19:15", "健身", "户外或弹力带 45 分钟", "体能", "所有岗位", "能扛住实习强度"], ["20:00–20:25", "安全", "25 分钟：安全台今日模板", "安全", "安全运营", "懂基础攻防与法条"], ["21:00–21:30", "心理", "书桌 30 分钟", "理解人", "用户研究", "100 条结构化观察记录"], ["22:00–22:10", "记录", "5 行记录 + 本周复盘三条", "复盘", "所有岗位", "每周有连续性记录"]], "6": [["09:00–12:00", "主项目", "整块 3 小时：先 4 题，再写一篇题解或博客草稿", "算法+写作", "软件开发", "有公网博客和题解"], ["14:00–14:30", "心理", "书桌 30 分钟：本周读到的一个人性结论", "理解人", "用户研究", "能说清人为什么这么做"], ["15:40–16:40", "写作", "把本周一道题写成 800 字：错在哪、怎么想通的", "写作", "所有岗位", "博客持续更新"], ["17:00–17:45", "健身", "户外或单杠 45 分钟", "体能", "所有岗位", "能扛住实习强度"], ["22:00–22:10", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]], "0": [["09:30–10:15", "健身", "有氧或拉伸 45 分钟", "体能", "所有岗位", "能扛住实习强度"], ["15:00–17:00", "主项目", "补欠的题 + 下周计划：只定三件事", "算法+计划", "软件开发", "每周有明确交付"], ["17:00–17:10", "心理", "手机 10 分钟", "理解人", "用户研究", "能说清人为什么这么做"], ["19:30–20:00", "计划", "30 分钟计划会：上周哪塌了、下周排七个格子", "复盘", "所有岗位", "能自己排优先级"], ["22:00–22:10", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]]};
+const CERTS = [["2026-12-18 14:00", "蓝桥杯报名截止", "2026-12-18"], ["2027-01-04 ~ 01-17", "期末考试周", "2027-01-04"], ["2027-04-10 / 11", "蓝桥杯省赛（第 18 届）", "2027-04-10"], ["2027-05 下旬", "软考（试考）", "2027-05-20"], ["2027-11 上旬", "软考中级", "2027-11-01"], ["2028-06", "华为 ICT 大赛", "2028-06-01"], ["2028-09", "HCIA-AI", "2028-09-01"], ["2028 年内", "鸿蒙 HCIA（H14-211）", "2028-10-01"], ["2029-11", "软考高级（试考）", "2029-11-01"]];
+const WD = ["周日","周一","周二","周三","周四","周五","周六"];
+
+// 特殊时段：优先级高于按星期生成的任务
+const OVERRIDE = [
+  { from: "2027-01-04", to: "2027-01-17", title: "期末考试周", items: [
+    ["09:00–11:30", "复习", "先复习今天要考的那门，只做真题和笔记", "绩点", "所有岗位", "GPA 不拖后腿"],
+    ["14:00–16:30", "复习", "第二门：错题本过一遍，不学新东西", "绩点", "所有岗位", "GPA 不拖后腿"],
+    ["21:00–21:30", "心理", "书桌 30 分钟，当放松", "理解人", "用户研究", "能说清人为什么这么做"],
+    ["22:00–22:10", "记录", "今天复习到哪、明天考什么", "复盘", "所有岗位", "每周有连续性记录"]
+  ]},
+  { from: "2027-01-18", to: "2027-02-28", title: "寒假", items: [
+    ["09:00–12:00", "主项目", "蓝桥杯 3 题 + 一套真题（周末整套限时）", "算法", "软件开发", "寒假刷完 15 套真题"],
+    ["14:00–16:00", "主项目", "AIoT：ESP32 点亮、温湿度上云", "工程", "物联网开发", "ESP32+MQTT 跑通"],
+    ["16:30–17:15", "安全", "W5–W9：加固 / 日志 / 应急响应，按安全台走", "安全", "安全运营", "懂基础攻防与法条"],
+    ["20:00–20:30", "心理", "书桌 30 分钟", "理解人", "用户研究", "100 条结构化观察记录"],
+    ["22:00–22:10", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]
+  ]}
+];
+
+function pickItems() {
+  for (let i = 0; i < OVERRIDE.length; i++) {
+    const o = OVERRIDE[i];
+    if (iso >= o.from && iso <= o.to) return { title: o.title, items: o.items };
+  }
+  return { title: "", items: PLAN[String(d.getDay())] || [] };
+}
+const d = new Date();
+const iso = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+document.getElementById("today").textContent = iso + " " + WD[d.getDay()];
+const key = "hub-check-" + iso;
+let state = JSON.parse(localStorage.getItem(key) || "{}");
+
+function render() {
+  const picked = pickItems();
+  const items = picked.items;
+  const box = document.getElementById("planbox");
+  document.getElementById("period").textContent = picked.title ? "（" + picked.title + "模式）" : "";
+  box.innerHTML = items.map(function (it, i) {
+    const on = state[i] ? "checked" : "";
+    const cls = state[i] ? "task done" : "task";
+    return "<div class='" + cls + "'><div class='meta'><b>" + it[1] + "</b><br>" + it[0] + "</div>"
+         + "<div class='body'><label class='chk'><input type='checkbox' data-i='" + i + "' " + on + ">"
+         + "<span>" + it[2] + "</span></label>"
+         + "<div class='why'>能力：" + it[3] + " · 岗位：" + it[4] + "</div>"
+         + "<div class='cv'>简历上写：" + it[5] + "</div></div></div>";
+  }).join("");
+  box.querySelectorAll("input[type=checkbox]").forEach(function (cb) {
+    cb.addEventListener("change", function (e) {
+      state[e.target.dataset.i] = e.target.checked;
+      localStorage.setItem(key, JSON.stringify(state));
+      count();
+      e.target.closest(".task").classList.toggle("done", e.target.checked);
+    });
+  });
+  count();
+}
+
+function count() {
+  const items = pickItems().items;
+  const done = items.filter(function (_, i) { return state[i]; }).length;
+  document.getElementById("cnt").textContent = done + " / " + items.length;
+  document.getElementById("pbar").style.width = items.length ? (done * 100 / items.length) + "%" : "0";
+}
+
+function clearToday() {
+  state = {};
+  localStorage.removeItem(key);
+  render();
+}
+
+function exportCSV() {
+  const items = pickItems().items;
+  const rows = [["日期","时间","线","任务","能力","岗位","简历句","完成"]];
+  items.forEach(function (it, i) {
+    rows.push([iso, it[0], it[1], it[2], it[3], it[4], it[5], state[i] ? "1" : "0"]);
+  });
+  const csv = "\ufeff" + rows.map(function (r) {
+    return r.map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(",");
+  }).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
+  a.download = "打卡-" + iso + ".csv";
+  a.click();
+}
+
+function countdown() {
+  let best = null;
+  CERTS.forEach(function (c) {
+    const t = new Date(c[2] + "T00:00:00");
+    const days = Math.ceil((t - new Date(iso + "T00:00:00")) / 86400000);
+    if (days >= 0 && (best === null || days < best.days)) best = {days: days, name: c[1]};
+  });
+  const el = document.getElementById("cd");
+  el.textContent = best ? ("最近：" + best.name + "，还有 " + best.days + " 天") : "近期没有硬节点";
+}
+
+render();
+countdown();
+
+// 一周时间表：自动展开并高亮今天
+(function () {
+  var dow = (new Date().getDay() + 6) % 7;   // 0=周一 … 6=周日
+  var box = document.getElementById("sd" + dow);
+  if (box) { box.open = true; }
+  var lab = document.getElementById("sdow");
+  if (lab) { lab.textContent = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][dow] + " · 今天"; }
+})();
+</script>
+</body></html>
