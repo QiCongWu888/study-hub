@@ -2,9 +2,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:16px 16px 60px;background:#0e1116;color:#e6e6e6}a{color:#7fb3ff;text-decoration:none}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#c9d1d9;border-left:3px solid #1f6feb;padding-left:8px}.top{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:10px 0}.top b{color:#58a6ff}.k{display:inline-block;background:#1b2430;color:#9ad;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}.card{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:12px 0}.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.pid{font-weight:700;color:#e6e6e6}.nm{color:#c9d1d9}.st{font-size:12px;padding:1px 8px;border-radius:10px}.ac{background:#12341f;color:#4caf50}.wa{background:#3a1a1a;color:#e57373}.meta{font-size:12px;color:#8b949e;margin:4px 0 8px}.sec{font-size:13px;color:#8b949e;margin:10px 0 4px;font-weight:600}ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}.ai{background:#0f1a26;border:1px solid #1c3a5c;border-radius:8px;padding:8px 12px;margin-top:10px}.ai .t{color:#58a6ff;font-size:12px;font-weight:700;margin-bottom:4px}@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}</style>
 <p><a href="../index.html">← 回总站</a></p><h1>做题笔记</h1>
-<div class='top'><b>累计 4 题</b>，一次过 2 题（50%），提交 8 次。　提交结果：RE 2、WA 2</div>
-<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div><span class="k">字符串读入 ×1</span><span class="k">切片反转 ×1</span><span class="k">别用 float ×1</span><span class="k">字符 ×1</span><span class="k">ASCII ×1</span><span class="k">大小写 ×1</span><span class="k">输入两个整数 ×1</span><span class="k">split ×1</span></div>
-<h2>2026-11-29　4 题 · 提交 8 次 · 一次过 2</h2>
+<div class='top'><b>累计 5 题</b>，一次过 3 题（60%），提交 9 次。　提交结果：RE 2、WA 2</div>
+<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div><span class="k">浮点除法 ×1</span><span class="k">保留三位小数 ×1</span><span class="k">整数乘法 ×1</span><span class="k">字符串读入 ×1</span><span class="k">切片反转 ×1</span><span class="k">别用 float ×1</span><span class="k">字符 ×1</span><span class="k">ASCII ×1</span></div>
+<h2>2026-11-29　5 题 · 提交 9 次 · 一次过 3</h2>
+<div class='card'><div class='hd'><span class='pid'>P5706</span><span class='nm'>【深基2.例8】再分肥宅水</span><span class='st ac'>AC</span></div>
+<div class='meta'>10 分钟 · 提交 1 次</div>
+<div><span class="k">浮点除法</span><span class="k">保留三位小数</span><span class="k">整数乘法</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>AC</b>　21:11:59 93B，105ms / 4.40MB，100 分 —— 一次通过</li>
+</ul>
+<div class='sec'>卡在哪</div><div>无，一次过</div>
+<div class='sec'>下次遇到同类先做</div><div>看到保留 3 位小数，直接写 f-string 的 :.3f，不要先 round 再 print</div>
+<div class='ai'><div class='t'>AI 复盘 · 入门题细讲</div>
+<div class='sec'>真正用到的知识点</div><ul><li>一行读入多个数</li><li>浮点除法</li><li>f-string 保留小数</li><li>整数与浮点的区别</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>input().split()</code>　把一行按空格切开，'7.5 3' 变成 ['7.5','3']</li><li><code>map(float, ...)</code>　把切出来的每一段都转成小数</li><li><code>f-string 的 :.3f</code>　冒号后面 .3f 表示保留 3 位小数并四舍五入</li><li><code>int(x)</code>　把小数截断成整数（不是四舍五入），人数/个数一定要转</li></ul>
+<div class='sec'>一步一步</div><ol><li>t, n = map(float, input().split()) 一行读入饮料量 t 和人数 n</li><li>print(f"{t / n:.3f}") 每人分到的毫升数，保留 3 位小数</li><li>print(int(n) * 2) 每人 2 个杯子，总共 n*2 个，必须输出整数</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>只提交一次 93B：105ms / 4.40MB，直接 AC</li></ul>
+<div class='sec'>最容易搞错</div><div>n 如果是 float，n*2 会输出 6.0 而不是 6；涉及个数的变量读完立刻 int()</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>t, n = map(float, input().split())
+print(f"{t / n:.3f}")
+print(int(n) * 2)</code></pre>
+<div class='sec'>下次先做</div><div>先分清哪些变量是量（可带小数）、哪些是个数（必须整数），读入时就分好类型</div>
+</div>
+</div>
 <div class='card'><div class='hd'><span class='pid'>P5705</span><span class='nm'>【深基2.例7】数字反转</span><span class='st ac'>AC</span></div>
 <div class='meta'>4 分钟 · 提交 4 次</div>
 <div><span class="k">字符串读入</span><span class="k">切片反转</span><span class="k">别用 float</span></div>
