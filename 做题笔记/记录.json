@@ -65,9 +65,9 @@
   "date": "2026-11-29",
   "pid": "P5704",
   "name": "【深基2.例6】字母转换",
-  "tags": "字符、ASCII、大小写",
-  "minutes": "8",
   "status": "AC",
+  "minutes": "8",
+  "tags": "字符、ASCII、大小写",
   "subs": [
    {
     "status": "AC",
@@ -75,7 +75,7 @@
    }
   ],
   "stuck": "无",
-  "next": "小写转大写直接 c.upper()，或 chr(ord(c)-32)",
+  "next": "小写转大写直接 c.upper()",
   "ai": {
    "知识点": [
     "ord() 取 ASCII 码",
