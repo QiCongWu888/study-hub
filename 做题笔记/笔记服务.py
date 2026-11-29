@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import threading
+import urllib.request
 import webbrowser
 from datetime import date, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -22,6 +23,58 @@ SITE = BASE.parent  # D:\学习总站
 PORT = 8766
 
 DIARY.mkdir(exist_ok=True)
+KEYFILE = BASE / "api-key.txt"
+AI_MODEL = "deepseek-chat"
+AI_URL = "https://api.deepseek.com/chat/completions"
+
+
+def load_key():
+    k = (os.environ.get("DEEPSEEK_API_KEY") or "").strip()
+    if k:
+        return k
+    if KEYFILE.exists():
+        for line in KEYFILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                return line
+    return ""
+
+
+AI_SYS = (
+    "你是算法竞赛教练，给大一学生的洛谷做题记录写复盘。只输出 JSON，不要多余文字。"
+    "格式：{\"知识点\":[\"3-6 个真正用到的知识点，具体到语法或算法名\"],"
+    "\"每次提交\":[\"第1次WA的原因诊断，指出他代码里最可能的错\",...],"
+    "\"一句话改进\":\"下次遇到同类题最先做的一个动作\","
+    "\"易混点\":\"这道题最容易搞错的一处\"}"
+)
+
+
+def ai_note(rec, key):
+    if not key:
+        return None
+    payload = {
+        "pid": rec.get("pid"), "name": rec.get("name"), "tags": rec.get("tags"),
+        "status": rec.get("status"), "minutes": rec.get("minutes"),
+        "subs": rec.get("subs"), "stuck": rec.get("stuck"), "next": rec.get("next"),
+    }
+    body = {
+        "model": AI_MODEL,
+        "temperature": 0.3,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": AI_SYS},
+            {"role": "user", "content": "做题记录：" + json.dumps(payload, ensure_ascii=False)},
+        ],
+    }
+    req = urllib.request.Request(
+        AI_URL,
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + key},
+    )
+    with urllib.request.urlopen(req, timeout=90) as r:
+        j = json.loads(r.read().decode("utf-8"))
+    txt = j["choices"][0]["message"]["content"]
+    return json.loads(txt)
 
 
 def load():
@@ -45,7 +98,7 @@ def stat_items(rows):
     n = len(rows)
     ac = sum(1 for r in rows if r.get("status") == "AC")
     subs = sum(len(r.get("subs") or []) for r in rows)
-    first_ac = sum(1 for r in rows if (r.get("subs") or [{}])[-1].get("status") == "AC")
+    first_ac = sum(1 for r in rows if (r.get("subs") or [{}])[0].get("status") == "AC")
     pts = {}
     for r in rows:
         for p in split_tags(r.get("tags")):
@@ -84,6 +137,18 @@ def md_one(r):
         lines.append(f"- 卡在哪：{r['stuck']}")
     if r.get("next"):
         lines.append(f"- 下次遇到同类先做：{r['next']}")
+    ai = r.get("ai") or {}
+    if ai:
+        lines.append("")
+        lines.append("**AI 复盘**")
+        if ai.get("知识点"):
+            lines.append("- 真正用到的知识点：" + "、".join(map(str, ai["知识点"])))
+        for i, d in enumerate(ai.get("每次提交") or [], 1):
+            lines.append(f"- 第 {i} 次：{d}")
+        if ai.get("易混点"):
+            lines.append(f"- 最易搞错：{ai['易混点']}")
+        if ai.get("一句话改进"):
+            lines.append(f"- 下次先做：{ai['一句话改进']}")
     return "\n".join(lines)
 
 
@@ -106,8 +171,17 @@ def write_diary(d):
         out.append(md_one(r))
         out.append("")
     out.append("## 今天最该改的一件事")
-    if st["fail"]:
-        out.append(f"最多的提交结果是 {st['fail'][0][0]}，下一次同类题先按「{rows[-1].get('next') or '先手算样例再写代码'}」做。")
+    worst = None
+    for r in rows:
+        subs = r.get("subs") or []
+        if len(subs) > 1 or (subs and subs[0].get("status") != "AC"):
+            if worst is None or len(subs) > len(worst.get("subs") or []):
+                worst = r
+    if worst is not None:
+        out.append(f"{worst.get('pid','?')} {worst.get('name','')} 花了 {len(worst.get('subs') or [])} 次提交。"
+                   f"下次同类题先做：{worst.get('next') or '先手写样例再写代码'}")
+    elif st["fail"]:
+        out.append(f"最多的提交结果是 {st['fail'][0][0]}。")
     else:
         out.append("全部一次过，明天加一档难度。")
     f = DIARY / f"{d}.md"
@@ -191,6 +265,7 @@ button.ghost{background:#21262d;color:#c9d1d9}
 <div id="out"></div>
 <p class="tip">保存后自动写：<code>做题笔记\\日报\\日期.md</code> 和 <code>做题笔记\\题解.html</code>。
 勾选下面的按钮可顺手同步到手机版。</p>
+<p class="tip" id="st">AI：检测中…</p>
 <button type="button" class="ghost" onclick="push()">同步到手机版</button>
 <script>
 const S=["AC","WA","RE","TLE","MLE","CE","未提交"];
@@ -221,6 +296,11 @@ async function push(){
   const r=await fetch("/api/push",{method:"POST"});const j=await r.json();
   out.textContent=j.ok?"已同步，手机 1 分钟后可见":"同步失败："+j.error;
 }
+fetch("/api/status").then(r=>r.json()).then(j=>{
+  document.getElementById("st").textContent = j.ai
+    ? "AI：已接入 DeepSeek，保存时自动写复盘（知识点 / 每次提交错在哪 / 易混点）"
+    : "AI：未接入。把 DeepSeek 的 key 存成 api-key.txt（本目录）就自动写复盘；现在先出规则版。";
+}).catch(()=>{});
 </script></html>"""
 
 
@@ -237,7 +317,9 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path.startswith("/"):
+        if self.path.startswith("/api/status"):
+            self._send(200, json.dumps({"ai": bool(load_key())}, ensure_ascii=False))
+        elif self.path.startswith("/"):
             self._send(200, FORM.replace("__TODAY__", date.today().isoformat()), "text/html; charset=utf-8")
         else:
             self._send(404, "{}")
@@ -252,6 +334,12 @@ class H(BaseHTTPRequestHandler):
             rows = load()
             o["date"] = o.get("date") or date.today().isoformat()
             o["subs"] = [s for s in (o.get("subs") or []) if (s.get("status") or s.get("note"))]
+            key = load_key()
+            if key:
+                try:
+                    o["ai"] = ai_note(o, key)
+                except Exception as e:
+                    o["aiErr"] = str(e)[:150]
             rows.append(o)
             save_all(rows)
             f = write_diary(o["date"])
