@@ -1,0 +1,161 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免费课程清单</title><style>
+:root{--bg:#12141a;--fg:#e8eaf0;--dim:#9aa3b2;--line:#262b36;--card:#1a1e27;--acc:#4c9aff;--grn:#3ecf8e;--yel:#f5c451;--red:#ff6b6b}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fa;--fg:#1c2027;--dim:#5b6472;--line:#e3e6ec;--card:#fff;--acc:#1f6feb;--grn:#1a7f4b;--yel:#9a6b00;--red:#c92a2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:14px}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1;min-width:200px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font-size:14px}
+.tag{font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;color:var(--dim);cursor:pointer}
+.tag.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+h2{font-size:17px;margin:26px 0 8px;padding-left:10px;border-left:3px solid var(--acc)}
+.item{display:flex;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin:7px 0;background:var(--card)}
+.item .nm{font-weight:600;white-space:nowrap}
+.item .nm a{color:var(--fg)}
+.badge{font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.b-no{color:var(--grn);border-color:var(--grn)}
+.b-yes{color:var(--red);border-color:var(--red)}
+.b-mid{color:var(--yel);border-color:var(--yel)}
+.note{color:var(--dim);font-size:13px}
+.hide{display:none}
+footer{margin-top:36px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body><div class="wrap">
+<h1>免费课程清单</h1>
+<div class="sub">83 个站 · 更新 2026-11-29 · <a href="index.html">← 回总站</a></div>
+<div class="toolbar">
+  <input type="search" id="q" placeholder="搜网站名、用途，例如：算法 / 安全 / 中文 / 免费">
+  <span class="tag on" data-f="all">全部</span>
+  <span class="tag" data-f="no">不用梯子</span>
+  <span class="tag" data-f="zh">中文</span>
+</div>
+<div id="list"><h2>一、中文体系课（不用梯子，先从这里挖）</h2>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.icourse163.org/" target="_blank" rel="noopener">中国大学MOOC</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费旁听</span> <span class="note">国内最大慕课平台，985/211 的计算机课基本都有；证书收费，看课免费</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.xuetangx.com/" target="_blank" rel="noopener">学堂在线</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费旁听</span> <span class="note">清华发起，操作系统/数据结构等硬课质量高</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://open.163.com/" target="_blank" rel="noopener">网易公开课</a></div><div><span class="badge b-no">不用</span> <span class="badge">完全免费</span> <span class="note">TED、可汗学院、名校公开课的中文字幕搬运</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.bilibili.com/" target="_blank" rel="noopener">B 站</a></div><div><span class="badge b-no">不用</span> <span class="badge">完全免费</span> <span class="note">搜课名+学校名，如「哈工大 数据结构」；跟完记得做题，别只看</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.lanqiao.cn/" target="_blank" rel="noopener">蓝桥云课</a></div><div><span class="badge b-no">不用</span> <span class="badge">部分免费</span> <span class="note">蓝桥杯官方课与实验环境，免费区够入门</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.imooc.com/" target="_blank" rel="noopener">慕课网</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费区</span> <span class="note">前端/Java 免费入门课多，进阶收费</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.51zxw.net/" target="_blank" rel="noopener">我要自学网</a></div><div><span class="badge b-no">不用</span> <span class="badge">大部分免费</span> <span class="note">老旧但完整的软件教学，适合临时查操作</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.runoob.com/" target="_blank" rel="noopener">菜鸟教程</a></div><div><span class="badge b-no">不用</span> <span class="badge">完全免费</span> <span class="note">不是课，是速查手册；写代码时开在旁边</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://liaoxuefeng.com/books/python/" target="_blank" rel="noopener">廖雪峰 Python 教程</a></div><div><span class="badge b-no">不用</span> <span class="badge">完全免费</span> <span class="note">中文 Python 入门最省时间的一本在线书</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.hello-algo.com/" target="_blank" rel="noopener">Hello 算法</a></div><div><span class="badge b-no">不用</span> <span class="badge">完全免费开源</span> <span class="note">动画图解数据结构，配蓝桥杯正好</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://csdiy.wiki/" target="_blank" rel="noopener">CS 自学指南</a></div><div><span class="badge b-no">不用</span> <span class="badge">完全免费开源</span> <span class="note">按方向列课程+作业+难度，中国学生最实用的选课地图</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.icourse163.org/course/ZJU-9001" target="_blank" rel="noopener">浙江大学 翁恺 C 语言</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费旁听</span> <span class="note">C 语言入门口碑第一，编程底子从这来</span></div></div>
+<h2>二、国际名校公开课（多数要梯子，能直连的先看）</h2>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://ocw.mit.edu/" target="_blank" rel="noopener">MIT OpenCourseWare</a></div><div><span class="badge b-mid">不稳</span> <span class="badge">完全免费</span> <span class="note">麻省理工全课程资料，含讲义/作业/考试</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">CS50</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">哈佛神课，讲解节奏适合零基础，作业项目丰富</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">CS50 Python</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">短小精悍的 Python 专项，10 讲覆盖常用语法与测试</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://cs61a.org/" target="_blank" rel="noopener">Berkeley CS61A</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">SICP 现代版，Python 写解释器；作业公开</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://sp21.datastructur.es/" target="_blank" rel="noopener">Berkeley CS61B</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">数据结构课的标杆，Java 实现 + 项目</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://15445.courses.cs.cmu.edu/" target="_blank" rel="noopener">CMU 15-445 数据库</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">从零写一个存储引擎与查询执行器</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://algs4.cs.princeton.edu/" target="_blank" rel="noopener">Princeton Algorithms</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">算法教材配套站，代码与习题齐全</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://cs144.github.io/" target="_blank" rel="noopener">Stanford CS144 网络</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">写一个 TCP，理解计网不是背名词</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://pdos.csail.mit.edu/6.824/" target="_blank" rel="noopener">MIT 6.824 分布式</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">Raft/MapReduce 实验，进阶必做</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://online.stanford.edu/" target="_blank" rel="noopener">Stanford Online</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费旁听</span> <span class="note">部分课可免费看视频，证书收费</span></div></div>
+<h2>三、开源课程仓库（GitHub，全部免费）</h2>
+<div class="item" data-no="0" data-zh="1"><div class="nm"><a href="https://github.com/pkuflyingpig/cs-self-learning" target="_blank" rel="noopener">csdiy.wiki</a></div><div><span class="badge b-mid">不稳</span> <span class="badge">开源</span> <span class="note">CS 自学指南的仓库版，含课程评价</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://github.com/ossu/computer-science" target="_blank" rel="noopener">OSSU 计算机科学</a></div><div><span class="badge b-yes">要</span> <span class="badge">开源</span> <span class="note">社区维护的完整 CS 学位替代路线</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://github.com/ossu/data-science" target="_blank" rel="noopener">OSSU 数据科学</a></div><div><span class="badge b-yes">要</span> <span class="badge">开源</span> <span class="note">同上的数据科学版</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://github.com/TheOdinProject/curriculum" target="_blank" rel="noopener">The Odin Project</a></div><div><span class="badge b-yes">要</span> <span class="badge">开源</span> <span class="note">全栈 Web 免费路径，边学边做项目</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://github.com/freeCodeCamp/freeCodeCamp" target="_blank" rel="noopener">freeCodeCamp 课程仓库</a></div><div><span class="badge b-yes">要</span> <span class="badge">开源</span> <span class="note">几千小时交互课，源码全公开</span></div></div>
+<div class="item" data-no="0" data-zh="1"><div class="nm"><a href="https://github.com/jackfrued/Python-100-Days" target="_blank" rel="noopener">Python-100-Days</a></div><div><span class="badge b-mid">不稳</span> <span class="badge">开源</span> <span class="note">中文 Python 百日计划，从语法到爬虫</span></div></div>
+<div class="item" data-no="0" data-zh="1"><div class="nm"><a href="https://github.com/CyC2018/CS-Notes" target="_blank" rel="noopener">CS-Notes</a></div><div><span class="badge b-mid">不稳</span> <span class="badge">开源</span> <span class="note">计算机基础笔记，面试前刷</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">system-design-primer</a></div><div><span class="badge b-yes">要</span> <span class="badge">开源</span> <span class="note">系统设计入门，面试加分</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://github.com/jwasham/coding-interview-university" target="_blank" rel="noopener">coding-interview-university</a></div><div><span class="badge b-yes">要</span> <span class="badge">开源</span> <span class="note">从零到面试的长期清单</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://github.com/codecrafters-io/build-your-own-x" target="_blank" rel="noopener">build-your-own-x</a></div><div><span class="badge b-yes">要</span> <span class="badge">开源</span> <span class="note">手写数据库/编译器/操作系统等教程合集</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://teachyourselfcs.com/" target="_blank" rel="noopener">teachyourselfcs</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费</span> <span class="note">用 9 门课把 CS 学到可用，附推荐教材</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://github.com/prakhar1989/awesome-courses" target="_blank" rel="noopener">awesome-courses</a></div><div><span class="badge b-yes">要</span> <span class="badge">开源</span> <span class="note">各校公开课索引，找课用</span></div></div>
+<h2>四、动手练习站（学完马上写代码）</h2>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.freecodecamp.org/chinese/" target="_blank" rel="noopener">freeCodeCamp 中文</a></div><div><span class="badge b-no">不用</span> <span class="badge">完全免费</span> <span class="note">浏览器里直接写代码并判题，有中文界面</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://exercism.org/" target="_blank" rel="noopener">Exercism</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">100+ 语言的练习，可请导师点评</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.codewars.com/" target="_blank" rel="noopener">Codewars</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费</span> <span class="note">按等级出题，练语法手感</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.luogu.com.cn/" target="_blank" rel="noopener">洛谷</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费</span> <span class="note">蓝桥杯主战场，题单按官方整理</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://leetcode.cn/" target="_blank" rel="noopener">力扣</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费区</span> <span class="note">面试算法，中文站速度快</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.lanqiao.cn/" target="_blank" rel="noopener">蓝桥云课 实验</a></div><div><span class="badge b-no">不用</span> <span class="badge">部分免费</span> <span class="note">在线实验环境，不用装虚拟机</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.hackerrank.com/" target="_blank" rel="noopener">HackerRank</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费</span> <span class="note">题目分类清晰，含数据库与正则</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.codecademy.com/" target="_blank" rel="noopener">Codecademy</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费层</span> <span class="note">交互式入门，免费部分够试水</span></div></div>
+<h2>五、AI 与数据（你的主线方向）</h2>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener">Kaggle Learn</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">短平快微课：Python/ Pandas / 机器学习入门</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://huggingface.co/learn" target="_blank" rel="noopener">Hugging Face 课程</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">大模型与 Transformer 实操，含免费算力</span></div></div>
+<div class="item" data-no="0" data-zh="1"><div class="nm"><a href="https://zh.d2l.ai/" target="_blank" rel="noopener">动手学深度学习</a></div><div><span class="badge b-mid">不稳</span> <span class="badge">完全免费开源</span> <span class="note">李沐教材，中文，配代码与视频</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.fast.ai/" target="_blank" rel="noopener">fast.ai</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费</span> <span class="note">自顶向下学深度学习，先跑通再抠原理</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google 机器学习速成</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">图文+练习，概念讲得清楚</span></div></div>
+<div class="item" data-no="0" data-zh="1"><div class="nm"><a href="https://speech.ee.ntu.edu.tw/~hylee/ml/2023-spring.php" target="_blank" rel="noopener">李宏毅 机器学习</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">台大课程主页，中文，讲义齐全</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.deeplearning.ai/short-courses/" target="_blank" rel="noopener">DeepLearning.AI 短课</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费</span> <span class="note">1-2 小时的专题短课，Prompt/RAG/Agent 都有</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.modelscope.cn/" target="_blank" rel="noopener">ModelScope 社区</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费</span> <span class="note">国产模型与数据集，跑通推理不需要梯子</span></div></div>
+<h2>六、网络安全（蓝队为主）</h2>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger 学院</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">Web 安全最好的免费靶场，含讲解与实验</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://owasp.org/" target="_blank" rel="noopener">OWASP</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">Web 漏洞标准与工具文档</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://adworld.xctf.org.cn/" target="_blank" rel="noopener">攻防世界</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费</span> <span class="note">CTF 入门题库，中文</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.ichunqiu.com/" target="_blank" rel="noopener">i春秋</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费区</span> <span class="note">国内安全课程与实验</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://tryhackme.com/" target="_blank" rel="noopener">TryHackMe</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费房</span> <span class="note">引导式渗透实验，适合第一次动手</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.hackthebox.com/" target="_blank" rel="noopener">Hack The Box</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费机</span> <span class="note">真实靶机，难度偏高</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://picoctf.org/" target="_blank" rel="noopener">picoCTF</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">面向学生的 CTF 入门</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://bbs.kanxue.com/" target="_blank" rel="noopener">看雪论坛</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费</span> <span class="note">逆向与安全研究社区</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.anquanke.com/" target="_blank" rel="noopener">安全客</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费</span> <span class="note">安全资讯与技术文章</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://css.csail.mit.edu/6.858/" target="_blank" rel="noopener">MIT 6.858 系统安全</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">系统安全课，讲义与实验公开</span></div></div>
+<h2>七、心理学与人文（你的第二专业）</h2>
+<div class="item" data-no="1" data-zh="0"><div class="nm"><a href="https://nobaproject.com/" target="_blank" rel="noopener">Noba Project</a></div><div><span class="badge b-no">不用</span> <span class="badge">完全免费</span> <span class="note">心理学在线教材，模块化，可单篇读</span></div></div>
+<div class="item" data-no="1" data-zh="0"><div class="nm"><a href="https://openstax.org/" target="_blank" rel="noopener">OpenStax</a></div><div><span class="badge b-no">不用</span> <span class="badge">完全免费</span> <span class="note">开放教材出版社，心理学/经济学都有</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://thecrashcourse.com/" target="_blank" rel="noopener">Crash Course</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">10 分钟动画课，B 站有搬运</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.coursera.org/" target="_blank" rel="noopener">Coursera 旁听</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费旁听</span> <span class="note">选课后点「旁听」，看视频做测验不收费</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.edx.org/" target="_blank" rel="noopener">edX 旁听</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费旁听</span> <span class="note">同上，证书才收费</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.icourse163.org/category/psychology" target="_blank" rel="noopener">中国大学 MOOC 心理课</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费旁听</span> <span class="note">普心/社会心理/统计都有</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://greatergood.berkeley.edu/" target="_blank" rel="noopener">Greater Good</a></div><div><span class="badge b-mid">不稳</span> <span class="badge">完全免费</span> <span class="note">伯克利幸福科学，短文实用</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.cnki.net/" target="_blank" rel="noopener">心理学报/知网</a></div><div><span class="badge b-no">不用</span> <span class="badge">机构订阅</span> <span class="note">看中文论文，学校有账号就用学校</span></div></div>
+<h2>八、英语与学术写作</h2>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener">BBC Learning English</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">分级别听力与语法</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://learningenglish.voanews.com/" target="_blank" rel="noopener">VOA Learning English</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">慢速英语，适合起步</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.ted.com/talks" target="_blank" rel="noopener">TED</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">演讲带字幕，练听与表达</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://owl.purdue.edu/" target="_blank" rel="noopener">Purdue OWL</a></div><div><span class="badge b-mid">不稳</span> <span class="badge">完全免费</span> <span class="note">学术写作规范，引用格式查这里</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.english-corpora.org/coca/" target="_blank" rel="noopener">COCA / 语料库</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费</span> <span class="note">查词在真实语境里的用法</span></div></div>
+<h2>九、文档与路线图（比课更快）</h2>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://roadmap.sh/" target="_blank" rel="noopener">roadmap.sh</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">后端/AI/安全的学习路线图，按图补缺</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://developer.mozilla.org/zh-CN/" target="_blank" rel="noopener">MDN</a></div><div><span class="badge b-no">不用</span> <span class="badge">完全免费</span> <span class="note">Web 标准文档，中文版够用</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://docs.python.org/zh-cn/3/tutorial/" target="_blank" rel="noopener">Python 官方教程</a></div><div><span class="badge b-no">不用</span> <span class="badge">完全免费</span> <span class="note">中文官方教程，比二手教程准</span></div></div>
+<div class="item" data-no="0" data-zh="1"><div class="nm"><a href="https://fastapi.tiangolo.com/zh/" target="_blank" rel="noopener">FastAPI 文档</a></div><div><span class="badge b-mid">不稳</span> <span class="badge">完全免费</span> <span class="note">有中文，边看边写接口</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://devdocs.io/" target="_blank" rel="noopener">DevDocs</a></div><div><span class="badge b-yes">要</span> <span class="badge">完全免费</span> <span class="note">几十种语言文档离线聚合</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费</span> <span class="note">速查式教程，边写边查</span></div></div>
+<h2>十、聚合站（找课用这几个就够）</h2>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.classcentral.com/" target="_blank" rel="noopener">Class Central</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费</span> <span class="note">全球慕课搜索引擎，可按免费筛选</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://www.mooc-list.com/" target="_blank" rel="noopener">MOOC List</a></div><div><span class="badge b-yes">要</span> <span class="badge">免费</span> <span class="note">按学科与语言筛免费课</span></div></div>
+<div class="item" data-no="0" data-zh="0"><div class="nm"><a href="https://github.com/sindresorhus/awesome" target="_blank" rel="noopener">Awesome Lists</a></div><div><span class="badge b-yes">要</span> <span class="badge">开源</span> <span class="note">一切主题的清单总入口</span></div></div>
+<div class="item" data-no="1" data-zh="1"><div class="nm"><a href="https://www.icourse163.org/search.htm" target="_blank" rel="noopener">中国大学 MOOC 搜索</a></div><div><span class="badge b-no">不用</span> <span class="badge">免费</span> <span class="note">按课名直接搜，最快</span></div></div></div>
+<footer>用法：每周只挑 1 门主线 + 1 门副线，学完 80% 再开下一门。课不等于会，做完作业才算。<br>
+想加站直接告诉助手，改一次脚本就全站更新。</footer>
+</div>
+<script>
+(function(){
+  var q=document.getElementById('q'), list=document.getElementById('list');
+  var items=[].slice.call(list.querySelectorAll('.item'));
+  var secs=[].slice.call(list.querySelectorAll('h2'));
+  var f='all';
+  function apply(){
+    var kw=(q.value||'').trim().toLowerCase();
+    items.forEach(function(el){
+      var txt=el.textContent.toLowerCase();
+      var okKw=!kw||txt.indexOf(kw)>=0;
+      var okF=f==='all'||(f==='no'&&el.dataset.no==='1')||(f==='zh'&&el.dataset.zh==='1');
+      el.classList.toggle('hide',!(okKw&&okF));
+    });
+    secs.forEach(function(h){
+      var n=0,el=h.nextElementSibling;
+      while(el&&el.className.indexOf('item')>=0){ if(!el.classList.contains('hide'))n++; el=el.nextElementSibling; }
+      h.classList.toggle('hide',n===0);
+    });
+  }
+  q.addEventListener('input',apply);
+  [].forEach.call(document.querySelectorAll('.tag'),function(t){
+    t.addEventListener('click',function(){
+      [].forEach.call(document.querySelectorAll('.tag'),function(x){x.classList.remove('on')});
+      t.classList.add('on'); f=t.dataset.f; apply();
+    });
+  });
+})();
+</script></body></html>
