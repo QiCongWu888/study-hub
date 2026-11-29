@@ -192,31 +192,74 @@ def write_diary(d):
 def write_index():
     rows = sorted(load(), key=lambda r: (r.get("date", ""), r.get("pid", "")), reverse=True)
     st = stat_items(rows)
-    h = ['<!doctype html><meta charset="utf-8"><title>题解汇总</title>',
+    css = ('body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;'
+           'padding:16px 16px 60px;background:#0e1116;color:#e6e6e6}a{color:#7fb3ff;text-decoration:none}'
+           'h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#c9d1d9;border-left:3px solid #1f6feb;padding-left:8px}'
+           '.top{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:10px 0}'
+           '.top b{color:#58a6ff}.k{display:inline-block;background:#1b2430;color:#9ad;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}'
+           '.card{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:12px 0}'
+           '.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}'
+           '.pid{font-weight:700;color:#e6e6e6}.nm{color:#c9d1d9}.st{font-size:12px;padding:1px 8px;border-radius:10px}'
+           '.ac{background:#12341f;color:#4caf50}.wa{background:#3a1a1a;color:#e57373}'
+           '.meta{font-size:12px;color:#8b949e;margin:4px 0 8px}'
+           '.sec{font-size:13px;color:#8b949e;margin:10px 0 4px;font-weight:600}'
+           'ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}'
+           '.ai{background:#0f1a26;border:1px solid #1c3a5c;border-radius:8px;padding:8px 12px;margin-top:10px}'
+           '.ai .t{color:#58a6ff;font-size:12px;font-weight:700;margin-bottom:4px}'
+           '@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}')
+    h = ['<!doctype html><meta charset="utf-8"><title>做题笔记</title>',
          '<meta name="viewport" content="width=device-width,initial-scale=1">',
-         '<style>body{font:16px/1.7 -apple-system,"Segoe UI",sans-serif;max-width:900px;margin:0 auto;padding:16px;'
-         'background:#0e1116;color:#e6e6e6}a{color:#7fb3ff}table{border-collapse:collapse;width:100%;font-size:14px}'
-         'th,td{border-bottom:1px solid #2a2f37;padding:6px 8px;text-align:left}th{color:#8b949e}'
-         '.k{display:inline-block;background:#1b2430;color:#9ad;border-radius:4px;padding:0 6px;margin-right:4px;font-size:12px}'
-         '.s{font-weight:600}.ac{color:#4caf50}.wa{color:#e57373}.re{color:#ffb74d}</style>',
-         '<p><a href="../index.html">← 回总站</a></p><h1>题解汇总</h1>']
-    h.append(f"<p>累计 {st['n']} 题，一次过 {st['first_ac']} 题（{st['rate']}%），提交 {st['subs']} 次。"
-             + ("　提交结果：" + "、".join(f"{k} {v}" for k, v in st["fail"]) if st["fail"] else "") + "</p>")
+         f'<style>{css}</style>',
+         '<p><a href="../index.html">← 回总站</a></p><h1>做题笔记</h1>']
+    h.append(f"<div class='top'><b>累计 {st['n']} 题</b>，一次过 {st['first_ac']} 题（{st['rate']}%），提交 {st['subs']} 次。"
+             + ("　提交结果：" + "、".join(f"{k} {v}" for k, v in st["fail"]) if st["fail"] else "") + "</div>")
     if st["points"]:
-        h.append("<p>知识点：" + "".join(f'<span class="k">{esc(k)} {v}</span>' for k, v in st["points"]) + "</p>")
-    h.append("<table><tr><th>日期</th><th>题目</th><th>结果</th><th>提交</th><th>知识点</th></tr>")
+        h.append("<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div>"
+                 + "".join(f'<span class="k">{esc(k)} ×{v}</span>' for k, v in st["points"]) + "</div>")
+    byday = {}
     for r in rows:
-        cls = "ac" if r.get("status") == "AC" else "wa"
-        h.append(f"<tr><td>{esc(r.get('date',''))}</td><td>{esc(r.get('pid',''))} {esc(r.get('name',''))}</td>"
-                 f"<td class='s {cls}'>{esc(r.get('status',''))}</td><td>{len(r.get('subs') or [])}</td>"
-                 f"<td>{esc(r.get('tags',''))}</td></tr>")
-    h.append("</table>")
-    days = sorted({r.get("date") for r in rows if r.get("date")}, reverse=True)
-    if days:
-        h.append("<h2>按天</h2><ul>")
-        for d in days:
-            h.append(f'<li><a href="日报/{d}.md">{d}</a></li>')
-        h.append("</ul>")
+        byday.setdefault(r.get("date", ""), []).append(r)
+    for d in sorted(byday, reverse=True):
+        day = byday[d]
+        ds = stat_items(day)
+        h.append(f"<h2>{d}　{ds['n']} 题 · 提交 {ds['subs']} 次 · 一次过 {ds['first_ac']}</h2>")
+        for r in day:
+            cls = "ac" if r.get("status") == "AC" else "wa"
+            h.append("<div class='card'><div class='hd'>"
+                     f"<span class='pid'>{esc(r.get('pid',''))}</span>"
+                     f"<span class='nm'>{esc(r.get('name',''))}</span>"
+                     f"<span class='st {cls}'>{esc(r.get('status',''))}</span></div>")
+            h.append(f"<div class='meta'>{esc(r.get('minutes','?'))} 分钟 · 提交 {len(r.get('subs') or [])} 次</div>")
+            if split_tags(r.get("tags")):
+                h.append("<div>" + "".join(f'<span class="k">{esc(t)}</span>' for t in split_tags(r.get("tags"))) + "</div>")
+            subs = r.get("subs") or []
+            if subs:
+                h.append("<div class='sec'>提交记录</div><ul>")
+                for i, s in enumerate(subs, 1):
+                    h.append(f"<li><b>{esc(s.get('status',''))}</b>　{esc(s.get('note',''))}</li>")
+                h.append("</ul>")
+            if r.get("stuck"):
+                h.append(f"<div class='sec'>卡在哪</div><div>{esc(r['stuck'])}</div>")
+            if r.get("next"):
+                h.append(f"<div class='sec'>下次遇到同类先做</div><div>{esc(r['next'])}</div>")
+            ai = r.get("ai") or {}
+            if ai:
+                h.append("<div class='ai'><div class='t'>AI 复盘</div>")
+                if ai.get("知识点"):
+                    h.append("<div class='sec'>真正用到的知识点</div><ul>"
+                             + "".join(f"<li>{esc(x)}</li>" for x in ai["知识点"]) + "</ul>")
+                if ai.get("每次提交"):
+                    h.append("<div class='sec'>每次提交错在哪</div><ul>"
+                             + "".join(f"<li>{esc(x)}</li>" for x in ai["每次提交"]) + "</ul>")
+                if ai.get("易混点"):
+                    h.append(f"<div class='sec'>最容易搞错</div><div>{esc(ai['易混点'])}</div>")
+                if ai.get("一句话改进"):
+                    h.append(f"<div class='sec'>下次先做</div><div>{esc(ai['一句话改进'])}</div>")
+                h.append("</div>")
+            h.append("</div>")
+    if not rows:
+        h.append("<p style='color:#8b949e'>还没有记录。双击「笔记工具.bat」，记一题看看。</p>")
+    h.append("<script>if(location.hostname==='127.0.0.1'){setInterval(()=>location.reload(),20000);}</script>")
     INDEX.write_text("\n".join(h), encoding="utf-8")
 
 
