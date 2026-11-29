@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>经济学台 · 每天 5 分钟</title>
+<style>
+:root{--bg:#12141a;--fg:#e8eaf0;--dim:#9aa3b2;--line:#262b36;--card:#1a1e27;--acc:#f5c451;--grn:#3ecf8e}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fa;--fg:#1c2027;--dim:#5b6472;--line:#e3e6ec;--card:#fff;--acc:#9a6b00;--grn:#1a7f4b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px 60px}
+a{color:#4c9aff;text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+nav a{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--fg)}
+nav a.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.today{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card);margin:10px 0 16px}
+.today .lbl{color:var(--acc);font-size:12px;letter-spacing:1px}
+.today h2{margin:6px 0 10px;font-size:22px}
+.row{margin:8px 0}
+.row b{color:var(--acc);font-size:13px;font-weight:600;margin-right:6px}
+.warn{border-left:3px solid #ff6b6b;background:rgba(255,107,107,.08);padding:8px 10px;border-radius:0 8px 8px 0;font-size:13px;color:var(--dim);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:12.5px}
+tr.hi td{background:rgba(245,196,81,.10)}
+h2.sec{font-size:17px;margin:26px 0 8px;padding-left:10px;border-left:3px solid var(--acc)}
+.note{color:var(--dim);font-size:13px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:12px;color:var(--dim);font-size:13px}
+</style></head><body><div class="wrap">
+<h1>经济学台 · 每天 5 分钟</h1>
+<div class="sub">今天 <b id="d"></b> · 一个概念 + 一个例子 + 一句自问 · <a href="index.html">← 回总站</a></div>
+<nav><a class="on" href="#today">今日</a><a href="#list">30 天表</a><a href="#how">怎么用</a><a href="#src">配套课</a></nav>
+
+<div class="today" id="today">
+  <div class="lbl">今天的 5 分钟</div>
+  <h2 id="cname">—</h2>
+  <div class="row"><b>是什么</b><span id="cdef"></span></div>
+  <div class="row"><b>生活里</b><span id="ceg"></span></div>
+  <div class="row"><b>问自己</b><span id="cq"></span></div>
+  <div class="warn" id="cmis"></div>
+</div>
+
+<h2 class="sec" id="list">30 天表</h2>
+<div class="note">一天一个，按天自动轮换；同一天反复打开都是同一个概念，第二天自动换。</div>
+<table><thead><tr><th>#</th><th>概念</th><th>是什么</th><th>问自己</th></tr></thead><tbody><tr><td>1</td><td><b>机会成本</b></td><td>为了得到它而放弃的那个最好的选项，不是花掉的钱。</td><td>今天哪一小时花得最不值？那一小时本来能干什么？</td></tr>
+<tr><td>2</td><td><b>边际</b></td><td>再多一单位带来的变化，不是平均值。</td><td>现在这件事，再多做 30 分钟还有用吗？</td></tr>
+<tr><td>3</td><td><b>沉没成本</b></td><td>已经付出、收不回来的成本，不该影响下一步决定。</td><td>有什么事是因为“已经投入了”才继续的？</td></tr>
+<tr><td>4</td><td><b>激励</b></td><td>人会对奖励和惩罚做出反应，规则怎么定，人就怎么动。</td><td>我现在的规则在奖励什么行为？</td></tr>
+<tr><td>5</td><td><b>稀缺</b></td><td>资源有限，所以必须有取舍；没有取舍就没有经济学。</td><td>我今天把稀缺的什么（时间/注意力）分给了什么？</td></tr>
+<tr><td>6</td><td><b>供需</b></td><td>价格由买的人和卖的人共同决定，不是某一方说了算。</td><td>我卖的技能，现在是供大于求还是反过来？</td></tr>
+<tr><td>7</td><td><b>价格信号</b></td><td>价格是信息，涨价说明有人更需要它。</td><td>这个价格在告诉我什么信息？</td></tr>
+<tr><td>8</td><td><b>比较优势</b></td><td>谁做什么成本更低，就该谁做，哪怕他样样都更强。</td><td>这件事是不是别人做成本更低？</td></tr>
+<tr><td>9</td><td><b>规模经济</b></td><td>做得越多，单位成本越低，但过了一个点又会变高。</td><td>我这活有没有可以复用一次就省一次的地方？</td></tr>
+<tr><td>10</td><td><b>复利</b></td><td>收益继续产生收益，时间越长差距越大。</td><td>有什么事我停了，其实它本来会自己长大？</td></tr>
+<tr><td>11</td><td><b>折现</b></td><td>未来的钱不如现在的钱值钱，要打折看。</td><td>我是不是在用未来换现在的一点点爽？</td></tr>
+<tr><td>12</td><td><b>风险与收益</b></td><td>想要更高收益，就得承担更大不确定性。</td><td>我承担的这个风险，回报配得上吗？</td></tr>
+<tr><td>13</td><td><b>分散</b></td><td>别把所有东西押在一个地方。</td><td>我现在最脆弱的那一处是什么？</td></tr>
+<tr><td>14</td><td><b>通胀</b></td><td>钱变多了但东西没变多，价格就会涨。</td><td>我存的钱实际能买的东西在变多还是变少？</td></tr>
+<tr><td>15</td><td><b>名义与实际</b></td><td>名义是账面的数，实际是能买到的东西。</td><td>这个数字扣掉涨价以后还剩多少？</td></tr>
+<tr><td>16</td><td><b>利率</b></td><td>借钱的价格；也是“等一等”的报酬。</td><td>我该先还钱还是先投资，看哪个利率高。</td></tr>
+<tr><td>17</td><td><b>汇率</b></td><td>两种钱之间的兑换比例。</td><td>这笔支出是不是可以换成不跨境的方案？</td></tr>
+<tr><td>18</td><td><b>GDP</b></td><td>一个国家一年生产出的最终产品和服务的总价值。</td><td>我所在的行业在涨还是在缩？</td></tr>
+<tr><td>19</td><td><b>CPI</b></td><td>一篮子日常消费品价格的涨幅。</td><td>我的实际开销涨幅和 CPI 差多少？</td></tr>
+<tr><td>20</td><td><b>失业类型</b></td><td>摩擦性（正常找）、结构性（技能不对口）、周期性（经济差）。</td><td>我现在的技能，属于容易过时的还是难替代的？</td></tr>
+<tr><td>21</td><td><b>外部性</b></td><td>你的行为给别人带来好处或坏处，但你没为此收钱或付钱。</td><td>我今天的行为给别人带来了什么没结算的成本？</td></tr>
+<tr><td>22</td><td><b>公共品</b></td><td>大家都能用、且没法排除别人用的东西，容易供给不足。</td><td>我一直在白用哪些公共品？我贡献过吗？</td></tr>
+<tr><td>23</td><td><b>公地悲剧</b></td><td>人人可用又无人负责的资源，会被过度消耗。</td><td>我有没有在透支一个没人负责的资源？</td></tr>
+<tr><td>24</td><td><b>信息不对称</b></td><td>一方知道得比另一方多，交易就会变形。</td><td>这笔交易里，谁掌握更多信息？我怎么验证？</td></tr>
+<tr><td>25</td><td><b>逆向选择</b></td><td>信息不对称时，差的东西会把好的挤出去。</td><td>我的信号（作品/证书）能不能被验证？</td></tr>
+<tr><td>26</td><td><b>道德风险</b></td><td>有保障之后，人反而不小心了。</td><td>我是不是因为“有兜底”而放松了？</td></tr>
+<tr><td>27</td><td><b>囚徒困境</b></td><td>各自最优的选择，导致集体更差。</td><td>我现在的选择，是不是大家都会这么选、然后一起变差？</td></tr>
+<tr><td>28</td><td><b>纳什均衡</b></td><td>谁单方面改变策略都不划算的状态，哪怕它不好。</td><td>这个局里，谁先改变谁吃亏？能不能改规则而不是更努力？</td></tr>
+<tr><td>29</td><td><b>锚定</b></td><td>第一个看到的数字会影响后面的判断。</td><td>我这个判断是不是被某个初始数字带偏了？</td></tr>
+<tr><td>30</td><td><b>心理账户</b></td><td>同样 100 元，来源不同，花法就不同。</td><td>这笔钱如果换个来源，我还会这么花吗？</td></tr></tbody></table>
+
+<h2 class="sec" id="how">怎么用（别背定义）</h2>
+<div class="note">5 分钟怎么用：① 读概念 40 秒 ② 从今天找一个真实例子 1 分钟 ③ 回答那句自问 2 分钟 ④ 写一行到记录本 1 分钟。别背定义，只要能当场举出例子。</div>
+<div class="note" style="margin-top:10px">判定标准：能不看表，用今天自己身上的一件真事把这个概念讲给室友听，他听懂了就算过；讲不出来明天再读一遍同一个。</div>
+
+<h2 class="sec" id="src">配套课（都免费）</h2>
+<div class="note">
+按顺序：<a href="免费课程.html">免费课程清单 → 八、经济学与商业</a><br>
+① Marginal Revolution 微观（每集几分钟，先跑一遍概念）② Yale 博弈论前 6 讲（讲“别人会怎么反应”）③ Yale 金融前 4 讲（Shiller，讲行为）④ 国家统计局 / FRED 各画一张图<br>
+防割提醒：<a href="https://www.bogleheads.org/wiki/Main_Page" target="_blank" rel="noopener">Bogleheads</a> 讲指数基金与长期；任何承诺“稳赚”的都是骗局。
+</div>
+
+<footer>每周复盘时回看一遍本周 7 个概念，能举出例子就划掉，举不出的留到下周一。数据自动按日期轮换，不需要重新生成。</footer>
+</div>
+<script>
+var C = [["机会成本", "为了得到它而放弃的那个最好的选项，不是花掉的钱。", "周五晚上刷两小时短视频，机会成本是这两小时本可以刷的 6 道题。", "今天哪一小时花得最不值？那一小时本来能干什么？", "以为“没花钱就不亏”，时间才是主要成本。"], ["边际", "再多一单位带来的变化，不是平均值。", "已经写了 3 道题，第 4 道还能让你多会一点；但第 12 道只会让你烦。", "现在这件事，再多做 30 分钟还有用吗？", "用“总量”思考：都做了 10 道了，再做 1 道总没错。"], ["沉没成本", "已经付出、收不回来的成本，不该影响下一步决定。", "这门课听了两周觉得没用，但舍不得“已经花的时间”继续听。", "有什么事是因为“已经投入了”才继续的？", "把沉没成本当理由，越陷越深。"], ["激励", "人会对奖励和惩罚做出反应，规则怎么定，人就怎么动。", "按“提交次数”给平时分，学生就会交一堆半成品。", "我现在的规则在奖励什么行为？", "以为别人会按“应该”行动，忽略了他面对的真实激励。"], ["稀缺", "资源有限，所以必须有取舍；没有取舍就没有经济学。", "一天只有 24 小时，多刷题就少睡觉。", "我今天把稀缺的什么（时间/注意力）分给了什么？", "什么都想要，结果每件都做一半。"], ["供需", "价格由买的人和卖的人共同决定，不是某一方说了算。", "毕业季租房贵、寒假家教贵，都是需求扎堆。", "我卖的技能，现在是供大于求还是反过来？", "只看自己多努力，不看市场上同样的人有多少。"], ["价格信号", "价格是信息，涨价说明有人更需要它。", "显卡涨价说明算力需求旺；你是买还是等？", "这个价格在告诉我什么信息？", "把价格当“贵=不好”或“贵=好”。"], ["比较优势", "谁做什么成本更低，就该谁做，哪怕他样样都更强。", "你写代码比舍友快，他做 PPT 比你快，就该分工。", "这件事是不是别人做成本更低？", "什么都自己干，美其名曰“锻炼自己”。"], ["规模经济", "做得越多，单位成本越低，但过了一个点又会变高。", "写第一个接口 3 小时，第十个只要 20 分钟。", "我这活有没有可以复用一次就省一次的地方？", "以为规模越大越好，忽略了管理成本。"], ["复利", "收益继续产生收益，时间越长差距越大。", "每天 30 分钟学一个概念，一年后是 180 小时。", "有什么事我停了，其实它本来会自己长大？", "只算一次投入，不算长期积累。"], ["折现", "未来的钱不如现在的钱值钱，要打折看。", "“毕业后月薪 1 万”不等于现在值 1 万。", "我是不是在用未来换现在的一点点爽？", "把未来的收益按面值算。"], ["风险与收益", "想要更高收益，就得承担更大不确定性。", "学 AI 方向机会多，但坑也多、变化快。", "我承担的这个风险，回报配得上吗？", "只看收益不提风险，或者反过来什么都不敢做。"], ["分散", "别把所有东西押在一个地方。", "技能别只押一个框架；钱别只押一只票。", "我现在最脆弱的那一处是什么？", "以为分散就是“什么都学一点”。"], ["通胀", "钱变多了但东西没变多，价格就会涨。", "十年前 10 元能吃的饭，现在要 20 元。", "我存的钱实际能买的东西在变多还是变少？", "只看数字变大就以为变富了。"], ["名义与实际", "名义是账面的数，实际是能买到的东西。", "涨薪 5% 但物价涨 6%，实际是降薪。", "这个数字扣掉涨价以后还剩多少？", "拿名义涨幅当真实进步。"], ["利率", "借钱的价格；也是“等一等”的报酬。", "存款利息低说明钱便宜，贷款利息高说明借钱贵。", "我该先还钱还是先投资，看哪个利率高。", "不算利率就分期，觉得“每期没多少钱”。"], ["汇率", "两种钱之间的兑换比例。", "买美元课/海外服务器时会碰到。", "这笔支出是不是可以换成不跨境的方案？", "忽略手续费与汇率波动。"], ["GDP", "一个国家一年生产出的最终产品和服务的总价值。", "GDP 涨不等于你工资涨，看行业与分配。", "我所在的行业在涨还是在缩？", "把 GDP 当个人收入的保证。"], ["CPI", "一篮子日常消费品价格的涨幅。", "CPI 涨 3%，你的开销涨了多少？", "我的实际开销涨幅和 CPI 差多少？", "用一个平均数概括自己的生活成本。"], ["失业类型", "摩擦性（正常找）、结构性（技能不对口）、周期性（经济差）。", "AI 起来后，结构性失业最危险。", "我现在的技能，属于容易过时的还是难替代的？", "把所有失业都归因于“不努力”。"], ["外部性", "你的行为给别人带来好处或坏处，但你没为此收钱或付钱。", "宿舍打游戏吵到别人，这是负外部性。", "我今天的行为给别人带来了什么没结算的成本？", "只算自己的得失。"], ["公共品", "大家都能用、且没法排除别人用的东西，容易供给不足。", "开源项目、班级共享文档。", "我一直在白用哪些公共品？我贡献过吗？", "以为免费的东西没有成本。"], ["公地悲剧", "人人可用又无人负责的资源，会被过度消耗。", "共享单车乱停、宿舍公共区域没人打扫。", "我有没有在透支一个没人负责的资源？", "觉得“反正不是我一个人的”。"], ["信息不对称", "一方知道得比另一方多，交易就会变形。", "面试时公司比你更懂岗位；买二手货卖家更懂。", "这笔交易里，谁掌握更多信息？我怎么验证？", "默认对方和自己知道的一样多。"], ["逆向选择", "信息不对称时，差的东西会把好的挤出去。", "简历都写“精通”，招聘方只能提高门槛。", "我的信号（作品/证书）能不能被验证？", "用形容词代替证据。"], ["道德风险", "有保障之后，人反而不小心了。", "买了碎屏险，手机就不贴膜了。", "我是不是因为“有兜底”而放松了？", "把保障当免责。"], ["囚徒困境", "各自最优的选择，导致集体更差。", "小组作业人人搭便车，最后全组低分。", "我现在的选择，是不是大家都会这么选、然后一起变差？", "以为“我理性就行”。"], ["纳什均衡", "谁单方面改变策略都不划算的状态，哪怕它不好。", "内卷式加班：谁先走谁吃亏，于是都不走。", "这个局里，谁先改变谁吃亏？能不能改规则而不是更努力？", "把均衡当成最优。"], ["锚定", "第一个看到的数字会影响后面的判断。", "先标 999 再打 5 折，你会觉得便宜。", "我这个判断是不是被某个初始数字带偏了？", "拿别人的报价当基准。"], ["心理账户", "同样 100 元，来源不同，花法就不同。", "工资舍不得花，红包花得很快。", "这笔钱如果换个来源，我还会这么花吗？", "按来源分类，而不是按用途。"]];
+(function(){
+  var now = new Date();
+  var d = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
+  document.getElementById("d").textContent = d;
+  var epoch = Date.UTC(2026,10,29);
+  var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var idx = Math.floor((today - epoch) / 86400000);
+  var i = ((idx % C.length) + C.length) % C.length;
+  var c = C[i];
+  document.getElementById("cname").textContent = c[0];
+  document.getElementById("cdef").textContent = c[1];
+  document.getElementById("ceg").textContent = c[2];
+  document.getElementById("cq").textContent = c[3];
+  document.getElementById("cmis").textContent = "常见误用：" + c[4];
+  var rows = document.querySelectorAll("tbody tr");
+  if (rows[i]) rows[i].className = "hi";
+})();
+</script></body></html>
