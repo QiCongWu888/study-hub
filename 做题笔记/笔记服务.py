@@ -1,0 +1,299 @@
+# -*- coding: utf-8 -*-
+"""洛谷做题笔记：本地小工具
+双击 笔记工具.bat 打开页面，填一题、点保存，自动写出 Markdown 笔记 + 汇总页。
+只用标准库。
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import webbrowser
+from datetime import date, datetime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+DATA = BASE / "记录.json"
+DIARY = BASE / "日报"
+INDEX = BASE / "题解.html"
+SITE = BASE.parent  # D:\学习总站
+PORT = 8766
+
+DIARY.mkdir(exist_ok=True)
+
+
+def load():
+    if DATA.exists():
+        try:
+            return json.loads(DATA.read_text(encoding="utf-8"))
+        except Exception:
+            return []
+    return []
+
+
+def save_all(rows):
+    DATA.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
+def stat_items(rows):
+    n = len(rows)
+    ac = sum(1 for r in rows if r.get("status") == "AC")
+    subs = sum(len(r.get("subs") or []) for r in rows)
+    first_ac = sum(1 for r in rows if (r.get("subs") or [{}])[-1].get("status") == "AC")
+    pts = {}
+    for r in rows:
+        for p in split_tags(r.get("tags")):
+            pts[p] = pts.get(p, 0) + 1
+    fail = {}
+    for r in rows:
+        for s in (r.get("subs") or []):
+            st = (s.get("status") or "").upper()
+            if st in ("WA", "RE", "TLE", "MLE", "CE", "UKE") and st:
+                fail[st] = fail.get(st, 0) + 1
+    return {
+        "n": n, "ac": ac, "subs": subs, "first_ac": first_ac,
+        "rate": round(first_ac / n * 100) if n else 0,
+        "points": sorted(pts.items(), key=lambda x: -x[1])[:8],
+        "fail": sorted(fail.items(), key=lambda x: -x[1]),
+    }
+
+
+def split_tags(s):
+    if not s:
+        return []
+    return [x.strip() for x in re.split(r"[,，、;；]+", str(s)) if x.strip()]
+
+
+def md_one(r):
+    subs = r.get("subs") or []
+    lines = [f"### {r.get('pid','?')} {r.get('name','')} ｜ {r.get('status','?')} ｜ {r.get('minutes','?')} 分钟"]
+    if r.get("tags"):
+        lines.append(f"- 知识点：{r['tags']}")
+    if subs:
+        lines.append("- 提交记录：")
+        for i, s in enumerate(subs, 1):
+            note = (s.get("note") or "").strip().replace("\n", " ")
+            lines.append(f"  {i}. {s.get('status','?')} —— {note}")
+    if r.get("stuck"):
+        lines.append(f"- 卡在哪：{r['stuck']}")
+    if r.get("next"):
+        lines.append(f"- 下次遇到同类先做：{r['next']}")
+    return "\n".join(lines)
+
+
+def write_diary(d):
+    rows = [r for r in load() if r.get("date") == d]
+    if not rows:
+        f = DIARY / f"{d}.md"
+        if f.exists():
+            f.unlink()
+        return None
+    st = stat_items(rows)
+    out = [f"# {d} 做题笔记", ""]
+    out.append(f"共 {st['n']} 题，一次过 {st['first_ac']} 题（{st['rate']}%），提交 {st['subs']} 次。")
+    if st["fail"]:
+        out.append("提交状态分布：" + "、".join(f"{k} {v}" for k, v in st["fail"]))
+    if st["points"]:
+        out.append("今天碰到的知识点：" + "、".join(f"{k}({v})" for k, v in st["points"]))
+    out.append("")
+    for r in rows:
+        out.append(md_one(r))
+        out.append("")
+    out.append("## 今天最该改的一件事")
+    if st["fail"]:
+        out.append(f"最多的提交结果是 {st['fail'][0][0]}，下一次同类题先按「{rows[-1].get('next') or '先手算样例再写代码'}」做。")
+    else:
+        out.append("全部一次过，明天加一档难度。")
+    f = DIARY / f"{d}.md"
+    f.write_text("\n".join(out), encoding="utf-8")
+    return f
+
+
+def write_index():
+    rows = sorted(load(), key=lambda r: (r.get("date", ""), r.get("pid", "")), reverse=True)
+    st = stat_items(rows)
+    h = ['<!doctype html><meta charset="utf-8"><title>题解汇总</title>',
+         '<meta name="viewport" content="width=device-width,initial-scale=1">',
+         '<style>body{font:16px/1.7 -apple-system,"Segoe UI",sans-serif;max-width:900px;margin:0 auto;padding:16px;'
+         'background:#0e1116;color:#e6e6e6}a{color:#7fb3ff}table{border-collapse:collapse;width:100%;font-size:14px}'
+         'th,td{border-bottom:1px solid #2a2f37;padding:6px 8px;text-align:left}th{color:#8b949e}'
+         '.k{display:inline-block;background:#1b2430;color:#9ad;border-radius:4px;padding:0 6px;margin-right:4px;font-size:12px}'
+         '.s{font-weight:600}.ac{color:#4caf50}.wa{color:#e57373}.re{color:#ffb74d}</style>',
+         '<p><a href="../index.html">← 回总站</a></p><h1>题解汇总</h1>']
+    h.append(f"<p>累计 {st['n']} 题，一次过 {st['first_ac']} 题（{st['rate']}%），提交 {st['subs']} 次。"
+             + ("　提交结果：" + "、".join(f"{k} {v}" for k, v in st["fail"]) if st["fail"] else "") + "</p>")
+    if st["points"]:
+        h.append("<p>知识点：" + "".join(f'<span class="k">{esc(k)} {v}</span>' for k, v in st["points"]) + "</p>")
+    h.append("<table><tr><th>日期</th><th>题目</th><th>结果</th><th>提交</th><th>知识点</th></tr>")
+    for r in rows:
+        cls = "ac" if r.get("status") == "AC" else "wa"
+        h.append(f"<tr><td>{esc(r.get('date',''))}</td><td>{esc(r.get('pid',''))} {esc(r.get('name',''))}</td>"
+                 f"<td class='s {cls}'>{esc(r.get('status',''))}</td><td>{len(r.get('subs') or [])}</td>"
+                 f"<td>{esc(r.get('tags',''))}</td></tr>")
+    h.append("</table>")
+    days = sorted({r.get("date") for r in rows if r.get("date")}, reverse=True)
+    if days:
+        h.append("<h2>按天</h2><ul>")
+        for d in days:
+            h.append(f'<li><a href="日报/{d}.md">{d}</a></li>')
+        h.append("</ul>")
+    INDEX.write_text("\n".join(h), encoding="utf-8")
+
+
+FORM = """<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>记一题</title>
+<style>
+:root{color-scheme:dark}
+body{font:16px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#0e1116;color:#e6e6e6}
+h1{font-size:20px;margin:4px 0 12px}
+label{display:block;font-size:13px;color:#8b949e;margin:10px 0 4px}
+input,textarea{width:100%;box-sizing:border-box;background:#161b22;border:1px solid #2a2f37;border-radius:6px;color:#e6e6e6;padding:8px;font:inherit}
+textarea{min-height:52px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button{background:#1f6feb;color:#fff;border:0;border-radius:6px;padding:10px 16px;font-size:15px;margin-top:14px;cursor:pointer}
+button.ghost{background:#21262d;color:#c9d1d9}
+.sub{background:#12171e;border:1px solid #2a2f37;border-radius:8px;padding:10px;margin:8px 0}
+.sub .h{display:flex;gap:8px;align-items:center;font-size:13px;color:#8b949e}
+.sub select{width:110px;background:#161b22;color:#e6e6e6;border:1px solid #2a2f37;border-radius:6px;padding:4px}
+#out{margin-top:16px;padding:12px;border-radius:8px;background:#12171e;border:1px solid #2a2f37;white-space:pre-wrap;font-size:14px;display:none}
+.tip{font-size:13px;color:#8b949e;margin-top:8px}
+</style>
+<h1>记一题 · 洛谷做题笔记</h1>
+<form id="f">
+ <div class="row">
+  <div><label>日期</label><input name="date" value="__TODAY__"></div>
+  <div><label>题号</label><input name="pid" placeholder="P1001"></div>
+ </div>
+ <label>题目名</label><input name="name" placeholder="A+B Problem">
+ <div class="row">
+  <div><label>知识点（逗号分隔）</label><input name="tags" placeholder="模拟, 多组输入, 字符串"></div>
+  <div><label>用时(分钟)</label><input name="minutes" placeholder="15"></div>
+ </div>
+ <div class="row">
+  <div><label>最终结果</label>
+   <select name="status" style="width:100%;background:#161b22;color:#e6e6e6;border:1px solid #2a2f37;border-radius:6px;padding:8px">
+    <option>AC</option><option>未过</option><option>看题解才会</option></select></div>
+  <div><label>提交次数</label><input name="nsub" value="1"></div>
+ </div>
+ <div id="subs"></div>
+ <button type="button" class="ghost" onclick="addSub()">+ 再加一次提交</button>
+ <label>卡在哪（一句话）</label><input name="stuck" placeholder="没注意到要多组输入">
+ <label>下次遇到同类先做什么</label><input name="next" placeholder="先看输入格式是不是多组">
+ <button type="submit">保存并生成笔记</button>
+</form>
+<div id="out"></div>
+<p class="tip">保存后自动写：<code>做题笔记\\日报\\日期.md</code> 和 <code>做题笔记\\题解.html</code>。
+勾选下面的按钮可顺手同步到手机版。</p>
+<button type="button" class="ghost" onclick="push()">同步到手机版</button>
+<script>
+const S=["AC","WA","RE","TLE","MLE","CE","未提交"];
+function addSub(status){
+  const d=document.createElement("div");d.className="sub";
+  d.innerHTML='<div class="h">第 <b class="i"></b> 次提交 <select>'+S.map(s=>'<option'+(s===status?' selected':'')+'>'+s+'</option>').join("")+
+    '</select> <button type="button" class="ghost" style="margin:0;padding:2px 8px" onclick="this.closest(\\'.sub\\').remove();renum()">删</button></div>'+
+    '<textarea placeholder="错在哪：具体到哪一行/哪个数，比如 没处理 EOF；数组开小；下标越界"></textarea>';
+  document.getElementById("subs").appendChild(d);renum();
+}
+function renum(){[...document.querySelectorAll(".sub .i")].forEach((e,k)=>e.textContent=k+1);
+  document.querySelector("[name=nsub]").value=document.querySelectorAll(".sub").length;}
+document.querySelector("[name=nsub]").addEventListener("change",e=>{
+  const n=Math.max(1,Math.min(12,parseInt(e.target.value)||1));
+  const box=document.getElementById("subs");const cur=box.querySelectorAll(".sub").length;
+  for(let i=cur;i<n;i++)addSub();for(let i=cur;i>n;i--)box.lastElementChild.remove();renum();});
+addSub("WA");
+document.getElementById("f").addEventListener("submit",async ev=>{
+  ev.preventDefault();const fd=new FormData(ev.target);const o={};
+  fd.forEach((v,k)=>{if(k!=="nsub")o[k]=v;});
+  o.subs=[...document.querySelectorAll(".sub")].map(d=>({status:d.querySelector("select").value,note:d.querySelector("textarea").value}));
+  const r=await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});
+  const j=await r.json();const out=document.getElementById("out");out.style.display="block";
+  out.textContent=j.ok?("已保存："+j.file+"\\n\\n"+j.summary):("失败："+j.error);
+});
+async function push(){
+  const out=document.getElementById("out");out.style.display="block";out.textContent="同步中…";
+  const r=await fetch("/api/push",{method:"POST"});const j=await r.json();
+  out.textContent=j.ok?"已同步，手机 1 分钟后可见":"同步失败："+j.error;
+}
+</script></html>"""
+
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def _send(self, code, body, ctype="application/json; charset=utf-8"):
+        data = body.encode("utf-8") if isinstance(body, str) else body
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        if self.path.startswith("/"):
+            self._send(200, FORM.replace("__TODAY__", date.today().isoformat()), "text/html; charset=utf-8")
+        else:
+            self._send(404, "{}")
+
+    def do_POST(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(n).decode("utf-8") if n else "{}"
+        try:
+            if self.path == "/api/push":
+                return self._push()
+            o = json.loads(raw)
+            rows = load()
+            o["date"] = o.get("date") or date.today().isoformat()
+            o["subs"] = [s for s in (o.get("subs") or []) if (s.get("status") or s.get("note"))]
+            rows.append(o)
+            save_all(rows)
+            f = write_diary(o["date"])
+            write_index()
+            today = [r for r in rows if r.get("date") == o["date"]]
+            st = stat_items(today)
+            summary = (f"今天 {st['n']} 题，一次过 {st['first_ac']} 题（{st['rate']}%），提交 {st['subs']} 次。\n"
+                       + ("提交结果：" + "、".join(f"{k} {v}" for k, v in st["fail"]) + "\n" if st["fail"] else "")
+                       + ("知识点：" + "、".join(k for k, _ in st["points"]))
+                       + f"\n\n笔记文件：{f}")
+            self._send(200, json.dumps({"ok": True, "file": str(f), "summary": summary}, ensure_ascii=False))
+        except Exception as e:
+            self._send(200, json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False))
+
+    def _push(self):
+        try:
+            subprocess.run(["git", "add", "-A"], cwd=str(SITE), capture_output=True, timeout=60)
+            subprocess.run(["git", "-c", "user.name=启明",
+                            "-c", "user.email=qicongwu888@users.noreply.github.com",
+                            "commit", "-m", "notes: " + datetime.now().strftime("%Y-%m-%d %H:%M")],
+                           cwd=str(SITE), capture_output=True, timeout=60)
+            p = subprocess.run(["git", "push", "origin", "main"], cwd=str(SITE),
+                               capture_output=True, timeout=180)
+            ok = p.returncode == 0
+            self._send(200, json.dumps({"ok": ok, "error": "" if ok else p.stderr.decode("utf-8", "ignore")[-300:]},
+                                       ensure_ascii=False))
+        except Exception as e:
+            self._send(200, json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False))
+
+
+def main():
+    write_index()
+    srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
+    url = f"http://127.0.0.1:{PORT}/"
+    print(f"笔记工具已启动：{url}")
+    print("关掉这个黑窗口就停止。")
+    threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    main()
