@@ -3,7 +3,7 @@
 <style>body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:16px 16px 60px;background:#0e1116;color:#e6e6e6}a{color:#7fb3ff;text-decoration:none}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#c9d1d9;border-left:3px solid #1f6feb;padding-left:8px}.top{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:10px 0}.top b{color:#58a6ff}.k{display:inline-block;background:#1b2430;color:#9ad;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}.card{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:12px 0}.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.pid{font-weight:700;color:#e6e6e6}.nm{color:#c9d1d9}.st{font-size:12px;padding:1px 8px;border-radius:10px}.ac{background:#12341f;color:#4caf50}.wa{background:#3a1a1a;color:#e57373}.meta{font-size:12px;color:#8b949e;margin:4px 0 8px}.sec{font-size:13px;color:#8b949e;margin:10px 0 4px;font-weight:600}ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}.ai{background:#0f1a26;border:1px solid #1c3a5c;border-radius:8px;padding:8px 12px;margin-top:10px}.ai .t{color:#58a6ff;font-size:12px;font-weight:700;margin-bottom:4px}@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}</style>
 <p><a href="../index.html">← 回总站</a></p><h1>做题笔记</h1>
 <div class='top'><b>累计 3 题</b>，一次过 2 题（67%），提交 4 次。　提交结果：WA 1</div>
-<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div><span class="k">字符 ×1</span><span class="k">ASCII ×1</span><span class="k">大小写 ×1</span><span class="k">输入两个整数 ×1</span><span class="k">乘法 ×1</span><span class="k">split ×1</span><span class="k">输出格式 ×1</span><span class="k">空格数 ×1</span></div>
+<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div><span class="k">字符 ×1</span><span class="k">ASCII ×1</span><span class="k">大小写 ×1</span><span class="k">输入两个整数 ×1</span><span class="k">split ×1</span><span class="k">乘法 ×1</span><span class="k">输出格式 ×1</span><span class="k">空格数 ×1</span></div>
 <h2>2026-11-29　3 题 · 提交 4 次 · 一次过 2</h2>
 <div class='card'><div class='hd'><span class='pid'>P5704</span><span class='nm'>【深基2.例6】字母转换</span><span class='st ac'>AC</span></div>
 <div class='meta'>8 分钟 · 提交 1 次</div>
@@ -13,42 +13,55 @@
 </ul>
 <div class='sec'>卡在哪</div><div>无</div>
 <div class='sec'>下次遇到同类先做</div><div>小写转大写直接 c.upper()</div>
-<div class='ai'><div class='t'>AI 复盘</div>
-<div class='sec'>真正用到的知识点</div><ul><li>ord() 取 ASCII 码</li><li>chr() 反向转字符</li><li>str.upper() 大小写转换</li></ul>
-<div class='sec'>每次提交错在哪</div><ul><li>一次通过 43B：用 upper() 或 ord-32 都能过</li></ul>
-<div class='sec'>最容易搞错</div><div>upper() 对非字母原样返回；输入带换行要用 input().strip()</div>
-<div class='sec'>下次先做</div><div>记住 c.upper() 和 chr(ord(c)-32) 等价，比赛里用前者更快</div>
+<div class='ai'><div class='t'>AI 复盘 · 入门题细讲</div>
+<div class='sec'>真正用到的知识点</div><ul><li>读入单个字符</li><li>ASCII 码</li><li>大小写转换</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>ord(c)</code>　返回字符的 ASCII 码，'a' 是 97，'A' 是 65</li><li><code>chr(n)</code>　把数字变回字符，chr(97) 得到 'a'</li><li><code>s.upper()</code>　把字符串里的小写字母变大写，其它字符不变</li><li><code>s.strip()</code>　去掉首尾空白（包括回车），防止多读一个换行</li></ul>
+<div class='sec'>一步一步</div><ol><li>s = input().strip() 读入小写字母，去掉回车</li><li>print(s.upper()) 直接输出大写</li><li>等价写法：print(chr(ord(s) - 32))，因为小写字母比对应大写大 32</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>一次通过 43B：用 upper() 或 ord-32 都行</li></ul>
+<div class='sec'>最容易搞错</div><div>ord('a') - ord('A') = 32；只差这一位数，别记成 26</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>s = input().strip()
+print(s.upper())</code></pre>
+<div class='sec'>下次先做</div><div>大小写转换先想 upper()/lower()，需要逐字符处理时才用 ord/chr</div>
 </div>
 </div>
 <div class='card'><div class='hd'><span class='pid'>P5703</span><span class='nm'>【深基2.例5】苹果采购</span><span class='st ac'>AC</span></div>
 <div class='meta'>5 分钟 · 提交 1 次</div>
-<div><span class="k">输入两个整数</span><span class="k">乘法</span><span class="k">split</span></div>
+<div><span class="k">输入两个整数</span><span class="k">split</span><span class="k">乘法</span></div>
 <div class='sec'>提交记录</div><ul>
 <li><b>AC</b>　15:15:20 一次过，41B，100 分</li>
 </ul>
 <div class='sec'>卡在哪</div><div>无</div>
 <div class='sec'>下次遇到同类先做</div><div>读两个数用 map(int, input().split())</div>
-<div class='ai'><div class='t'>AI 复盘</div>
-<div class='sec'>真正用到的知识点</div><ul><li>input().split() 按空白切分</li><li>map(int, ...) 转整数</li><li>Python 大整数不溢出</li></ul>
-<div class='sec'>每次提交错在哪</div><ul><li>一次通过 41B，说明输入解析和乘法都对</li></ul>
-<div class='sec'>最容易搞错</div><div>题目给的是“每人几个 / 几人”顺序，乘法可交换但要看清变量名</div>
-<div class='sec'>下次先做</div><div>读完立刻 print(a*b)，别中途转字符串</div>
+<div class='ai'><div class='t'>AI 复盘 · 入门题细讲</div>
+<div class='sec'>真正用到的知识点</div><ul><li>一行读多个整数</li><li>split() 切分</li><li>map(int, ...) 转换</li><li>乘法</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>input()</code>　读一行文本，包括空格</li><li><code>split()</code>　按空白把一行切开，'5 3' 变成 ['5','3']</li><li><code>map(int, xs)</code>　把列表里每个元素都转成整数</li><li><code>a, b = ...</code>　把两个值一次分给两个变量</li></ul>
+<div class='sec'>一步一步</div><ol><li>a, b = map(int, input().split()) 一行读入两个整数，分别给 a 和 b</li><li>print(a * b) 直接输出乘积；Python 整数不会溢出，不用管大小</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>一次通过 41B：输入解析和乘法都对</li></ul>
+<div class='sec'>最容易搞错</div><div>题目要的是乘法，别写成加法；读两个数是 split 后一次拆开</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>a, b = map(int, input().split())
+print(a * b)</code></pre>
+<div class='sec'>下次先做</div><div>凡是“一行两个数”，固定写 a, b = map(int, input().split())</div>
 </div>
 </div>
 <div class='card'><div class='hd'><span class='pid'>B2005</span><span class='nm'>字符三角形</span><span class='st ac'>AC</span></div>
 <div class='meta'>15 分钟 · 提交 2 次</div>
-<div><span class="k">输出格式</span><span class="k">空格数</span><span class="k">循环控制行数</span></div>
+<div><span class="k">输出格式</span><span class="k">空格数</span><span class="k">循环</span></div>
 <div class='sec'>提交记录</div><ul>
 <li><b>WA</b>　15:02:06 提交，94B，4 个测试点全 WA —— 整行形状不对，不是边界问题</li>
 <li><b>AC</b>　15:04:27 改成 90B 后 100 分</li>
 </ul>
 <div class='sec'>卡在哪</div><div>第一次行首空格和字符数没对上，输出整体歪了</div>
 <div class='sec'>下次遇到同类先做</div><div>写循环前先把样例三行抄进注释，标出每行空格数和字符数</div>
-<div class='ai'><div class='t'>AI 复盘</div>
-<div class='sec'>真正用到的知识点</div><ul><li>输出格式与行首空格</li><li>f"{c}"*(2*i+1) 字符串重复</li><li>range(3) 与 2-i 递减</li><li>行数固定 3 行</li></ul>
-<div class='sec'>每次提交错在哪</div><ul><li>第 1 次 94B、4 个测试点全 WA：说明不是数据边界而是整体形状错，最可能是空格写成固定值或 range 起点错位（应为 i=0,1,2；空格 2-i；字符 2*i+1）</li><li>第 2 次 90B 通过：少了 4 字节，正是把空格/字符数改成变量算出来的量</li></ul>
-<div class='sec'>最容易搞错</div><div>range(1,4) 会让 i=1,2,3，空格变 1,0,-1，直接错位；要用 range(3)</div>
-<div class='sec'>下次先做</div><div>先手写期望输出的三行，数清空格，再写循环</div>
+<div class='ai'><div class='t'>AI 复盘 · 入门题细讲</div>
+<div class='sec'>真正用到的知识点</div><ul><li>输入单个字符</li><li>字符串重复拼接</li><li>for 循环控制行数</li><li>行首空格数</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>input()</code>　从键盘读一行，回车不算内容；这里读进来就是那个字符，不要再 int()</li><li><code>range(3)</code>　生成 0、1、2 三个数（不含 3）</li><li><code>' ' * 2</code>　空格字符串乘数字 = 重复，得到两个空格</li><li><code>s * 3</code>　把字符 s 重复 3 次，得到 '***'</li></ul>
+<div class='sec'>一步一步</div><ol><li>s = input() 读入要画的字符</li><li>for i in range(3): 三角形固定 3 行，i 取 0、1、2</li><li>每行先打空格：第 0 行 2 个、第 1 行 1 个、第 2 行 0 个，所以是 ' ' * (2 - i)</li><li>再打字符：第 0 行 1 个、第 1 行 3 个、第 2 行 5 个，所以是 s * (2 * i + 1)</li><li>两部分用 + 拼起来，一次 print 输出一行</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>第 1 次 94B、4 个测试点全 WA：不是数据问题，是整体形状不对——最可能空格写成了固定值，或用了 range(1,4) 让 i=1,2,3，空格变成 1、0、-1</li><li>第 2 次 90B 通过：把空格数和字符数改成随 i 变化的表达式，正好少 4 个字节</li></ul>
+<div class='sec'>最容易搞错</div><div>range(3) 得到 0,1,2；range(1,4) 得到 1,2,3，空格会算错</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>s = input()
+for i in range(3):
+    print(' ' * (2 - i) + s * (2 * i + 1))</code></pre>
+<div class='sec'>下次先做</div><div>先在纸上画出三行，标清每行几个空格、几个字符，再写循环</div>
 </div>
 </div>
 <script>if(location.hostname==='127.0.0.1'){setInterval(()=>location.reload(),20000);}</script>

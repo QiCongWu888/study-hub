@@ -1,3 +1,0 @@
-[{"date":"2026-11-29","pid":"P5704","name":"【深基2.例6】字母转换","status":"AC","minutes":"8",
-  "tags":"字符、ASCII、大小写","subs":[{"status":"AC","note":"15:32:50 一次过，43B，100 分"}],
-  "stuck":"无","next":"小写转大写直接 c.upper()"}]

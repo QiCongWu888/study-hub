@@ -40,29 +40,57 @@ def load_key():
     return ""
 
 
-AI_SYS = (
-    "你是算法竞赛教练，给大一学生的洛谷做题记录写复盘。只输出 JSON，不要多余文字。"
-    "格式：{\"知识点\":[\"3-6 个真正用到的知识点，具体到语法或算法名\"],"
-    "\"每次提交\":[\"第1次WA的原因诊断，指出他代码里最可能的错\",...],"
-    "\"一句话改进\":\"下次遇到同类题最先做的一个动作\","
-    "\"易混点\":\"这道题最容易搞错的一处\"}"
+AI_SYS_BASIC = (
+    "你是带大一新生的算法课助教。这道是入门题，学生可能连英文和语法都不熟。只输出 JSON："
+    "{\"知识点\":[\"4-6 条\"],"
+    "\"术语\":[[\"英文/函数名\",\"中文意思 + 为什么用它\"],...],"
+    "\"逐行讲解\":[\"把解法拆成 3-6 步，每步说这一步在干什么、对应哪行代码\",...],"
+    "\"每次提交\":[\"第1次WA的通俗解释，指出代码里最可能写错的地方\",...],"
+    "\"模板\":\"可以直接套用的 5-10 行 Python 骨架\","
+    "\"一句话改进\":\"...\"}"
 )
+AI_SYS_ADV = (
+    "你是算法竞赛教练。这道题有难度，别写完整代码，只给思路。只输出 JSON："
+    "{\"知识点\":[\"用到的算法与数据结构\"],"
+    "\"思路\":[\"拆解成 3-5 步：怎么想出来的、为什么选这个做法\",\"...\"],"
+    "\"复杂度\":\"时间/空间\","
+    "\"边界与陷阱\":[\"...\"],"
+    "\"每次提交\":[\"第1次WA最可能的原因\",...],"
+    "\"一句话改进\":\"...\"}"
+)
+AI_SYS = AI_SYS_BASIC  # 兼容旧引用
+
+
+def guess_level(pid, name=""):
+    """返回 basic / adv：入门题细讲，进阶题讲思路。"""
+    p = (pid or "").upper()
+    n = name or ""
+    if p.startswith("B") or "深基" in n or "入门" in n or p in ("P1000", "P1001"):
+        return "basic"
+    digits = "".join(ch for ch in p if ch.isdigit())
+    if digits:
+        n = int(digits)
+        if n <= 1299 or 5700 <= n <= 5799:
+            return "basic"
+    return "adv"
 
 
 def ai_note(rec, key):
     if not key:
         return None
+    lvl = guess_level(rec.get("pid"), rec.get("name"))
     payload = {
         "pid": rec.get("pid"), "name": rec.get("name"), "tags": rec.get("tags"),
         "status": rec.get("status"), "minutes": rec.get("minutes"),
         "subs": rec.get("subs"), "stuck": rec.get("stuck"), "next": rec.get("next"),
+        "难度": "入门题（要讲细：英文术语、每一行代码、可套用模板）" if lvl == "basic" else "进阶题（只讲思路，不要给完整代码）",
     }
     body = {
         "model": AI_MODEL,
         "temperature": 0.3,
         "response_format": {"type": "json_object"},
         "messages": [
-            {"role": "system", "content": AI_SYS},
+            {"role": "system", "content": AI_SYS_BASIC if lvl == "basic" else AI_SYS_ADV},
             {"role": "user", "content": "做题记录：" + json.dumps(payload, ensure_ascii=False)},
         ],
     }
@@ -143,10 +171,31 @@ def md_one(r):
         lines.append("**AI 复盘**")
         if ai.get("知识点"):
             lines.append("- 真正用到的知识点：" + "、".join(map(str, ai["知识点"])))
+        if ai.get("术语"):
+            lines.append("- 术语对照：")
+            for pair in ai["术语"]:
+                if isinstance(pair, (list, tuple)) and len(pair) >= 2:
+                    lines.append(f"  - `{pair[0]}` ＝ {pair[1]}")
+                else:
+                    lines.append(f"  - {pair}")
+        if ai.get("思路"):
+            lines.append("- 思路：")
+            for i, s in enumerate(ai["思路"], 1):
+                lines.append(f"  {i}. {s}")
+        if ai.get("逐行讲解"):
+            lines.append("- 一步一步：")
+            for i, s in enumerate(ai["逐行讲解"], 1):
+                lines.append(f"  {i}. {s}")
+        if ai.get("复杂度"):
+            lines.append(f"- 复杂度：{ai['复杂度']}")
+        if ai.get("边界与陷阱"):
+            lines.append("- 边界与陷阱：" + "；".join(map(str, ai["边界与陷阱"])))
         for i, d in enumerate(ai.get("每次提交") or [], 1):
             lines.append(f"- 第 {i} 次：{d}")
         if ai.get("易混点"):
             lines.append(f"- 最易搞错：{ai['易混点']}")
+        if ai.get("模板"):
+            lines.extend(["", "```python", str(ai["模板"]).strip(), "```"])
         if ai.get("一句话改进"):
             lines.append(f"- 下次先做：{ai['一句话改进']}")
     return "\n".join(lines)
@@ -244,15 +293,37 @@ def write_index():
                 h.append(f"<div class='sec'>下次遇到同类先做</div><div>{esc(r['next'])}</div>")
             ai = r.get("ai") or {}
             if ai:
-                h.append("<div class='ai'><div class='t'>AI 复盘</div>")
+                lvl = guess_level(r.get("pid"), r.get("name"))
+                tag = "AI 复盘 · 入门题细讲" if lvl == "basic" else "AI 复盘 · 讲思路"
+                h.append(f"<div class='ai'><div class='t'>{tag}</div>")
                 if ai.get("知识点"):
                     h.append("<div class='sec'>真正用到的知识点</div><ul>"
                              + "".join(f"<li>{esc(x)}</li>" for x in ai["知识点"]) + "</ul>")
+                if ai.get("术语"):
+                    h.append("<div class='sec'>术语 / 英文对照</div><ul>"
+                             + "".join(f"<li><code>{esc(p[0])}</code>　{esc(p[1])}</li>"
+                                       if isinstance(p, (list, tuple)) and len(p) >= 2 else f"<li>{esc(p)}</li>"
+                                       for p in ai["术语"]) + "</ul>")
+                if ai.get("思路"):
+                    h.append("<div class='sec'>思路</div><ol>"
+                             + "".join(f"<li>{esc(x)}</li>" for x in ai["思路"]) + "</ol>")
+                if ai.get("逐行讲解"):
+                    h.append("<div class='sec'>一步一步</div><ol>"
+                             + "".join(f"<li>{esc(x)}</li>" for x in ai["逐行讲解"]) + "</ol>")
+                if ai.get("复杂度"):
+                    h.append(f"<div class='sec'>复杂度</div><div>{esc(ai['复杂度'])}</div>")
+                if ai.get("边界与陷阱"):
+                    h.append("<div class='sec'>边界与陷阱</div><ul>"
+                             + "".join(f"<li>{esc(x)}</li>" for x in ai["边界与陷阱"]) + "</ul>")
                 if ai.get("每次提交"):
                     h.append("<div class='sec'>每次提交错在哪</div><ul>"
                              + "".join(f"<li>{esc(x)}</li>" for x in ai["每次提交"]) + "</ul>")
                 if ai.get("易混点"):
                     h.append(f"<div class='sec'>最容易搞错</div><div>{esc(ai['易混点'])}</div>")
+                if ai.get("模板"):
+                    h.append("<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;"
+                             "border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>"
+                             + esc(ai["模板"]).strip() + "</code></pre>")
                 if ai.get("一句话改进"):
                     h.append(f"<div class='sec'>下次先做</div><div>{esc(ai['一句话改进'])}</div>")
                 h.append("</div>")
