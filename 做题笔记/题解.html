@@ -2,9 +2,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:16px 16px 60px;background:#0e1116;color:#e6e6e6}a{color:#7fb3ff;text-decoration:none}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#c9d1d9;border-left:3px solid #1f6feb;padding-left:8px}.top{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:10px 0}.top b{color:#58a6ff}.k{display:inline-block;background:#1b2430;color:#9ad;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}.card{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:12px 0}.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.pid{font-weight:700;color:#e6e6e6}.nm{color:#c9d1d9}.st{font-size:12px;padding:1px 8px;border-radius:10px}.ac{background:#12341f;color:#4caf50}.wa{background:#3a1a1a;color:#e57373}.meta{font-size:12px;color:#8b949e;margin:4px 0 8px}.sec{font-size:13px;color:#8b949e;margin:10px 0 4px;font-weight:600}ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}.ai{background:#0f1a26;border:1px solid #1c3a5c;border-radius:8px;padding:8px 12px;margin-top:10px}.ai .t{color:#58a6ff;font-size:12px;font-weight:700;margin-bottom:4px}@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}</style>
 <p><a href="../index.html">← 回总站</a></p><h1>做题笔记</h1>
-<div class='top'><b>累计 3 题</b>，一次过 2 题（67%），提交 4 次。　提交结果：WA 1</div>
-<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div><span class="k">字符 ×1</span><span class="k">ASCII ×1</span><span class="k">大小写 ×1</span><span class="k">输入两个整数 ×1</span><span class="k">split ×1</span><span class="k">乘法 ×1</span><span class="k">输出格式 ×1</span><span class="k">空格数 ×1</span></div>
-<h2>2026-11-29　3 题 · 提交 4 次 · 一次过 2</h2>
+<div class='top'><b>累计 4 题</b>，一次过 2 题（50%），提交 8 次。　提交结果：RE 2、WA 2</div>
+<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div><span class="k">字符串读入 ×1</span><span class="k">切片反转 ×1</span><span class="k">别用 float ×1</span><span class="k">字符 ×1</span><span class="k">ASCII ×1</span><span class="k">大小写 ×1</span><span class="k">输入两个整数 ×1</span><span class="k">split ×1</span></div>
+<h2>2026-11-29　4 题 · 提交 8 次 · 一次过 2</h2>
+<div class='card'><div class='hd'><span class='pid'>P5705</span><span class='nm'>【深基2.例7】数字反转</span><span class='st ac'>AC</span></div>
+<div class='meta'>4 分钟 · 提交 4 次</div>
+<div><span class="k">字符串读入</span><span class="k">切片反转</span><span class="k">别用 float</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　16:54:28 26B，0ms/0B —— 运行就崩，最可能是把带小数点的字符串直接 int() 或 float 反转后再转 int</li>
+<li><b>WA</b>　16:55:05 26B —— 不崩了但答案错，可能用了 float 运算导致小数点位置/前导 0 丢失</li>
+<li><b>RE</b>　16:57:00 32B，0ms/0B —— 又崩一次，改动后仍在对含 '.' 的字符串做数值转换</li>
+<li><b>AC</b>　16:58:09 34B，100 分 —— 改成把输入当纯字符串反转</li>
+</ul>
+<div class='sec'>卡在哪</div><div>一开始当成数学题，用 float 处理小数，忽略了反转的是字符顺序</div>
+<div class='sec'>下次遇到同类先做</div><div>看到“反转/倒序”先想字符串切片 [::-1]，不要碰数值类型</div>
+<div class='ai'><div class='t'>AI 复盘 · 入门题细讲</div>
+<div class='sec'>真正用到的知识点</div><ul><li>input() 读整行</li><li>字符串切片 [::-1] 反转</li><li>为什么不能用 float</li><li>前导 0 与小数点位置</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>s[::-1]</code>　切片：从头到尾、步长 -1，等于把字符串倒过来。'123.4'[::-1] 得到 '4.321'</li><li><code>float(x)</code>　把字符串转成小数；1.0 会被存成 1.0，末尾的 0 和小数点位置会变</li><li><code>RE (Runtime Error)</code>　运行时错误：代码能编译但一跑就抛异常，洛谷显示 0ms、0B 就是这种</li><li><code>WA (Wrong Answer)</code>　答案错误：程序正常结束但输出和标准答案不一样</li></ul>
+<div class='sec'>一步一步</div><ol><li>题目要的是“把这一串字符倒着输出”，不是数学上的取反，所以整题只用字符串</li><li>s = input().strip() 读入，如 '123.4'</li><li>s[::-1] 直接得到 '4.321'，小数点自动跟着字符一起被倒过来</li><li>print 输出即可，不需要任何数值运算</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>第 1 次 0ms/0B：运行阶段就抛异常。26B 的代码大概率是 print(int(input()[::-1])) —— 反转后字符串里有 '.'，int() 直接 ValueError</li><li>第 2 次 26B：改成 float 运算，不再崩，但 1.0 这类末尾 0 会被吃掉，小数点位置也会算错，判 WA</li><li>第 3 次 32B：又回到数值转换路线，0ms 再次崩</li><li>第 4 次 34B 通过：把输入当纯字符串、直接切片反转输出</li></ul>
+<div class='sec'>最容易搞错</div><div>“数字反转”反转的是字符，不是数值；只要题目里带小数点或前导 0，一律用字符串</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>s = input().strip()
+print(s[::-1])</code></pre>
+<div class='sec'>下次先做</div><div>读题先问一句：答案关心数值大小，还是只关心字符顺序？后者一律用字符串切片</div>
+</div>
+</div>
 <div class='card'><div class='hd'><span class='pid'>P5704</span><span class='nm'>【深基2.例6】字母转换</span><span class='st ac'>AC</span></div>
 <div class='meta'>8 分钟 · 提交 1 次</div>
 <div><span class="k">字符</span><span class="k">ASCII</span><span class="k">大小写</span></div>
