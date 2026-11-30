@@ -151,6 +151,13 @@ def split_tags(s):
     return [x.strip() for x in re.split(r"[,，、;；]+", str(s)) if x.strip()]
 
 
+def c_notes(r):
+    v = r.get("cnote") or []
+    if isinstance(v, str):
+        v = [x.strip() for x in v.splitlines() if x.strip()]
+    return [str(x).strip() for x in v if str(x).strip()]
+
+
 def md_one(r):
     subs = r.get("subs") or []
     lines = [f"### {r.get('pid','?')} {r.get('name','')} ｜ {r.get('status','?')} ｜ {r.get('minutes','?')} 分钟"]
@@ -165,6 +172,10 @@ def md_one(r):
         lines.append(f"- 卡在哪：{r['stuck']}")
     if r.get("next"):
         lines.append(f"- 下次遇到同类先做：{r['next']}")
+    if r.get("c"):
+        lines.extend(["", "```c", str(r["c"]).strip(), "```"])
+    for x in c_notes(r):
+        lines.append(f"- C 要点：{x}")
     ai = r.get("ai") or {}
     if ai:
         lines.append("")
@@ -327,9 +338,32 @@ def write_index():
                 if ai.get("一句话改进"):
                     h.append(f"<div class='sec'>下次先做</div><div>{esc(ai['一句话改进'])}</div>")
                 h.append("</div>")
+            if r.get("c"):
+                h.append("<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div>"
+                         "<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>"
+                         + esc(str(r["c"]).strip()) + "</code></pre>")
+                for x in c_notes(r):
+                    h.append(f"<div class='cnote'>· {esc(x)}</div>")
+                h.append("</div>")
             h.append("</div>")
     if not rows:
         h.append("<p style='color:#8b949e'>还没有记录。双击「笔记工具.bat」，记一题看看。</p>")
+    h.append("<details class='cquick' open><summary>Python 与 C 对照速查（10 条）</summary><table>")
+    h.append("<tr><th>要做的事</th><th>Python</th><th>C</th></tr>")
+    for a_, b_, c_ in [
+        ("读一个整数", "n = int(input())", "int n; scanf(\"%d\", &n);"),
+        ("读两个整数", "a, b = map(int, input().split())", "int a, b; scanf(\"%d%d\", &a, &b);"),
+        ("读小数", "x = float(input())", "double x; scanf(\"%lf\", &x);"),
+        ("读一个字符", "c = input().strip()", "char c; scanf(\" %c\", &c);"),
+        ("输出整数", "print(n)", "printf(\"%d\\n\", n);"),
+        ("输出保留 3 位小数", "print(f\"{x:.3f}\")", "printf(\"%.3f\\n\", x);"),
+        ("for 循环 0..n-1", "for i in range(n):", "for (int i = 0; i < n; i++) {"),
+        ("整除", "n // 2", "n / 2（int 除法自带取整）"),
+        ("取余", "n % 2", "n % 2"),
+        ("字符串长度", "len(s)", "strlen(s)  需 #include <string.h>"),
+    ]:
+        h.append(f"<tr><td>{esc(a_)}</td><td><code>{esc(b_)}</code></td><td><code>{esc(c_)}</code></td></tr>")
+    h.append("</table><div class='cnote'>C 的两个入口永远是：<code>#include &lt;stdio.h&gt;</code> + <code>int main() {{ ... return 0; }}</code>。scanf 的所有变量前面都要加 <code>&amp;</code>，数组名除外。</div></details>")
     h.append("<script>if(location.hostname==='127.0.0.1'){setInterval(()=>location.reload(),20000);}</script>")
     INDEX.write_text("\n".join(h), encoding="utf-8")
 
@@ -374,6 +408,9 @@ button.ghost{background:#21262d;color:#c9d1d9}
  <button type="button" class="ghost" onclick="addSub()">+ 再加一次提交</button>
  <label>卡在哪（一句话）</label><input name="stuck" placeholder="没注意到要多组输入">
  <label>下次遇到同类先做什么</label><input name="next" placeholder="先看输入格式是不是多组">
+  <label>C 语言写法（可选，复习用）</label><textarea name="c" style="min-height:120px;font-family:Consolas,monospace" placeholder="int n; scanf(&quot;%d&quot;, &amp;n);&#10;printf(&quot;%d
+&quot;, n*2);"></textarea>
+  <label>C 要点（一行一条）</label><textarea name="cnote" placeholder="scanf 后面必须写 &amp;n&#10;%d 对应 int，%f 对应 float，%lf 对应 double"></textarea>
  <button type="submit">保存并生成笔记</button>
 </form>
 <div id="out"></div>

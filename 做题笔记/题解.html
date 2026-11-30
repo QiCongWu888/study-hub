@@ -24,6 +24,17 @@ print(f"{t / n:.3f}")
 print(int(n) * 2)</code></pre>
 <div class='sec'>下次先做</div><div>先分清哪些变量是量（可带小数）、哪些是个数（必须整数），读入时就分好类型</div>
 </div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+int main(){
+    double t; int n;
+    scanf("%lf%d", &amp;t, &amp;n);
+    printf("%.3f\n", t / n);    /* 保留 3 位小数 */
+    printf("%d\n", n * 2);
+    return 0;
+}</code></pre>
+<div class='cnote'>· double 用 %lf 读入，用 %.3f 输出</div>
+<div class='cnote'>· n 是 int，n*2 直接就是整数，不会出现 6.0</div>
+</div>
 </div>
 <div class='card'><div class='hd'><span class='pid'>P5705</span><span class='nm'>【深基2.例7】数字反转</span><span class='st ac'>AC</span></div>
 <div class='meta'>4 分钟 · 提交 4 次</div>
@@ -46,6 +57,18 @@ print(int(n) * 2)</code></pre>
 print(s[::-1])</code></pre>
 <div class='sec'>下次先做</div><div>读题先问一句：答案关心数值大小，还是只关心字符顺序？后者一律用字符串切片</div>
 </div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(){
+    char s[100];
+    scanf("%s", s);                 /* 数组名不用加 &amp; */
+    for (int i = (int)strlen(s) - 1; i &gt;= 0; i--) putchar(s[i]);
+    printf("\n");
+    return 0;
+}</code></pre>
+<div class='cnote'>· 数组名 s 本身就是地址，scanf 里不能再写 &amp;s</div>
+<div class='cnote'>· 用 %s 读进来，4.321 就是纯字符串，不会变成小数</div>
+</div>
 </div>
 <div class='card'><div class='hd'><span class='pid'>P5704</span><span class='nm'>【深基2.例6】字母转换</span><span class='st ac'>AC</span></div>
 <div class='meta'>8 分钟 · 提交 1 次</div>
@@ -65,6 +88,16 @@ print(s[::-1])</code></pre>
 print(s.upper())</code></pre>
 <div class='sec'>下次先做</div><div>大小写转换先想 upper()/lower()，需要逐字符处理时才用 ord/chr</div>
 </div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+int main(){
+    char c;
+    scanf(" %c", &amp;c);
+    printf("%c\n", c - 32);    /* 小写字母比大写大 32 */
+    return 0;
+}</code></pre>
+<div class='cnote'>· C 里 char 就是小整数，可以直接减 32 变成大写</div>
+<div class='cnote'>· scanf 读字符时前面留一个空格，才不会读到回车</div>
+</div>
 </div>
 <div class='card'><div class='hd'><span class='pid'>P5703</span><span class='nm'>【深基2.例5】苹果采购</span><span class='st ac'>AC</span></div>
 <div class='meta'>5 分钟 · 提交 1 次</div>
@@ -83,6 +116,16 @@ print(s.upper())</code></pre>
 <div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>a, b = map(int, input().split())
 print(a * b)</code></pre>
 <div class='sec'>下次先做</div><div>凡是“一行两个数”，固定写 a, b = map(int, input().split())</div>
+</div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+int main(){
+    long long a, b;
+    scanf("%lld%lld", &amp;a, &amp;b);
+    printf("%lld\n", a * b);
+    return 0;
+}</code></pre>
+<div class='cnote'>· a、b 最大 10^9，乘起来 10^18 会超出 int（约 2.1*10^9），必须用 long long + %lld</div>
+<div class='cnote'>· Python 整数不会溢出，这正是两种语言最大的差别之一</div>
 </div>
 </div>
 <div class='card'><div class='hd'><span class='pid'>B2005</span><span class='nm'>字符三角形</span><span class='st ac'>AC</span></div>
@@ -105,5 +148,32 @@ for i in range(3):
     print(' ' * (2 - i) + s * (2 * i + 1))</code></pre>
 <div class='sec'>下次先做</div><div>先在纸上画出三行，标清每行几个空格、几个字符，再写循环</div>
 </div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+int main(){
+    char c;
+    scanf(" %c", &amp;c);          /* 前面的空格用来跳过换行符 */
+    for (int i = 0; i &lt; 3; i++){
+        for (int j = 0; j &lt; 2 - i; j++) printf(" ");
+        for (int j = 0; j &lt; 2 * i + 1; j++) printf("%c", c);
+        printf("\n");
+    }
+    return 0;
+}</code></pre>
+<div class='cnote'>· scanf(" %c") 里的那个空格很关键：不加会读到上一行留下的回车</div>
+<div class='cnote'>· C 没有字符串乘法，空格和字符都得用 for 循环一个一个打</div>
 </div>
+</div>
+<details class='cquick' open><summary>Python 与 C 对照速查（10 条）</summary><table>
+<tr><th>要做的事</th><th>Python</th><th>C</th></tr>
+<tr><td>读一个整数</td><td><code>n = int(input())</code></td><td><code>int n; scanf("%d", &amp;n);</code></td></tr>
+<tr><td>读两个整数</td><td><code>a, b = map(int, input().split())</code></td><td><code>int a, b; scanf("%d%d", &amp;a, &amp;b);</code></td></tr>
+<tr><td>读小数</td><td><code>x = float(input())</code></td><td><code>double x; scanf("%lf", &amp;x);</code></td></tr>
+<tr><td>读一个字符</td><td><code>c = input().strip()</code></td><td><code>char c; scanf(" %c", &amp;c);</code></td></tr>
+<tr><td>输出整数</td><td><code>print(n)</code></td><td><code>printf("%d\n", n);</code></td></tr>
+<tr><td>输出保留 3 位小数</td><td><code>print(f"{x:.3f}")</code></td><td><code>printf("%.3f\n", x);</code></td></tr>
+<tr><td>for 循环 0..n-1</td><td><code>for i in range(n):</code></td><td><code>for (int i = 0; i &lt; n; i++) {</code></td></tr>
+<tr><td>整除</td><td><code>n // 2</code></td><td><code>n / 2（int 除法自带取整）</code></td></tr>
+<tr><td>取余</td><td><code>n % 2</code></td><td><code>n % 2</code></td></tr>
+<tr><td>字符串长度</td><td><code>len(s)</code></td><td><code>strlen(s)  需 #include &lt;string.h&gt;</code></td></tr>
+</table><div class='cnote'>C 的两个入口永远是：<code>#include &lt;stdio.h&gt;</code> + <code>int main() {{ ... return 0; }}</code>。scanf 的所有变量前面都要加 <code>&amp;</code>，数组名除外。</div></details>
 <script>if(location.hostname==='127.0.0.1'){setInterval(()=>location.reload(),20000);}</script>
