@@ -180,6 +180,16 @@ def md_one(r):
         lines.extend(["", "| 差别在哪 | Python | C |", "| --- | --- | --- |"])
         for d in r["cdiff"]:
             lines.append("| " + str(d[0]) + " | `" + str(d[1]) + "` | `" + str(d[2]) + "` |")
+    if r.get("sols"):
+        lines.extend(["", "### 同一道题的几种思路", ""])
+        for i, sj in enumerate(r["sols"], 1):
+            lang = "c" if "C" in str(sj[1]) else "python"
+            lines.append("**思路 " + str(i) + " · " + str(sj[0]) + "**（" + str(sj[1]) + " · " + str(sj[2]) + "）")
+            lines.extend(["", "```" + lang, str(sj[3]).strip(), "```", "", str(sj[4]), ""])
+    if r.get("variants"):
+        lines.extend(["### 举一反三", "", "| 变形 | 要改什么 | 用哪条思路 |", "| --- | --- | --- |"])
+        for v in r["variants"]:
+            lines.append("| " + str(v[0]) + " | " + str(v[1]) + " | " + str(v[2]) + " |")
     ai = r.get("ai") or {}
     if ai:
         lines.append("")
@@ -354,6 +364,19 @@ def write_index():
                         h.append("<tr><td>" + esc(d[0]) + "</td><td><code>" + esc(d[1]) + "</code></td><td><code>" + esc(d[2]) + "</code></td></tr>")
                     h.append("</table>")
                 h.append("</div>")
+            if r.get("sols"):
+                h.append("<div class='sols'><div class='sec'>同一道题的几种思路</div>")
+                for _i, _sj in enumerate(r["sols"], 1):
+                    h.append("<div class='sol'><div><b>思路 " + str(_i) + " · " + esc(_sj[0]) + "</b> <span class='dim'>" + esc(_sj[1]) + " · " + esc(_sj[2]) + "</span></div>") 
+                    h.append("<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>" + esc(str(_sj[3]).strip()) + "</code></pre>")
+                    h.append("<div class='cnote'>" + esc(_sj[4]) + "</div></div>")
+                h.append("</div>")
+            if r.get("variants"):
+                h.append("<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>")
+                h.append("<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>")
+                for _v in r["variants"]:
+                    h.append("<tr><td>" + esc(_v[0]) + "</td><td>" + esc(_v[1]) + "</td><td>" + esc(_v[2]) + "</td></tr>")
+                h.append("</table>")
             h.append("</div>")
     if not rows:
         h.append("<p style='color:#8b949e'>还没有记录。双击「笔记工具.bat」，记一题看看。</p>")

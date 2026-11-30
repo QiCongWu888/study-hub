@@ -40,6 +40,34 @@ int main(){
 <tr><td>个数要整数</td><td><code>int(n)*2</code></td><td><code>n 直接声明成 int，输出 %d，天然不会变成 6.0</code></td></tr>
 </table>
 </div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · f-string 格式化</b> <span class='dim'>Python · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>t, n = map(float, input().split())
+print(f"{t / n:.3f}")
+print(int(n) * 2)</code></pre>
+<div class='cnote'>:.3f 自带四舍五入</div></div>
+<div class='sol'><div><b>思路 2 · 百分号格式化</b> <span class='dim'>Python · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>t, n = map(float, input().split())
+print("%.3f" % (t / n))
+print(int(n) * 2)</code></pre>
+<div class='cnote'>老写法效果一样；别用 round() 代替格式化，它有银行家舍入</div></div>
+<div class='sol'><div><b>思路 3 · printf 严格类型</b> <span class='dim'>C · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+int main(){
+    double t; int n;
+    scanf("%lf%d", &amp;t, &amp;n);
+    printf("%.3f\n", t / n);
+    printf("%d\n", n * 2);
+    return 0;
+}</code></pre>
+<div class='cnote'>%lf 读 double、%.3f 输出；n 声明成 int 就不会打出 6.0</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>保留 k 位小数（k 由输入给）</td><td>f"{x:.{k}f}"；C 用 printf("%.*f", k, x)</td><td>思路 1 与 3</td></tr>
+<tr><td>四舍五入到整数 vs 截断</td><td>round() 与 int() 不同；C 用 +0.5 强转</td><td>思路 2</td></tr>
+<tr><td>输出百分比 37.5%</td><td>格式串里写 %% 转义</td><td>思路 1 与 3</td></tr>
+</table>
 </div>
 <div class='card'><div class='hd'><span class='pid'>P5705</span><span class='nm'>【深基2.例7】数字反转</span><span class='st ac'>AC</span></div>
 <div class='meta'>4 分钟 · 提交 4 次</div>
@@ -78,6 +106,32 @@ int main(){
 <tr><td>另一种思路</td><td><code>也可以当字符串处理</code></td><td><code>C 还能用取模反转整数，但 4.321 这种带小数点的题就不适用，所以这题 C 也按字符串做</code></td></tr>
 </table>
 </div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · 字符串切片</b> <span class='dim'>Python · O(n)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>print(input().strip()[::-1])</code></pre>
+<div class='cnote'>4.321 是字符串，反转成 123.4，正好符合题意</div></div>
+<div class='sol'><div><b>思路 2 · 当整数反转（有坑）</b> <span class='dim'>Python · O(n)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>s = input().strip()
+a, b = s.split(".")
+print(b[::-1] + "." + a[::-1])</code></pre>
+<div class='cnote'>按小数点切开各自反转，比转数值更稳；纯整数题才能用 %10 循环</div></div>
+<div class='sol'><div><b>思路 3 · 数组倒序输出</b> <span class='dim'>C · O(n)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(){
+    char s[100]; scanf("%s", s);
+    for (int i = (int)strlen(s) - 1; i &gt;= 0; i--) putchar(s[i]);
+    printf("\n");
+    return 0;
+}</code></pre>
+<div class='cnote'>C 没有切片，只能先拿长度再倒着走</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>整数反转 123 变 321</td><td>int 取模循环，不用字符串</td><td>思路 2</td></tr>
+<tr><td>反转后去前导零 1200 变 21</td><td>int 反转天然去掉；字符串要先 lstrip('0')</td><td>思路 1 与 2 对比</td></tr>
+<tr><td>句子单词顺序反转</td><td>Python ' '.join(s.split()[::-1])；C 双指针交换单词</td><td>思路 1 与 3</td></tr>
+</table>
 </div>
 <div class='card'><div class='hd'><span class='pid'>P5704</span><span class='nm'>【深基2.例6】字母转换</span><span class='st ac'>AC</span></div>
 <div class='meta'>8 分钟 · 提交 1 次</div>
@@ -111,6 +165,29 @@ int main(){
 <tr><td>读入</td><td><code>input().strip()</code></td><td><code>scanf(" %c") —— 空格用来吃掉换行</code></td></tr>
 </table>
 </div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · 库函数</b> <span class='dim'>Python · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>print(input().strip().upper())</code></pre>
+<div class='cnote'>最短，43 字节就能过</div></div>
+<div class='sol'><div><b>思路 2 · ASCII 加减</b> <span class='dim'>Python · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>s = input().strip()
+print(chr(ord(s) - 32))</code></pre>
+<div class='cnote'>a=97、A=65 差 32，这个规律写凯撒密码要用</div></div>
+<div class='sol'><div><b>思路 3 · char 就是整数</b> <span class='dim'>C · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+int main(){
+    char c; scanf(" %c", &amp;c);
+    printf("%c\n", c - 32);
+    return 0;
+}</code></pre>
+<div class='cnote'>C 里不用 ord/chr，char 直接参与算术</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>大写转小写</td><td>upper() 改 lower()；C 里 c + 32</td><td>三条都适用</td></tr>
+<tr><td>整句大小写互换</td><td>逐字符 isupper 后 ±32</td><td>思路 2</td></tr>
+<tr><td>凯撒密码 +k</td><td>(ord(c)-97+k)%26+97，取模是关键</td><td>思路 2</td></tr>
+</table>
 </div>
 <div class='card'><div class='hd'><span class='pid'>P5703</span><span class='nm'>【深基2.例5】苹果采购</span><span class='st ac'>AC</span></div>
 <div class='meta'>5 分钟 · 提交 1 次</div>
@@ -144,6 +221,31 @@ int main(){
 <tr><td>先选类型再写公式</td><td><code>不用考虑</code></td><td><code>选类型本身就是解题的一部分：unsigned long long 也行但没必要</code></td></tr>
 </table>
 </div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · 直接相乘</b> <span class='dim'>Python · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>a, b = map(int, input().split())
+print(a * b)</code></pre>
+<div class='cnote'>Python 整数无上限，1e18 甚至 1e100 都能直接算</div></div>
+<div class='sol'><div><b>思路 2 · 选够大的类型</b> <span class='dim'>C · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+int main(){
+    long long a, b;
+    scanf("%lld%lld", &amp;a, &amp;b);
+    printf("%lld\n", a * b);
+    return 0;
+}</code></pre>
+<div class='cnote'>10^9 × 10^9 = 10^18 超过 int 的 2.1e9，必须 long long</div></div>
+<div class='sol'><div><b>思路 3 · 取模防溢出</b> <span class='dim'>C · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>/* (a*b)%m：a,b 都到 1e18 时要用 unsigned long long 中转 */
+unsigned long long r = ((unsigned long long)(a % m) * (b % m)) % m;</code></pre>
+<div class='cnote'>Python 直接 (a*b)%m；C 得先想清楚哪一步会溢出</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>a、b 到 10^100（高精度乘法）</td><td>Python 直接乘；C 要手写高精度</td><td>思路 1 的边界</td></tr>
+<tr><td>求 (a*b) % m</td><td>Python (a*b)%m；C 用 unsigned long long / __int128</td><td>思路 3</td></tr>
+<tr><td>累加 1..n 可能超 int</td><td>先看 n 量级再选类型</td><td>思路 2</td></tr>
+</table>
 </div>
 <div class='card'><div class='hd'><span class='pid'>B2005</span><span class='nm'>字符三角形</span><span class='st ac'>AC</span></div>
 <div class='meta'>15 分钟 · 提交 2 次</div>
@@ -183,6 +285,37 @@ int main(){
 <tr><td>算法本身</td><td><code>同样两层循环逻辑</code></td><td><code>同样两层循环逻辑 —— 这题思路一致</code></td></tr>
 </table>
 </div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · 两层循环逐个打印</b> <span class='dim'>Python · O(n^2)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>c = input().strip()
+for i in range(3):
+    print(" " * (2 - i) + c * (2 * i + 1))</code></pre>
+<div class='cnote'>最直白：空格用字符串乘，字符也用乘</div></div>
+<div class='sol'><div><b>思路 2 · 先拼再右对齐</b> <span class='dim'>Python · O(n^2)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>c = input().strip()
+for i in range(3):
+    w = 2 * i + 1
+    print((c * w).rjust(w + (2 - i)))</code></pre>
+<div class='cnote'>rjust 把补空格和打印合成一步；换成 n 行只要改 range 和 2-i 的基数</div></div>
+<div class='sol'><div><b>思路 3 · 两层 for 打印</b> <span class='dim'>C · O(n^2)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+int main(){
+    char c; scanf(" %c", &amp;c);
+    for (int i = 0; i &lt; 3; i++){
+        for (int j = 0; j &lt; 2 - i; j++) printf(" ");
+        for (int j = 0; j &lt; 2 * i + 1; j++) printf("%c", c);
+        printf("\n");
+    }
+    return 0;
+}</code></pre>
+<div class='cnote'>C 没有字符串乘法，空格和字符都靠循环</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>n 行三角形（不固定 3 行）</td><td>range(3) 改 range(n)，空格数改成 n-1-i</td><td>思路 1、2</td></tr>
+<tr><td>菱形（上下两个三角形）</td><td>上半 n 行递增、下半 n-1 行递减</td><td>思路 1</td></tr>
+<tr><td>数字塔 1/121/12321</td><td>把 i 转字符串再镜像拼接</td><td>思路 1</td></tr>
+</table>
 </div>
 <details class='cquick' open><summary>Python 与 C 对照速查（10 条）</summary><table>
 <tr><th>要做的事</th><th>Python</th><th>C</th></tr>
