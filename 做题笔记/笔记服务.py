@@ -176,6 +176,10 @@ def md_one(r):
         lines.extend(["", "```c", str(r["c"]).strip(), "```"])
     for x in c_notes(r):
         lines.append(f"- C 要点：{x}")
+    if r.get("cdiff"):
+        lines.extend(["", "| 差别在哪 | Python | C |", "| --- | --- | --- |"])
+        for d in r["cdiff"]:
+            lines.append("| " + str(d[0]) + " | `" + str(d[1]) + "` | `" + str(d[2]) + "` |")
     ai = r.get("ai") or {}
     if ai:
         lines.append("")
@@ -344,6 +348,11 @@ def write_index():
                          + esc(str(r["c"]).strip()) + "</code></pre>")
                 for x in c_notes(r):
                     h.append(f"<div class='cnote'>· {esc(x)}</div>")
+                if r.get("cdiff"):
+                    h.append("<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>")
+                    for d in r["cdiff"]:
+                        h.append("<tr><td>" + esc(d[0]) + "</td><td><code>" + esc(d[1]) + "</code></td><td><code>" + esc(d[2]) + "</code></td></tr>")
+                    h.append("</table>")
                 h.append("</div>")
             h.append("</div>")
     if not rows:

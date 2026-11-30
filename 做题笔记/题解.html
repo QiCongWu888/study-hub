@@ -34,6 +34,11 @@ int main(){
 }</code></pre>
 <div class='cnote'>· double 用 %lf 读入，用 %.3f 输出</div>
 <div class='cnote'>· n 是 int，n*2 直接就是整数，不会出现 6.0</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>类型系统</td><td><code>float(int) 随时转换，print 什么都能打</code></td><td><code>scanf 的格式符必须和变量类型严格配对：%lf 对 double，%d 对 int，配错是未定义行为</code></td></tr>
+<tr><td>保留小数</td><td><code>f"{x:.3f}" 直接四舍五入</code></td><td><code>printf("%.3f") ，同样四舍五入</code></td></tr>
+<tr><td>个数要整数</td><td><code>int(n)*2</code></td><td><code>n 直接声明成 int，输出 %d，天然不会变成 6.0</code></td></tr>
+</table>
 </div>
 </div>
 <div class='card'><div class='hd'><span class='pid'>P5705</span><span class='nm'>【深基2.例7】数字反转</span><span class='st ac'>AC</span></div>
@@ -68,6 +73,10 @@ int main(){
 }</code></pre>
 <div class='cnote'>· 数组名 s 本身就是地址，scanf 里不能再写 &amp;s</div>
 <div class='cnote'>· 用 %s 读进来，4.321 就是纯字符串，不会变成小数</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>反转手段</td><td><code>s[::-1] 切片一行</code></td><td><code>没有切片：strlen(s) 算长度，再从末尾往前 putchar</code></td></tr>
+<tr><td>另一种思路</td><td><code>也可以当字符串处理</code></td><td><code>C 还能用取模反转整数，但 4.321 这种带小数点的题就不适用，所以这题 C 也按字符串做</code></td></tr>
+</table>
 </div>
 </div>
 <div class='card'><div class='hd'><span class='pid'>P5704</span><span class='nm'>【深基2.例6】字母转换</span><span class='st ac'>AC</span></div>
@@ -97,6 +106,10 @@ int main(){
 }</code></pre>
 <div class='cnote'>· C 里 char 就是小整数，可以直接减 32 变成大写</div>
 <div class='cnote'>· scanf 读字符时前面留一个空格，才不会读到回车</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>字符的本质</td><td><code>字符是字符串，要 ord() 转数字再 chr() 转回来</code></td><td><code>char 本来就是小整数，c - 32 直接就是大写</code></td></tr>
+<tr><td>读入</td><td><code>input().strip()</code></td><td><code>scanf(" %c") —— 空格用来吃掉换行</code></td></tr>
+</table>
 </div>
 </div>
 <div class='card'><div class='hd'><span class='pid'>P5703</span><span class='nm'>【深基2.例5】苹果采购</span><span class='st ac'>AC</span></div>
@@ -126,6 +139,10 @@ int main(){
 }</code></pre>
 <div class='cnote'>· a、b 最大 10^9，乘起来 10^18 会超出 int（约 2.1*10^9），必须用 long long + %lld</div>
 <div class='cnote'>· Python 整数不会溢出，这正是两种语言最大的差别之一</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>会不会溢出</td><td><code>a*b 想多大就多大</code></td><td><code>a、b 到 10^9 时 a*b 是 10^18，int 装不下，必须 long long</code></td></tr>
+<tr><td>先选类型再写公式</td><td><code>不用考虑</code></td><td><code>选类型本身就是解题的一部分：unsigned long long 也行但没必要</code></td></tr>
+</table>
 </div>
 </div>
 <div class='card'><div class='hd'><span class='pid'>B2005</span><span class='nm'>字符三角形</span><span class='st ac'>AC</span></div>
@@ -161,6 +178,10 @@ int main(){
 }</code></pre>
 <div class='cnote'>· scanf(" %c") 里的那个空格很关键：不加会读到上一行留下的回车</div>
 <div class='cnote'>· C 没有字符串乘法，空格和字符都得用 for 循环一个一个打</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>输出方式</td><td><code>print(' '*(2-i) + c*(2*i+1)) 一行搞定</code></td><td><code>没有字符串乘法，空格和字符都用 for 循环逐个 printf</code></td></tr>
+<tr><td>算法本身</td><td><code>同样两层循环逻辑</code></td><td><code>同样两层循环逻辑 —— 这题思路一致</code></td></tr>
+</table>
 </div>
 </div>
 <details class='cquick' open><summary>Python 与 C 对照速查（10 条）</summary><table>
