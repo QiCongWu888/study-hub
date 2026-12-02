@@ -2,8 +2,167 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:16px 16px 60px;background:#0e1116;color:#e6e6e6}a{color:#7fb3ff;text-decoration:none}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#c9d1d9;border-left:3px solid #1f6feb;padding-left:8px}.top{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:10px 0}.top b{color:#58a6ff}.k{display:inline-block;background:#1b2430;color:#9ad;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}.card{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:12px 0}.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.pid{font-weight:700;color:#e6e6e6}.nm{color:#c9d1d9}.st{font-size:12px;padding:1px 8px;border-radius:10px}.ac{background:#12341f;color:#4caf50}.wa{background:#3a1a1a;color:#e57373}.meta{font-size:12px;color:#8b949e;margin:4px 0 8px}.sec{font-size:13px;color:#8b949e;margin:10px 0 4px;font-weight:600}ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}.ai{background:#0f1a26;border:1px solid #1c3a5c;border-radius:8px;padding:8px 12px;margin-top:10px}.ai .t{color:#58a6ff;font-size:12px;font-weight:700;margin-bottom:4px}@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}</style>
 <p><a href="../index.html">← 回总站</a></p><h1>做题笔记</h1>
-<div class='top'><b>累计 5 题</b>，一次过 3 题（60%），提交 9 次。　提交结果：RE 2、WA 2</div>
-<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div><span class="k">浮点除法 ×1</span><span class="k">保留三位小数 ×1</span><span class="k">整数乘法 ×1</span><span class="k">字符串读入 ×1</span><span class="k">切片反转 ×1</span><span class="k">别用 float ×1</span><span class="k">字符 ×1</span><span class="k">ASCII ×1</span></div>
+<div class='top'><b>累计 7 题</b>，一次过 3 题（43%），提交 14 次。　提交结果：RE 2、WA 2</div>
+<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div><span class="k">海伦公式 ×1</span><span class="k">math.sqrt ×1</span><span class="k">保留一位小数 ×1</span><span class="k">浮点读入 ×1</span><span class="k">向上取整 ×1</span><span class="k">时间换算 ×1</span><span class="k">取模补零 ×1</span><span class="k">跨天 ×1</span></div>
+<h2>2026-12-02　2 题 · 提交 5 次 · 一次过 0</h2>
+<div class='card'><div class='hd'><span class='pid'>P5708</span><span class='nm'>【深基2.习2】三角形面积</span><span class='st ac'>AC</span></div>
+<div class='meta'>5 分钟 · 提交 2 次</div>
+<div><span class="k">海伦公式</span><span class="k">math.sqrt</span><span class="k">保留一位小数</span><span class="k">浮点读入</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>Compile Error</b>　17:05:36 97B —— 编译错误，Python 里基本只有语法/缩进/括号不配对才会这样</li>
+<li><b>AC</b>　17:10:10 119B，107ms / 4.54MB，100 分 —— 改完立刻过</li>
+</ul>
+<div class='sec'>卡在哪</div><div>第一次 97B 编译错误：括号或冒号这类语法问题；改完 119B 直接 AC</div>
+<div class='sec'>下次遇到同类先做</div><div>开平方必须 import math 再 math.sqrt()，不能直接写 sqrt；提交前先扫一遍括号是否配对</div>
+<div class='ai'><div class='t'>AI 复盘 · 入门题细讲</div>
+<div class='sec'>真正用到的知识点</div><ul><li>海伦公式（三边求面积）</li><li>import math 与 math.sqrt</li><li>浮点读入 map(float, ...)</li><li>保留 1 位小数 :.1f</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>海伦公式</code>　已知三边 a b c：先算半周长 p=(a+b+c)/2，面积 = sqrt(p(p-a)(p-b)(p-c))</li><li><code>math.sqrt(x)</code>　开平方函数，必须先 import math；不导入直接写 sqrt 会 NameError</li><li><code>map(float, input().split())</code>　三边可能是小数，用 float 读，别用 int</li><li><code>:.1f</code>　保留 1 位小数并四舍五入</li></ul>
+<div class='sec'>一步一步</div><ol><li>import math 开平方前必须先导入 math</li><li>a, b, c = map(float, input().split()) 一次读入三条边</li><li>p = (a + b + c) / 2 算半周长</li><li>area = math.sqrt(p * (p - a) * (p - b) * (p - c)) 海伦公式</li><li>print(f"{area:.1f}") 保留 1 位小数输出</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>17:05 97B：Compile Error——Python 报编译错误几乎都是语法问题（括号没配对、if/for 后面漏冒号、字符串引号没闭合）</li><li>17:10 119B：AC，107ms / 4.54MB</li></ul>
+<div class='sec'>最容易搞错</div><div>sqrt 不能直接用，要 math.sqrt；输出是保留 1 位小数，不是 2 位</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>import math
+a, b, c = map(float, input().split())
+p = (a + b + c) / 2
+area = math.sqrt(p * (p - a) * (p - b) * (p - c))
+print(f"{area:.1f}")</code></pre>
+<div class='sec'>下次先做</div><div>写完在纸上数一遍左右括号的个数，相等再提交</div>
+</div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main(void)
+{
+    double a, b, c, p, area;
+
+    scanf("%lf%lf%lf", &amp;a, &amp;b, &amp;c);
+    p = (a + b + c) / 2.0;
+    area = sqrt(p * (p - a) * (p - b) * (p - c));
+    printf("%.1f\n", area);
+    return 0;
+}</code></pre>
+<div class='cnote'>· 用 math.h 的 sqrt 编译时要加 -lm：gcc 三角形面积.c -o 三角形面积 -lm</div>
+<div class='cnote'>· 三条边用 %lf 读 double，别用 %f（%f 只对 float）</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>导入数学库</td><td><code>import math 后写 math.sqrt</code></td><td><code>#include &lt;math.h&gt;，链接时加 -lm，直接写 sqrt 即可</code></td></tr>
+<tr><td>浮点类型</td><td><code>Python 只有 float，不用挑</code></td><td><code>float 还是 double 要自己选，scanf 用 %lf 读 double</code></td></tr>
+<tr><td>保留小数</td><td><code>f"{x:.1f}"</code></td><td><code>printf("%.1f")</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · 海伦公式</b> <span class='dim'>Python · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>import math
+a, b, c = map(float, input().split())
+p = (a + b + c) / 2
+area = math.sqrt(p * (p - a) * (p - b) * (p - c))
+print(f"{area:.1f}")</code></pre>
+<div class='cnote'>最标准的写法，考试就用这个</div></div>
+<div class='sol'><div><b>思路 2 · 幂运算代替 sqrt</b> <span class='dim'>Python · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>a, b, c = map(float, input().split())
+p = (a + b + c) / 2
+area = (p * (p - a) * (p - b) * (p - c)) ** 0.5
+print(f"{area:.1f}")</code></pre>
+<div class='cnote'>x ** 0.5 就是开方，不用 import math</div></div>
+<div class='sol'><div><b>思路 3 · C 版本</b> <span class='dim'>C · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main(void){
+    double a, b, c, p, area;
+    scanf("%lf%lf%lf", &amp;a, &amp;b, &amp;c);
+    p = (a + b + c) / 2.0;
+    area = sqrt(p * (p - a) * (p - b) * (p - c));
+    printf("%.1f\n", area);
+    return 0;
+}</code></pre>
+<div class='cnote'>记得 -lm，三条边用 %lf</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>改成已知两边夹角求面积</td><td>面积 = 0.5*a*b*sin(C)，要用 math.sin(math.radians(C)) 先把角度转弧度</td><td>思路 1</td></tr>
+<tr><td>保留 k 位小数（k 由输入给）</td><td>f"{area:.{k}f}"，C 里用 printf("%.*f", k, area)</td><td>思路 1 与 3</td></tr>
+<tr><td>输入可能是整数也可能是小数</td><td>统一用 float 读最省心；C 里用 %lf 读 int 输入也能成功</td><td>思路 1 与 3</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P5707</span><span class='nm'>【深基2.例12】上学迟到</span><span class='st ac'>AC</span></div>
+<div class='meta'>53 分钟 · 提交 3 次</div>
+<div><span class="k">向上取整</span><span class="k">时间换算</span><span class="k">取模补零</span><span class="k">跨天</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>Unaccepted</b>　15:33:00 165B，0ms / 0B —— 运行时错误，不是答案错（推断：变量没定义或输入读法不对）</li>
+<li><b>Unaccepted</b>　16:24:57 214B，0ms / 0B —— 还是运行时错误，比上一版多 49 字节</li>
+<li><b>AC</b>　16:26:05 215B，228ms / 4.51MB，100 分 —— 只比上一版多 1 个字节就过了</li>
+</ul>
+<div class='sec'>卡在哪</div><div>两次 0ms / 0B 的 Unaccepted：先以为是答案错，其实是程序运行到一半就崩了；改成向上取整的写法后一次过</div>
+<div class='sec'>下次遇到同类先做</div><div>看到「最晚 / 至少 / 需要几个」先想向上取整：整数除法向上取整写 -(-a // b)，C 里写 (a + b - 1) / b</div>
+<div class='ai'><div class='t'>AI 复盘 · 入门题细讲</div>
+<div class='sec'>真正用到的知识点</div><ul><li>向上取整（除不尽要进位）</li><li>时间统一换算成分钟再算</li><li>整除 // 与取余 % 拆时:分</li><li>负数要加一天（跨天）</li><li>f-string 补零 :02d</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>向上取整 ceil(s/v)</code>　s 米 ÷ v 米/分 除不尽时要多算一分钟，不能直接 s // v（那样会少算）</li><li><code>-(-s // v)</code>　整数除法的向上取整技巧：负数取整两次，不用 import math</li><li><code>f"{x:02d}"</code>　冒号后面 02d 表示不足两位就在左边补 0，比如 8 变成 08</li><li><code>// 和 %</code>　// 是整除（向下取整），% 是取余；总分钟拆成小时和分钟就靠这两个</li><li><code>8 * 60</code>　把 8:00 换成一整天的第 480 分钟，全程只用分钟算就不会乱</li></ul>
+<div class='sec'>一步一步</div><ol><li>s, v = map(int, input().split()) 读入距离 s 和速度 v</li><li>t = -(-s // v) + 10 向上取整得到走路分钟数，再加 10 分钟垃圾分类</li><li>m = 8 * 60 - t 用分钟算最晚出门时刻</li><li>if m &lt; 0: m += 24 * 60 算出来是负数说明要提前一天出门</li><li>print(f"{m//60:02d}:{m%60:02d}") 拆成 时:分 并补零</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>15:33 165B：0ms / 0B 的 Unaccepted——0ms 说明根本没跑起来，通常是运行时错误（变量未定义、除零、输入读错）</li><li>16:24 214B：还是 0ms / 0B，改了逻辑但崩在同一个地方</li><li>16:26 215B：只多 1 个字节就 AC，说明方向早就对了，差的是取整/补零这种一个字符的细节</li></ul>
+<div class='sec'>最容易搞错</div><div>s // v 是向下取整，除不尽会少一分钟；另外负的时刻不能直接格式化，要先加成 24 小时</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>s, v = map(int, input().split())
+t = -(-s // v) + 10
+m = 8 * 60 - t
+if m &lt; 0:
+    m += 24 * 60
+print(f"{m//60:02d}:{m%60:02d}")</code></pre>
+<div class='sec'>下次先做</div><div>遇到「除不尽怎么算」就写个 a=7,b=2 的小例子，看 // 和向上取整差多少</div>
+</div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int s, v, t, m;
+
+    scanf("%d%d", &amp;s, &amp;v);
+    t = (s + v - 1) / v + 10;   /* 向上取整：a/b 向上 = (a+b-1)/b */
+    m = 8 * 60 - t;
+    if (m &lt; 0) m += 24 * 60;
+    printf("%02d:%02d\n", m / 60, m % 60);
+    return 0;
+}</code></pre>
+<div class='cnote'>· C 的整数除法也是向下取整，向上取整写 (s + v - 1) / v</div>
+<div class='cnote'>· printf 的 %02d 就是 Python 的 :02d，不足两位补 0</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>向上取整</td><td><code>用 -(-s // v) 这个技巧，或者 import math 用 ceil</code></td><td><code>同样有技巧 (s + v - 1) / v，也可以用 math.h 的 ceil()，但要链接 -lm</code></td></tr>
+<tr><td>补零输出</td><td><code>f"{m//60:02d}:{m%60:02d}"</code></td><td><code>printf("%02d:%02d", m/60, m%60)</code></td></tr>
+<tr><td>读入</td><td><code>map(int, input().split()) 一行读两个</code></td><td><code>scanf("%d%d", &amp;s, &amp;v)，%d%d 之间不用写空格</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · 向上取整技巧</b> <span class='dim'>Python · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>s, v = map(int, input().split())
+t = -(-s // v) + 10
+m = 8 * 60 - t
+if m &lt; 0:
+    m += 24 * 60
+print(f"{m//60:02d}:{m%60:02d}")</code></pre>
+<div class='cnote'>不 import 也能向上取整，最省事</div></div>
+<div class='sol'><div><b>思路 2 · math.ceil 直译</b> <span class='dim'>Python · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>import math
+s, v = map(int, input().split())
+t = math.ceil(s / v) + 10
+m = (8 * 60 - t) % (24 * 60)
+print(f"{m//60:02d}:{m%60:02d}")</code></pre>
+<div class='cnote'>负数不用 if，直接 % (24*60) 拉回今天之内，更短</div></div>
+<div class='sol'><div><b>思路 3 · C 的向上取整</b> <span class='dim'>C · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+int main(void){
+    int s, v, t, m;
+    scanf("%d%d", &amp;s, &amp;v);
+    t = (s + v - 1) / v + 10;
+    m = 8 * 60 - t;
+    if (m &lt; 0) m += 24 * 60;
+    printf("%02d:%02d\n", m / 60, m % 60);
+    return 0;
+}</code></pre>
+<div class='cnote'>(a+b-1)/b 是 C 里最常用的向上取整，不用浮点</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>改成 7:30 前到校</td><td>把 8 * 60 换成 7 * 60 + 30，其余不动</td><td>思路 1</td></tr>
+<tr><td>垃圾分类改成 15 分钟</td><td>常数 +10 改成 +15；建议把它提成变量 MIN_PREP，改起来只有一处</td><td>思路 1 与 2</td></tr>
+<tr><td>输入给的是「几点几分必须到」</td><td>先读 h m 两个数，截止分钟 = h*60+m，再走同一套减法</td><td>思路 2</td></tr>
+</table>
+</div>
 <h2>2026-11-29　5 题 · 提交 9 次 · 一次过 3</h2>
 <div class='card'><div class='hd'><span class='pid'>P5706</span><span class='nm'>【深基2.例8】再分肥宅水</span><span class='st ac'>AC</span></div>
 <div class='meta'>10 分钟 · 提交 1 次</div>
