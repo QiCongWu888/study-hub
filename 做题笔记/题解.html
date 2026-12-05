@@ -2,8 +2,416 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:16px 16px 60px;background:#0e1116;color:#e6e6e6}a{color:#7fb3ff;text-decoration:none}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#c9d1d9;border-left:3px solid #1f6feb;padding-left:8px}.top{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:10px 0}.top b{color:#58a6ff}.k{display:inline-block;background:#1b2430;color:#9ad;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}.card{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:12px 0}.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.pid{font-weight:700;color:#e6e6e6}.nm{color:#c9d1d9}.st{font-size:12px;padding:1px 8px;border-radius:10px}.ac{background:#12341f;color:#4caf50}.wa{background:#3a1a1a;color:#e57373}.meta{font-size:12px;color:#8b949e;margin:4px 0 8px}.sec{font-size:13px;color:#8b949e;margin:10px 0 4px;font-weight:600}ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}.ai{background:#0f1a26;border:1px solid #1c3a5c;border-radius:8px;padding:8px 12px;margin-top:10px}.ai .t{color:#58a6ff;font-size:12px;font-weight:700;margin-bottom:4px}@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}</style>
 <p><a href="../index.html">← 回总站</a></p><h1>做题笔记</h1>
-<div class='top'><b>累计 7 题</b>，一次过 3 题（43%），提交 14 次。　提交结果：RE 2、WA 2</div>
-<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div><span class="k">海伦公式 ×1</span><span class="k">math.sqrt ×1</span><span class="k">保留一位小数 ×1</span><span class="k">浮点读入 ×1</span><span class="k">向上取整 ×1</span><span class="k">时间换算 ×1</span><span class="k">取模补零 ×1</span><span class="k">跨天 ×1</span></div>
+<div class='top'><b>累计 12 题</b>，一次过 3 题（25%），提交 30 次。　提交结果：RE 9、WA 3、CE 3</div>
+<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div><span class="k">嵌套循环 ×1</span><span class="k">格式补零 ×1</span><span class="k">递减行 ×1</span><span class="k">打擂台 ×1</span><span class="k">最值 ×1</span><span class="k">多行输入 ×1</span><span class="k">分段计费 ×1</span><span class="k">if-elif ×1</span></div>
+<h2>2026-12-05　5 题 · 提交 16 次 · 一次过 0</h2>
+<div class='card'><div class='hd'><span class='pid'>P5721</span><span class='nm'>【深基4.例6】数字直角三角形</span><span class='st ac'>AC</span></div>
+<div class='meta'>9 分钟 · 提交 3 次</div>
+<div><span class="k">嵌套循环</span><span class="k">格式补零</span><span class="k">递减行</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　13:34:57 提交，136B，0ms/0B —— 运行时错误，形状对但某处越界/类型错</li>
+<li><b>WA</b>　13:35:46 提交，135B，20 分 —— 部分正确：形状出来了，但补零或缩进不对</li>
+<li><b>AC</b>　13:36:12 提交，199B，100 分 —— 一次过，199B 里多了格式化代码</li>
+</ul>
+<div class='sec'>卡在哪</div><div>前两次是形状/格式问题：20 分说明大致形状对了，细节（补零、每行个数）错</div>
+<div class='sec'>下次遇到同类先做</div><div>图案题先在纸上画 n=5 的完整输出，标出每行几个数、每个数几列，再写循环</div>
+<div class='ai'><div class='t'>AI 复盘 · 入门题细讲</div>
+<div class='sec'>真正用到的知识点</div><ul><li>嵌套循环</li><li>全局计数器</li><li>递减循环</li><li>补零格式化</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>range(n, 0, -1)</code>　从 n 递减到 1，步长 -1</li><li><code>{k:02d}</code>　格式化成至少 2 位，不足前面补 0，即 C 的 %02d</li><li><code>全局计数器</code>　k 写在两层循环外面，才能一路数下去不重置</li></ul>
+<div class='sec'>一步一步</div><ol><li>n = int(input())</li><li>k = 1 计数器，必须在循环外</li><li>for i in range(n, 0, -1): 第 1 行 n 个数，第 2 行 n-1 个……</li><li>line = '' 每行重新拼</li><li>for j in range(i): line += f"{k:02d}"; k += 1</li><li>print(line) 一行输出后自动换行</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>0ms/0B 那次：运行时错误，通常是格式化或变量名写错</li><li>20 分那次：形状对了但补零没做，数字位数不统一</li><li>AC 199B：加了 :02d 这种格式化，字节数明显变长</li></ul>
+<div class='sec'>最容易搞错</div><div>['行是从 n 递减到 1（上宽下窄），不是从 1 到 n', 'k = 1 写在循环里面 → 每行从 01 重新开始', '用 print 每个数字各打一次 → 每个数字占一行', 'n ≤ 13 时最大数 91，两位够用，不用担心三位']</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>n = int(input())
+k = 1
+for i in range(n, 0, -1):
+    line = ''
+    for j in range(i):
+        line += f"{k:02d}"
+        k += 1
+    print(line)</code></pre>
+<div class='sec'>下次先做</div><div>写循环前先把 n=5 的输出整段抄在纸上，题就变成填空题</div>
+</div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n, i, j, k = 1;
+    scanf("%d", &amp;n);
+    for (i = n; i &gt;= 1; i--) {
+        for (j = 1; j &lt;= i; j++)
+            printf("%02d", k++);
+        printf("\n");
+    }
+    return 0;
+}</code></pre>
+<div class='cnote'>· %02d 就是补零到 2 位</div>
+<div class='cnote'>· k++ 直接写在 printf 里，省一行</div>
+<div class='cnote'>· 内层循环结束要单独 printf("\n")</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>补零</td><td><code>f"{k:02d}" 或 str(k).zfill(2)</code></td><td><code>%02d</code></td></tr>
+<tr><td>拼行</td><td><code>先拼成 line 再一次性 print</code></td><td><code>直接 printf 连着打，最后补换行</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · 递减行（本题）</b> <span class='dim'>Python · O(n^2)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>n = int(input())
+k = 1
+for i in range(n, 0, -1):
+    line = ''
+    for j in range(i):
+        line += f"{k:02d}"
+        k += 1
+    print(line)</code></pre>
+<div class='cnote'>就是交上去的那份</div></div>
+<div class='sol'><div><b>思路 2 · 递增行（上窄下宽）</b> <span class='dim'>Python · O(n^2)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>n = int(input())
+k = 1
+for i in range(1, n+1):
+    line = ''
+    for j in range(i):
+        line += f"{k:02d}"
+        k += 1
+    print(line)</code></pre>
+<div class='cnote'>只改 range，思路不变</div></div>
+<div class='sol'><div><b>思路 3 · C 版 %02d</b> <span class='dim'>C · O(n^2)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>int k = 1;
+for (i = n; i &gt;= 1; i--) {
+    for (j = 1; j &lt;= i; j++) printf("%02d", k++);
+    printf("\n");
+}</code></pre>
+<div class='cnote'>C 更短，因为 %02d 一步到位</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>每行加空格分隔</td><td>line += f"{k:02d} "</td><td>思路 1</td></tr>
+<tr><td>补 3 位</td><td>改成 f"{k:03d}" / %03d</td><td>思路 1、3</td></tr>
+<tr><td>每行从 1 重新开始编号</td><td>把 k = 1 移进外层循环</td><td>思路 1</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P5718</span><span class='nm'>【深基4.例2】找最小值</span><span class='st ac'>AC</span></div>
+<div class='meta'>6 分钟 · 提交 3 次</div>
+<div><span class="k">打擂台</span><span class="k">最值</span><span class="k">多行输入</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　12:51:33 提交，114B，0ms/0B —— 运行时错误，多半是读入方式不对（下标越界 / 空输入）</li>
+<li><b>RE</b>　12:52:14 提交，115B，还是 0ms/0B —— 换了写法但根因没解决</li>
+<li><b>AC</b>　12:52:49 提交，114B，100 分 —— 一次改对</li>
+</ul>
+<div class='sec'>卡在哪</div><div>前两次都是 0ms/0B 的运行时错误：数据可能横跨多行，按行 input() 会读漏</div>
+<div class='sec'>下次遇到同类先做</div><div>最值题一律用 sys.stdin.read().split() 一次读完，别按行读</div>
+<div class='ai'><div class='t'>AI 复盘 · 入门题细讲</div>
+<div class='sec'>真正用到的知识点</div><ul><li>打擂台求最值</li><li>n 个数可能跨多行</li><li>初值要够大</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>sys.stdin.read()</code>　把标准输入一次性全读成字符串，换行和空格都混在里面</li><li><code>.split()</code>　按任意空白切开，得到一列字符串，跨行也没关系</li><li><code>打擂台</code>　先定一个很大的初值，来一个比一个，比它小就把它换成新的</li></ul>
+<div class='sec'>一步一步</div><ol><li>import sys 为了用 read()</li><li>data = sys.stdin.read().split() 读完全部，data[0] 是 n，data[1:] 是那 n 个数</li><li>mn = min(int(x) for x in data[1:1+n]) 用切片取正好 n 个，防多余数据</li><li>print(mn) 输出</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>第 1 次 0ms/0B：运行时错误。按行 input() 读，遇到数字跨行就读不到 n 个数</li><li>第 2 次 0ms/0B：换了行数还是错，说明只是换了写法、没换读法</li><li>第 3 次 AC：改成一次读完再切</li></ul>
+<div class='sec'>最容易搞错</div><div>['初值别写 0（数字可能全是正数，0 会误判成最小）', 'n = 1 也要能过', '切片右界写 1+n，不是 n']</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>import sys
+data = sys.stdin.read().split()
+n = int(data[0])
+mn = int(data[1])
+for i in range(1, n):
+    v = int(data[1 + i])
+    if v &lt; mn:
+        mn = v
+print(mn)</code></pre>
+<div class='sec'>下次先做</div><div>看见“n 个数”先想“这些数会不会跨行”，会跨行就用 read().split()</div>
+</div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n, v, i, mn;
+    scanf("%d", &amp;n);
+    scanf("%d", &amp;mn);
+    for (i = 1; i &lt; n; i++) {
+        scanf("%d", &amp;v);
+        if (v &lt; mn) mn = v;
+    }
+    printf("%d\n", mn);
+    return 0;
+}</code></pre>
+<div class='cnote'>· scanf 会自动跳过空格和换行，所以 C 里跨行不是问题</div>
+<div class='cnote'>· 先把第一个数读进 mn 当擂主，再循环 n-1 次</div>
+<div class='cnote'>· mn 初值不需要设成很大，因为第一个数已经占住擂台</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>跨行读入</td><td><code>必须 read().split()，按行 input() 会漏</code></td><td><code>scanf 天然跳过空白，不用管</code></td></tr>
+<tr><td>初值</td><td><code>可以先读第一个数当 mn，也可以设 10**18</code></td><td><code>这里先 scanf 第一个数，省掉初值问题</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · 逐个比较（打擂台）</b> <span class='dim'>Python · O(n)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>import sys
+d = sys.stdin.read().split()
+n = int(d[0])
+mn = int(d[1])
+for i in range(1, n):
+    v = int(d[1+i])
+    if v &lt; mn: mn = v
+print(mn)</code></pre>
+<div class='cnote'>最稳，n 很大也不用额外内存</div></div>
+<div class='sol'><div><b>思路 2 · 列表 + min()</b> <span class='dim'>Python · O(n)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>import sys
+d = sys.stdin.read().split()
+n = int(d[0])
+print(min(int(x) for x in d[1:1+n]))</code></pre>
+<div class='cnote'>最短，考试里够用</div></div>
+<div class='sol'><div><b>思路 3 · 排序取第一个</b> <span class='dim'>Python · O(n log n)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>import sys
+d = sys.stdin.read().split()
+n = int(d[0])
+a = sorted(int(x) for x in d[1:1+n])
+print(a[0])</code></pre>
+<div class='cnote'>能过但慢，n=10^6 会超时</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>求最大值</td><td>把 `&lt;` 改成 `&gt;`</td><td>思路 1、2</td></tr>
+<tr><td>同时求最大最小</td><td>开两个变量 mn、mx，各比一次</td><td>思路 1</td></tr>
+<tr><td>求第 k 小</td><td>排序后取 a[k-1]</td><td>思路 3</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P1422</span><span class='nm'>小玉家的电费</span><span class='st ac'>AC</span></div>
+<div class='meta'>8 分钟 · 提交 3 次</div>
+<div><span class="k">分段计费</span><span class="k">if-elif</span><span class="k">浮点输出</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>CE</b>　12:36:38 提交，177B —— 编译错误，不是逻辑错</li>
+<li><b>CE</b>　12:37:27 提交，177B —— 字节数一模一样，说明没改到报错那一行</li>
+<li><b>AC</b>　12:37:54 提交，178B，100 分 —— 改对后一次过</li>
+</ul>
+<div class='sec'>卡在哪</div><div>连着两次编译错误，两次都是 177B：改的位置不对，不是没改</div>
+<div class='sec'>下次遇到同类先做</div><div>分段题先在纸上写边界表（0–150 / 151–400 / 401+），再一条 if-elif 对应一段</div>
+<div class='ai'><div class='t'>AI 复盘 · 讲思路</div>
+<div class='sec'>真正用到的知识点</div><ul><li>分段计费</li><li>if-elif 互斥</li><li>边界取等号</li><li>输出保留 1 位小数</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>elif</code>　else if 的缩写，前面的条件不成立才看它，天然互斥，不用自己写 else: if</li><li><code>分段累加</code>　前一段“已经用满”的那部分要先加满，再加本段超出的量</li><li><code>%.1f</code>　保留 1 位小数输出，C 的 printf 写法，Python 用 f"{s:.1f}"</li></ul>
+<div class='sec'>一步一步</div><ol><li>x = int(input()) 读入用电量，题目保证是整数</li><li>if x &lt;= 150: s = x * 0.4463 —— 150 度以内整段按第一档算</li><li>elif x &lt;= 400: s = 150*0.4463 + (x-150)*0.4663 —— 先把前 150 度加满，多出来的才按第二档</li><li>else: s = 150*0.4463 + 250*0.4663 + (x-400)*0.5663 —— 第二档一共只有 250 度（151 到 400）</li><li>print(f"{s:.1f}") 输出保留 1 位</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>第 1 次 177B 编译错误：中文括号 / 漏冒号 / 缩进不对，这一类错误看报错行号就能定位</li><li>第 2 次 177B 编译错误：字节数没变，说明改了别的地方</li><li>第 3 次 178B AC：只多 1 个字节就过了，分段逻辑本身没写错</li></ul>
+<div class='sec'>最容易搞错</div><div>['150 度是“不超过 150”，所以写 &lt;= 150，不是 &lt; 150', '第二段只有 250 度（400-150），不是 400 度', '所有档位都要乘各自的单价，不能整段用一个价']</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>x = int(input())
+if x &lt;= 150:
+    s = x * 0.4463
+elif x &lt;= 400:
+    s = 150 * 0.4463 + (x - 150) * 0.4663
+else:
+    s = 150 * 0.4463 + 250 * 0.4663 + (x - 400) * 0.5663
+print(f"{s:.1f}")</code></pre>
+<div class='sec'>下次先做</div><div>先把三档写成一张价目表（哪一度到哪一度、每度多少钱），再抄成代码</div>
+</div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int x;
+    double s;
+    scanf("%d", &amp;x);
+    if (x &lt;= 150)
+        s = x * 0.4463;
+    else if (x &lt;= 400)
+        s = 150 * 0.4463 + (x - 150) * 0.4663;
+    else
+        s = 150 * 0.4463 + 250 * 0.4663 + (x - 400) * 0.5663;
+    printf("%.1f\n", s);
+    return 0;
+}</code></pre>
+<div class='cnote'>· int 是整数，电价是小数，所以 s 必须用 double</div>
+<div class='cnote'>· %.1f 输出 1 位小数，四舍五入由 printf 自己做</div>
+<div class='cnote'>· x-150、x-400 这些减法前后都要加括号，别写成 x - 150 * 0.4663</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>价格类型</td><td><code>0.4463 是浮点，Python 自动处理</code></td><td><code>必须声明 double，否则 0.4463 会被截成 0</code></td></tr>
+<tr><td>输出小数</td><td><code>f"{s:.1f}"</code></td><td><code>printf("%.1f\n", s)</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · if-elif 分段</b> <span class='dim'>Python · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>x = int(input())
+if x &lt;= 150:
+    s = x*0.4463
+elif x &lt;= 400:
+    s = 150*0.4463 + (x-150)*0.4663
+else:
+    s = 150*0.4463 + 250*0.4663 + (x-400)*0.5663
+print(f"{s:.1f}")</code></pre>
+<div class='cnote'>最直白，也是考试首选</div></div>
+<div class='sol'><div><b>思路 2 · 按档累加（循环版）</b> <span class='dim'>Python · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>x = int(input())
+segs = [(150, 0.4463), (250, 0.4663), (10**18, 0.5663)]
+s = 0
+for cap, price in segs:
+    use = min(x, cap)
+    s += use * price
+    x -= use
+print(f"{s:.1f}")</code></pre>
+<div class='cnote'>档位一多就不写一长串 if，改成表驱动</div></div>
+<div class='sol'><div><b>思路 3 · C 版 if-else 链</b> <span class='dim'>C · O(1)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>if (x &lt;= 150) s = x*0.4463;
+else if (x &lt;= 400) s = 150*0.4463 + (x-150)*0.4663;
+else s = 150*0.4463 + 250*0.4663 + (x-400)*0.5663;</code></pre>
+<div class='cnote'>比赛若用 C，这就是标准写法</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>档位改成 5 段</td><td>把 segs 表加两行，if 链加两个 elif</td><td>思路 2（表驱动）更省事</td></tr>
+<tr><td>按天计费再汇总</td><td>外层加一天循环，内层照抄分段</td><td>思路 2</td></tr>
+<tr><td>要判断“用哪一档”而不是算钱</td><td>只留 if 判区间，把 s 换成档位编号</td><td>思路 1</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P1307</span><span class='nm'>数字反转</span><span class='st ac'>AC</span></div>
+<div class='meta'>6 分钟 · 提交 3 次</div>
+<div><span class="k">字符串反转</span><span class="k">去前导零</span><span class="k">负数</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　13:06:55 提交，135B，0ms/0B —— 运行时错误，可能是 int 转换遇到空串</li>
+<li><b>CE</b>　13:07:24 提交，134B —— 编译错误</li>
+<li><b>AC</b>　13:08:24 提交，151B，100 分 —— 一次过</li>
+</ul>
+<div class='sec'>卡在哪</div><div>一开始想成“排序”，方向错了；反转是倒着念，不是从小到大排</div>
+<div class='sec'>下次遇到同类先做</div><div>字符串题先写三件事：符号、数字体、前导零，最后再拼</div>
+<div class='ai'><div class='t'>AI 复盘 · 讲思路</div>
+<div class='sec'>真正用到的知识点</div><ul><li>字符串切片反转</li><li>负数处理</li><li>前导零</li><li>int 与 str 互转</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>s[::-1]</code>　步长 -1 的切片，整串倒过来</li><li><code>lstrip('0')</code>　去掉左边所有 0，'00321' 变 '321'</li><li><code>或者技巧 '0'</code>　lstrip 之后可能是空串（输入就是 0 时），用 or '0' 兜底</li></ul>
+<div class='sec'>一步一步</div><ol><li>s = input().strip() 读入，可能是负数</li><li>sign = '-' if s[0] == '-' else '' 先摘符号</li><li>t = s[1:] if sign else s 去掉符号的数字体</li><li>r = t[::-1].lstrip('0') or '0' 反转、去前导零、空串兜底</li><li>print(sign + r) 拼回去</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>第 1 次 0ms/0B：运行时错误，多半是某处 int('') 或下标 s[0] 越界</li><li>第 2 次 编译错误</li><li>第 3 次 AC：改成纯字符串处理后稳定</li></ul>
+<div class='sec'>最容易搞错</div><div>['-0 要输出 0，不能输出 -0', '输入 100 反转是 1，不是 001', '反转 ≠ 排序']</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>s = input().strip()
+sign = '-' if s[0] == '-' else ''
+t = s[1:] if sign else s
+r = t[::-1].lstrip('0') or '0'
+if r == '0':
+    sign = ''
+print(sign + r)</code></pre>
+<div class='sec'>下次先做</div><div>涉及符号的题，第一步永远是把符号摘出来单独处理</div>
+</div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char s[64], r[64];
+    int i, n, k = 0;
+    scanf("%s", s);
+    n = (int)strlen(s);
+    for (i = n - 1; i &gt;= (s[0] == '-' ? 1 : 0); i--)
+        r[k++] = s[i];
+    r[k] = '\0';
+    i = 0;
+    while (r[i] == '0' &amp;&amp; r[i + 1] != '\0') i++;
+    if (s[0] == '-')
+        printf("-%s\n", r + i);
+    else
+        printf("%s\n", r + i);
+    return 0;
+}</code></pre>
+<div class='cnote'>· C 里反转要自己从后往前一个个搬字符</div>
+<div class='cnote'>· 去前导零用 while 跳，注意留最后一位</div>
+<div class='cnote'>· 负号单独判断，不要塞进字符数组</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>反转</td><td><code>t[::-1] 一行</code></td><td><code>必须自己写循环倒着搬</code></td></tr>
+<tr><td>去前导零</td><td><code>.lstrip('0')</code></td><td><code>while 跳过去，指针后移</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · 字符串反转</b> <span class='dim'>Python · O(n)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>s = input().strip()
+sign = '-' if s[0]=='-' else ''
+t = s[1:] if sign else s
+r = t[::-1].lstrip('0') or '0'
+print('' if r=='0' else sign + r)</code></pre>
+<div class='cnote'>最推荐，短且不易错</div></div>
+<div class='sol'><div><b>思路 2 · 数学法（取余）</b> <span class='dim'>Python · O(log n)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>n = int(input())
+sign = -1 if n &lt; 0 else 1
+n = abs(n)
+r = 0
+while n:
+    r = r * 10 + n % 10
+    n //= 10
+print(sign * r)</code></pre>
+<div class='cnote'>不转字符串，练取余思路</div></div>
+<div class='sol'><div><b>思路 3 · 逐个字符拼</b> <span class='dim'>Python · O(n)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>s = input().strip()
+neg = s[0] == '-'
+if neg: s = s[1:]
+out = ''
+for ch in s:
+    out = ch + out
+out = out.lstrip('0') or '0'
+print(('-' if neg and out != '0' else '') + out)</code></pre>
+<div class='cnote'>能看清反转到底在做什么</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>反转后要求是回文数</td><td>只判断 r == t，不用拼符号</td><td>思路 1</td></tr>
+<tr><td>反转二进制</td><td>把 [:  -1] 换成 bin(n)[2:][::-1]</td><td>思路 1</td></tr>
+<tr><td>反转并要求不能有前导零输出（保留零）</td><td>去掉 .lstrip('0') 那段</td><td>思路 1</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P1046</span><span class='nm'>陶陶摘苹果</span><span class='st ac'>AC</span></div>
+<div class='meta'>7 分钟 · 提交 4 次</div>
+<div><span class="k">数组</span><span class="k">计数</span><span class="k">条件</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　13:14:59 提交，109B，0ms/0B —— 运行时错误</li>
+<li><b>RE</b>　13:16:13 提交，115B，还是 0ms/0B —— 改了但根因没动</li>
+<li><b>RE</b>　13:17:42 提交，115B，第三次同样 —— 读入顺序错，列表错位后越界</li>
+<li><b>AC</b>　13:20:45 提交，153B，100 分 —— 改成先读完 10 个数再读 h</li>
+</ul>
+<div class='sec'>卡在哪</div><div>连着三次 0ms/0B：把 h 当成第一个数读了，导致下标错位、越界崩溃</div>
+<div class='sec'>下次遇到同类先做</div><div>题目给几个数就先把数读完，再读“额外那一个”（h 在苹果后面）</div>
+<div class='ai'><div class='t'>AI 复盘 · 入门题细讲</div>
+<div class='sec'>真正用到的知识点</div><ul><li>定长数组读取</li><li>条件计数</li><li>把手高度 + 凳子高度</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>30</code>　凳子 30cm，所以能摸到的高度是 h + 30，不是 h</li><li><code>计数</code>　不用存位置，见到 a &lt;= h+30 就 ans += 1</li><li><code>列表推导/生成器</code>　sum(1 for a in apples if a &lt;= h+30) 一行数完</li></ul>
+<div class='sec'>一步一步</div><ol><li>apples = list(map(int, input().split())) 第一行 10 个苹果高度</li><li>h = int(input()) 第二行是手能够到的高度</li><li>limit = h + 30 踩凳子后能到的位置</li><li>ans = sum(1 for a in apples if a &lt;= limit) 数够得着的</li><li>print(ans)</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>三次 0ms/0B 都是运行时错误：把 h 先读了，后面 list 只剩 9 个，下标对不上</li><li>AC 那次 153B，比前几次长 —— 多了“先读列表再读 h”这一步，正是关键</li></ul>
+<div class='sec'>最容易搞错</div><div>['30 别忘了加', '是 &lt;= 还是 &lt; 用样例验一下', 'h 在第二行，别读成第一个数']</div>
+<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>apples = list(map(int, input().split()))
+h = int(input())
+limit = h + 30
+ans = 0
+for a in apples:
+    if a &lt;= limit:
+        ans += 1
+print(ans)</code></pre>
+<div class='sec'>下次先做</div><div>读入顺序 = 题目给的顺序，一行一行对着抄，别自己调顺序</div>
+</div>
+<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div><pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[10], h, i, ans = 0;
+    for (i = 0; i &lt; 10; i++) scanf("%d", &amp;a[i]);
+    scanf("%d", &amp;h);
+    for (i = 0; i &lt; 10; i++)
+        if (a[i] &lt;= h + 30) ans++;
+    printf("%d\n", ans);
+    return 0;
+}</code></pre>
+<div class='cnote'>· scanf 之间会自动跳空白，所以 10 个数连读没问题</div>
+<div class='cnote'>· h 要在循环之后再读，顺序不能乱</div>
+<div class='cnote'>· ans 记得初始化为 0</div>
+<table style='margin-top:10px'><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>定长读入</td><td><code>list(map(int, input().split())) 一次拿 10 个</code></td><td><code>for 循环 + scanf 10 次</code></td></tr>
+<tr><td>条件计数</td><td><code>sum(1 for a in apples if ...)</code></td><td><code>if 里 ans++</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种思路</div>
+<div class='sol'><div><b>思路 1 · for + if 计数</b> <span class='dim'>Python · O(10)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>a = list(map(int, input().split()))
+h = int(input())
+ans = 0
+for x in a:
+    if x &lt;= h + 30:
+        ans += 1
+print(ans)</code></pre>
+<div class='cnote'>最直白</div></div>
+<div class='sol'><div><b>思路 2 · sum 一行</b> <span class='dim'>Python · O(10)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>a = list(map(int, input().split()))
+h = int(input())
+print(sum(1 for x in a if x &lt;= h + 30))</code></pre>
+<div class='cnote'>短，推荐考场上用</div></div>
+<div class='sol'><div><b>思路 3 · C 数组版</b> <span class='dim'>C · O(10)</span></div>
+<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>for (i=0;i&lt;10;i++) scanf("%d",&amp;a[i]);
+scanf("%d",&amp;h);
+for (i=0;i&lt;10;i++) if (a[i]&lt;=h+30) ans++;</code></pre>
+<div class='cnote'>写 C 就这套</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>凳子高度变化</td><td>把 30 换成变量</td><td>全部</td></tr>
+<tr><td>苹果数不固定 n 个</td><td>先读 n 再读 n 个数</td><td>思路 1、3</td></tr>
+<tr><td>要求输出够得着的最高那个</td><td>改成 max(x for x in a if x &lt;= h+30)</td><td>思路 2</td></tr>
+</table>
+</div>
 <h2>2026-12-02　2 题 · 提交 5 次 · 一次过 0</h2>
 <div class='card'><div class='hd'><span class='pid'>P5708</span><span class='nm'>【深基2.习2】三角形面积</span><span class='st ac'>AC</span></div>
 <div class='meta'>5 分钟 · 提交 2 次</div>
