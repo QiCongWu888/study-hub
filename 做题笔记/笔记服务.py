@@ -267,19 +267,21 @@ def write_index():
     rows = sorted(load(), key=lambda r: (r.get("date", ""), r.get("pid", "")), reverse=True)
     st = stat_items(rows)
     css = ('body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;'
-           'padding:16px 16px 60px;background:#0e1116;color:#e6e6e6}a{color:#7fb3ff;text-decoration:none}'
-           'h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#c9d1d9;border-left:3px solid #1f6feb;padding-left:8px}'
-           '.top{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:10px 0}'
-           '.top b{color:#58a6ff}.k{display:inline-block;background:#1b2430;color:#9ad;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}'
-           '.card{background:#12171e;border:1px solid #2a2f37;border-radius:10px;padding:12px 14px;margin:12px 0}'
+           'padding:16px 16px 60px;background:#f5f6f8;color:#1f2328}a{color:#1a5fb4;text-decoration:none}'
+           'h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#1f2328;border-left:3px solid #1a5fb4;padding-left:8px}'
+           '.top{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:10px 0}'
+           '.top b{color:#1a5fb4}.k{display:inline-block;background:#eaf1fb;color:#1c4f8f;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}'
+           '.card{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}'
            '.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}'
-           '.pid{font-weight:700;color:#e6e6e6}.nm{color:#c9d1d9}.st{font-size:12px;padding:1px 8px;border-radius:10px}'
-           '.ac{background:#12341f;color:#4caf50}.wa{background:#3a1a1a;color:#e57373}'
-           '.meta{font-size:12px;color:#8b949e;margin:4px 0 8px}'
-           '.sec{font-size:13px;color:#8b949e;margin:10px 0 4px;font-weight:600}'
+           '.pid{font-weight:700;color:#1f2328}.nm{color:#3d444d}.st{font-size:12px;padding:1px 8px;border-radius:10px}'
+           '.ac{background:#e6f4ea;color:#1a7f37}.wa{background:#fdecea;color:#c0392b}'
+           '.meta{font-size:12px;color:#6b7280;margin:4px 0 8px}'
+           '.sec{font-size:13px;color:#6b7280;margin:10px 0 4px;font-weight:600}'
            'ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}'
-           '.ai{background:#0f1a26;border:1px solid #1c3a5c;border-radius:8px;padding:8px 12px;margin-top:10px}'
-           '.ai .t{color:#58a6ff;font-size:12px;font-weight:700;margin-bottom:4px}'
+           '.ai{background:#f4f8ff;border:1px solid #d8e5f8;border-radius:8px;padding:8px 12px;margin-top:10px}'
+           '.ai .t{color:#1a5fb4;font-size:12px;font-weight:700;margin-bottom:4px}'
+           'pre{background:#f6f8fa;border:1px solid #e3e6ea;border-radius:8px;padding:10px;overflow:auto;font-size:13px}'
+           'code{font-family:Consolas,Menlo,monospace}'
            '@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}')
     h = ['<!doctype html><meta charset="utf-8"><title>做题笔记</title>',
          '<meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -288,7 +290,7 @@ def write_index():
     h.append(f"<div class='top'><b>累计 {st['n']} 题</b>，一次过 {st['first_ac']} 题（{st['rate']}%），提交 {st['subs']} 次。"
              + ("　提交结果：" + "、".join(f"{k} {v}" for k, v in st["fail"]) if st["fail"] else "") + "</div>")
     if st["points"]:
-        h.append("<div class='top'><div style='font-size:13px;color:#8b949e;margin-bottom:4px'>出现最多的知识点</div>"
+        h.append("<div class='top'><div style='font-size:13px;color:#6b7280;margin-bottom:4px'>出现最多的知识点</div>"
                  + "".join(f'<span class="k">{esc(k)} ×{v}</span>' for k, v in st["points"]) + "</div>")
     byday = {}
     for r in rows:
@@ -346,7 +348,7 @@ def write_index():
                 if ai.get("易混点"):
                     h.append(f"<div class='sec'>最容易搞错</div><div>{esc(ai['易混点'])}</div>")
                 if ai.get("模板"):
-                    h.append("<div class='sec'>可以套用的骨架</div><pre style='background:#0b0f14;border:1px solid #2a2f37;"
+                    h.append("<div class='sec'>可以套用的骨架</div><pre style='background:#f6f8fa;border:1px solid #e3e6ea;"
                              "border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>"
                              + esc(ai["模板"]).strip() + "</code></pre>")
                 if ai.get("一句话改进"):
@@ -354,7 +356,7 @@ def write_index():
                 h.append("</div>")
             if r.get("c"):
                 h.append("<div class='cbox'><div class='sec'>C 语言写法（和上面的 Python 对照看）</div>"
-                         "<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>"
+                         "<pre style='background:#f6f8fa;border:1px solid #e3e6ea;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>"
                          + esc(str(r["c"]).strip()) + "</code></pre>")
                 for x in c_notes(r):
                     h.append(f"<div class='cnote'>· {esc(x)}</div>")
@@ -368,7 +370,7 @@ def write_index():
                 h.append("<div class='sols'><div class='sec'>同一道题的几种思路</div>")
                 for _i, _sj in enumerate(r["sols"], 1):
                     h.append("<div class='sol'><div><b>思路 " + str(_i) + " · " + esc(_sj[0]) + "</b> <span class='dim'>" + esc(_sj[1]) + " · " + esc(_sj[2]) + "</span></div>") 
-                    h.append("<pre style='background:#0b0f14;border:1px solid #2a2f37;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>" + esc(str(_sj[3]).strip()) + "</code></pre>")
+                    h.append("<pre style='background:#f6f8fa;border:1px solid #e3e6ea;border-radius:8px;padding:10px;overflow:auto;font-size:13px'><code>" + esc(str(_sj[3]).strip()) + "</code></pre>")
                     h.append("<div class='cnote'>" + esc(_sj[4]) + "</div></div>")
                 h.append("</div>")
             if r.get("variants"):
@@ -379,7 +381,7 @@ def write_index():
                 h.append("</table>")
             h.append("</div>")
     if not rows:
-        h.append("<p style='color:#8b949e'>还没有记录。双击「笔记工具.bat」，记一题看看。</p>")
+        h.append("<p style='color:#6b7280'>还没有记录。双击「笔记工具.bat」，记一题看看。</p>")
     h.append("<details class='cquick' open><summary>Python 与 C 对照速查（10 条）</summary><table>")
     h.append("<tr><th>要做的事</th><th>Python</th><th>C</th></tr>")
     for a_, b_, c_ in [
@@ -404,20 +406,20 @@ FORM = """<!doctype html><html lang="zh"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>记一题</title>
 <style>
-:root{color-scheme:dark}
-body{font:16px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#0e1116;color:#e6e6e6}
+:root{color-scheme:light}
+body{font:16px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f5f6f8;color:#1f2328}
 h1{font-size:20px;margin:4px 0 12px}
-label{display:block;font-size:13px;color:#8b949e;margin:10px 0 4px}
-input,textarea{width:100%;box-sizing:border-box;background:#161b22;border:1px solid #2a2f37;border-radius:6px;color:#e6e6e6;padding:8px;font:inherit}
+label{display:block;font-size:13px;color:#6b7280;margin:10px 0 4px}
+input,textarea{width:100%;box-sizing:border-box;background:#fff;border:1px solid #d6dae0;border-radius:6px;color:#1f2328;padding:8px;font:inherit}
 textarea{min-height:52px;resize:vertical}
 .row{display:flex;gap:8px}.row>*{flex:1}
 button{background:#1f6feb;color:#fff;border:0;border-radius:6px;padding:10px 16px;font-size:15px;margin-top:14px;cursor:pointer}
-button.ghost{background:#21262d;color:#c9d1d9}
-.sub{background:#12171e;border:1px solid #2a2f37;border-radius:8px;padding:10px;margin:8px 0}
-.sub .h{display:flex;gap:8px;align-items:center;font-size:13px;color:#8b949e}
-.sub select{width:110px;background:#161b22;color:#e6e6e6;border:1px solid #2a2f37;border-radius:6px;padding:4px}
-#out{margin-top:16px;padding:12px;border-radius:8px;background:#12171e;border:1px solid #2a2f37;white-space:pre-wrap;font-size:14px;display:none}
-.tip{font-size:13px;color:#8b949e;margin-top:8px}
+button.ghost{background:#e9ecef;color:#1f2328}
+.sub{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:10px;margin:8px 0}
+.sub .h{display:flex;gap:8px;align-items:center;font-size:13px;color:#6b7280}
+.sub select{width:110px;background:#fff;color:#1f2328;border:1px solid #d6dae0;border-radius:6px;padding:4px}
+#out{margin-top:16px;padding:12px;border-radius:8px;background:#fff;border:1px solid #e3e6ea;white-space:pre-wrap;font-size:14px;display:none}
+.tip{font-size:13px;color:#6b7280;margin-top:8px}
 </style>
 <h1>记一题 · 洛谷做题笔记</h1>
 <form id="f">
@@ -432,7 +434,7 @@ button.ghost{background:#21262d;color:#c9d1d9}
  </div>
  <div class="row">
   <div><label>最终结果</label>
-   <select name="status" style="width:100%;background:#161b22;color:#e6e6e6;border:1px solid #2a2f37;border-radius:6px;padding:8px">
+   <select name="status" style="width:100%;background:#fff;color:#1f2328;border:1px solid #d6dae0;border-radius:6px;padding:8px">
     <option>AC</option><option>未过</option><option>看题解才会</option></select></div>
   <div><label>提交次数</label><input name="nsub" value="1"></div>
  </div>
