@@ -1,0 +1,554 @@
+<!doctype html><meta charset="utf-8">
+<title>做题笔记 · C 版</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:16px 16px 60px;background:#f5f6f8;color:#1f2328}a{color:#1a5fb4;text-decoration:none}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#1f2328;border-left:3px solid #1a5fb4;padding-left:8px}.top{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:10px 0}.top b{color:#1a5fb4}.k{display:inline-block;background:#eaf1fb;color:#1c4f8f;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}.card{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.pid{font-weight:700;color:#1f2328}.nm{color:#3d444d}.st{font-size:12px;padding:1px 8px;border-radius:10px}.ac{background:#e6f4ea;color:#1a7f37}.wa{background:#fdecea;color:#c0392b}.meta{font-size:12px;color:#6b7280;margin:4px 0 8px}.sec{font-size:13px;color:#6b7280;margin:10px 0 4px;font-weight:600}ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}.ai{background:#f4f8ff;border:1px solid #d8e5f8;border-radius:8px;padding:8px 12px;margin-top:10px}.ai .t{color:#1a5fb4;font-size:12px;font-weight:700;margin-bottom:4px}.cbox{background:#fbfdf9;border:1px solid #d9e8cf;border-radius:8px;padding:10px 12px;margin-top:10px}.cbox .sec{color:#4b7a34}.cnote{font-size:13px;color:#4b5563;margin:4px 0 0}.dim{color:#6b7280;font-size:12px}pre{background:#f6f8fa;border:1px solid #e3e6ea;border-radius:8px;padding:10px;overflow:auto;font-size:13px}code{font-family:Consolas,Menlo,monospace}.nav{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.nav a{display:inline-block;padding:9px 15px;border-radius:10px;background:#fff;border:1px solid #e3e6ea;font-weight:600}.nav a.on{background:#1a5fb4;color:#fff;border-color:#1a5fb4}table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}th,td{border:1px solid #e3e6ea;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f5f6f8;font-weight:600}.big{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.big a{flex:1 1 240px;display:block;background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:16px 18px}.big a b{display:block;font-size:18px;color:#1f2328;margin-bottom:4px}.big a span{font-size:13px;color:#6b7280}.big a.p{border-left:4px solid #1a5fb4}.big a.c{border-left:4px solid #4b7a34}@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}</style>
+<div class='nav'><a href='题解.html'>总览</a><a href='题解-Python.html'>Python 版</a><a href='题解-C.html' class='on'>C 版</a><a href='../index.html'>回总站</a></div>
+<h1>C 版</h1>
+<div class='top'>C 代码 · C 要点 · 和 Python 的差别　<b>12</b> 题</div>
+<div class='top' style='font-size:13px;color:#6b7280'>写 C 作业时看这一页：每题先看代码，再看下面的要点和差别表。</div>
+<h2>2026-12-05　5 题 · 提交 16 次 · 一次过 0</h2>
+<div class='card'><div class='hd'><span class='pid'>P5721</span><span class='nm'>【深基4.例6】数字直角三角形</span><span class='st ac'>AC</span></div>
+<div class='meta'>9 分钟 · 提交 3 次</div>
+<div><span class='k'>嵌套循环</span><span class='k'>格式补零</span><span class='k'>递减行</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　13:34:57 提交，136B，0ms/0B —— 运行时错误，形状对但某处越界/类型错</li>
+<li><b>WA</b>　13:35:46 提交，135B，20 分 —— 部分正确：形状出来了，但补零或缩进不对</li>
+<li><b>AC</b>　13:36:12 提交，199B，100 分 —— 一次过，199B 里多了格式化代码</li>
+</ul>
+<div class='sec'>卡在哪</div><div>前两次是形状/格式问题：20 分说明大致形状对了，细节（补零、每行个数）错</div>
+<div class='sec'>下次遇到同类先做</div><div>图案题先在纸上画 n=5 的完整输出，标出每行几个数、每个数几列，再写循环</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n, i, j, k = 1;
+    scanf("%d", &amp;n);
+    for (i = n; i &gt;= 1; i--) {
+        for (j = 1; j &lt;= i; j++)
+            printf("%02d", k++);
+        printf("\n");
+    }
+    return 0;
+}</code></pre>
+<div class='cnote'>· %02d 就是补零到 2 位</div>
+<div class='cnote'>· k++ 直接写在 printf 里，省一行</div>
+<div class='cnote'>· 内层循环结束要单独 printf("\n")</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>补零</td><td><code>f"{k:02d}" 或 str(k).zfill(2)</code></td><td><code>%02d</code></td></tr>
+<tr><td>拼行</td><td><code>先拼成 line 再一次性 print</code></td><td><code>直接 printf 连着打，最后补换行</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · C 版 %02d</b> <span class='dim'>C · O(n^2)</span></div>
+<pre><code>int k = 1;
+for (i = n; i &gt;= 1; i--) {
+    for (j = 1; j &lt;= i; j++) printf("%02d", k++);
+    printf("\n");
+}</code></pre>
+<div class='cnote'>C 更短，因为 %02d 一步到位</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>每行加空格分隔</td><td>line += f"{k:02d} "</td><td>思路 1</td></tr>
+<tr><td>补 3 位</td><td>改成 f"{k:03d}" / %03d</td><td>思路 1、3</td></tr>
+<tr><td>每行从 1 重新开始编号</td><td>把 k = 1 移进外层循环</td><td>思路 1</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P5718</span><span class='nm'>【深基4.例2】找最小值</span><span class='st ac'>AC</span></div>
+<div class='meta'>6 分钟 · 提交 3 次</div>
+<div><span class='k'>打擂台</span><span class='k'>最值</span><span class='k'>多行输入</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　12:51:33 提交，114B，0ms/0B —— 运行时错误，多半是读入方式不对（下标越界 / 空输入）</li>
+<li><b>RE</b>　12:52:14 提交，115B，还是 0ms/0B —— 换了写法但根因没解决</li>
+<li><b>AC</b>　12:52:49 提交，114B，100 分 —— 一次改对</li>
+</ul>
+<div class='sec'>卡在哪</div><div>前两次都是 0ms/0B 的运行时错误：数据可能横跨多行，按行 input() 会读漏</div>
+<div class='sec'>下次遇到同类先做</div><div>最值题一律用 sys.stdin.read().split() 一次读完，别按行读</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n, v, i, mn;
+    scanf("%d", &amp;n);
+    scanf("%d", &amp;mn);
+    for (i = 1; i &lt; n; i++) {
+        scanf("%d", &amp;v);
+        if (v &lt; mn) mn = v;
+    }
+    printf("%d\n", mn);
+    return 0;
+}</code></pre>
+<div class='cnote'>· scanf 会自动跳过空格和换行，所以 C 里跨行不是问题</div>
+<div class='cnote'>· 先把第一个数读进 mn 当擂主，再循环 n-1 次</div>
+<div class='cnote'>· mn 初值不需要设成很大，因为第一个数已经占住擂台</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>跨行读入</td><td><code>必须 read().split()，按行 input() 会漏</code></td><td><code>scanf 天然跳过空白，不用管</code></td></tr>
+<tr><td>初值</td><td><code>可以先读第一个数当 mn，也可以设 10**18</code></td><td><code>这里先 scanf 第一个数，省掉初值问题</code></td></tr>
+</table>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>求最大值</td><td>把 `&lt;` 改成 `&gt;`</td><td>思路 1、2</td></tr>
+<tr><td>同时求最大最小</td><td>开两个变量 mn、mx，各比一次</td><td>思路 1</td></tr>
+<tr><td>求第 k 小</td><td>排序后取 a[k-1]</td><td>思路 3</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P1422</span><span class='nm'>小玉家的电费</span><span class='st ac'>AC</span></div>
+<div class='meta'>8 分钟 · 提交 3 次</div>
+<div><span class='k'>分段计费</span><span class='k'>if-elif</span><span class='k'>浮点输出</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>CE</b>　12:36:38 提交，177B —— 编译错误，不是逻辑错</li>
+<li><b>CE</b>　12:37:27 提交，177B —— 字节数一模一样，说明没改到报错那一行</li>
+<li><b>AC</b>　12:37:54 提交，178B，100 分 —— 改对后一次过</li>
+</ul>
+<div class='sec'>卡在哪</div><div>连着两次编译错误，两次都是 177B：改的位置不对，不是没改</div>
+<div class='sec'>下次遇到同类先做</div><div>分段题先在纸上写边界表（0–150 / 151–400 / 401+），再一条 if-elif 对应一段</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int x;
+    double s;
+    scanf("%d", &amp;x);
+    if (x &lt;= 150)
+        s = x * 0.4463;
+    else if (x &lt;= 400)
+        s = 150 * 0.4463 + (x - 150) * 0.4663;
+    else
+        s = 150 * 0.4463 + 250 * 0.4663 + (x - 400) * 0.5663;
+    printf("%.1f\n", s);
+    return 0;
+}</code></pre>
+<div class='cnote'>· int 是整数，电价是小数，所以 s 必须用 double</div>
+<div class='cnote'>· %.1f 输出 1 位小数，四舍五入由 printf 自己做</div>
+<div class='cnote'>· x-150、x-400 这些减法前后都要加括号，别写成 x - 150 * 0.4663</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>价格类型</td><td><code>0.4463 是浮点，Python 自动处理</code></td><td><code>必须声明 double，否则 0.4463 会被截成 0</code></td></tr>
+<tr><td>输出小数</td><td><code>f"{s:.1f}"</code></td><td><code>printf("%.1f\n", s)</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · C 版 if-else 链</b> <span class='dim'>C · O(1)</span></div>
+<pre><code>if (x &lt;= 150) s = x*0.4463;
+else if (x &lt;= 400) s = 150*0.4463 + (x-150)*0.4663;
+else s = 150*0.4463 + 250*0.4663 + (x-400)*0.5663;</code></pre>
+<div class='cnote'>比赛若用 C，这就是标准写法</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>档位改成 5 段</td><td>把 segs 表加两行，if 链加两个 elif</td><td>思路 2（表驱动）更省事</td></tr>
+<tr><td>按天计费再汇总</td><td>外层加一天循环，内层照抄分段</td><td>思路 2</td></tr>
+<tr><td>要判断“用哪一档”而不是算钱</td><td>只留 if 判区间，把 s 换成档位编号</td><td>思路 1</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P1307</span><span class='nm'>数字反转</span><span class='st ac'>AC</span></div>
+<div class='meta'>6 分钟 · 提交 3 次</div>
+<div><span class='k'>字符串反转</span><span class='k'>去前导零</span><span class='k'>负数</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　13:06:55 提交，135B，0ms/0B —— 运行时错误，可能是 int 转换遇到空串</li>
+<li><b>CE</b>　13:07:24 提交，134B —— 编译错误</li>
+<li><b>AC</b>　13:08:24 提交，151B，100 分 —— 一次过</li>
+</ul>
+<div class='sec'>卡在哪</div><div>一开始想成“排序”，方向错了；反转是倒着念，不是从小到大排</div>
+<div class='sec'>下次遇到同类先做</div><div>字符串题先写三件事：符号、数字体、前导零，最后再拼</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char s[64], r[64];
+    int i, n, k = 0;
+    scanf("%s", s);
+    n = (int)strlen(s);
+    for (i = n - 1; i &gt;= (s[0] == '-' ? 1 : 0); i--)
+        r[k++] = s[i];
+    r[k] = '\0';
+    i = 0;
+    while (r[i] == '0' &amp;&amp; r[i + 1] != '\0') i++;
+    if (s[0] == '-')
+        printf("-%s\n", r + i);
+    else
+        printf("%s\n", r + i);
+    return 0;
+}</code></pre>
+<div class='cnote'>· C 里反转要自己从后往前一个个搬字符</div>
+<div class='cnote'>· 去前导零用 while 跳，注意留最后一位</div>
+<div class='cnote'>· 负号单独判断，不要塞进字符数组</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>反转</td><td><code>t[::-1] 一行</code></td><td><code>必须自己写循环倒着搬</code></td></tr>
+<tr><td>去前导零</td><td><code>.lstrip('0')</code></td><td><code>while 跳过去，指针后移</code></td></tr>
+</table>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>反转后要求是回文数</td><td>只判断 r == t，不用拼符号</td><td>思路 1</td></tr>
+<tr><td>反转二进制</td><td>把 [:  -1] 换成 bin(n)[2:][::-1]</td><td>思路 1</td></tr>
+<tr><td>反转并要求不能有前导零输出（保留零）</td><td>去掉 .lstrip('0') 那段</td><td>思路 1</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P1046</span><span class='nm'>陶陶摘苹果</span><span class='st ac'>AC</span></div>
+<div class='meta'>7 分钟 · 提交 4 次</div>
+<div><span class='k'>数组</span><span class='k'>计数</span><span class='k'>条件</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　13:14:59 提交，109B，0ms/0B —— 运行时错误</li>
+<li><b>RE</b>　13:16:13 提交，115B，还是 0ms/0B —— 改了但根因没动</li>
+<li><b>RE</b>　13:17:42 提交，115B，第三次同样 —— 读入顺序错，列表错位后越界</li>
+<li><b>AC</b>　13:20:45 提交，153B，100 分 —— 改成先读完 10 个数再读 h</li>
+</ul>
+<div class='sec'>卡在哪</div><div>连着三次 0ms/0B：把 h 当成第一个数读了，导致下标错位、越界崩溃</div>
+<div class='sec'>下次遇到同类先做</div><div>题目给几个数就先把数读完，再读“额外那一个”（h 在苹果后面）</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[10], h, i, ans = 0;
+    for (i = 0; i &lt; 10; i++) scanf("%d", &amp;a[i]);
+    scanf("%d", &amp;h);
+    for (i = 0; i &lt; 10; i++)
+        if (a[i] &lt;= h + 30) ans++;
+    printf("%d\n", ans);
+    return 0;
+}</code></pre>
+<div class='cnote'>· scanf 之间会自动跳空白，所以 10 个数连读没问题</div>
+<div class='cnote'>· h 要在循环之后再读，顺序不能乱</div>
+<div class='cnote'>· ans 记得初始化为 0</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>定长读入</td><td><code>list(map(int, input().split())) 一次拿 10 个</code></td><td><code>for 循环 + scanf 10 次</code></td></tr>
+<tr><td>条件计数</td><td><code>sum(1 for a in apples if ...)</code></td><td><code>if 里 ans++</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · C 数组版</b> <span class='dim'>C · O(10)</span></div>
+<pre><code>for (i=0;i&lt;10;i++) scanf("%d",&amp;a[i]);
+scanf("%d",&amp;h);
+for (i=0;i&lt;10;i++) if (a[i]&lt;=h+30) ans++;</code></pre>
+<div class='cnote'>写 C 就这套</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>凳子高度变化</td><td>把 30 换成变量</td><td>全部</td></tr>
+<tr><td>苹果数不固定 n 个</td><td>先读 n 再读 n 个数</td><td>思路 1、3</td></tr>
+<tr><td>要求输出够得着的最高那个</td><td>改成 max(x for x in a if x &lt;= h+30)</td><td>思路 2</td></tr>
+</table>
+</div>
+<h2>2026-12-02　2 题 · 提交 5 次 · 一次过 0</h2>
+<div class='card'><div class='hd'><span class='pid'>P5708</span><span class='nm'>【深基2.习2】三角形面积</span><span class='st ac'>AC</span></div>
+<div class='meta'>5 分钟 · 提交 2 次</div>
+<div><span class='k'>海伦公式</span><span class='k'>math.sqrt</span><span class='k'>保留一位小数</span><span class='k'>浮点读入</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>Compile Error</b>　17:05:36 97B —— 编译错误，Python 里基本只有语法/缩进/括号不配对才会这样</li>
+<li><b>AC</b>　17:10:10 119B，107ms / 4.54MB，100 分 —— 改完立刻过</li>
+</ul>
+<div class='sec'>卡在哪</div><div>第一次 97B 编译错误：括号或冒号这类语法问题；改完 119B 直接 AC</div>
+<div class='sec'>下次遇到同类先做</div><div>开平方必须 import math 再 math.sqrt()，不能直接写 sqrt；提交前先扫一遍括号是否配对</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main(void)
+{
+    double a, b, c, p, area;
+
+    scanf("%lf%lf%lf", &amp;a, &amp;b, &amp;c);
+    p = (a + b + c) / 2.0;
+    area = sqrt(p * (p - a) * (p - b) * (p - c));
+    printf("%.1f\n", area);
+    return 0;
+}</code></pre>
+<div class='cnote'>· 用 math.h 的 sqrt 编译时要加 -lm：gcc 三角形面积.c -o 三角形面积 -lm</div>
+<div class='cnote'>· 三条边用 %lf 读 double，别用 %f（%f 只对 float）</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>导入数学库</td><td><code>import math 后写 math.sqrt</code></td><td><code>#include &lt;math.h&gt;，链接时加 -lm，直接写 sqrt 即可</code></td></tr>
+<tr><td>浮点类型</td><td><code>Python 只有 float，不用挑</code></td><td><code>float 还是 double 要自己选，scanf 用 %lf 读 double</code></td></tr>
+<tr><td>保留小数</td><td><code>f"{x:.1f}"</code></td><td><code>printf("%.1f")</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · C 版本</b> <span class='dim'>C · O(1)</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main(void){
+    double a, b, c, p, area;
+    scanf("%lf%lf%lf", &amp;a, &amp;b, &amp;c);
+    p = (a + b + c) / 2.0;
+    area = sqrt(p * (p - a) * (p - b) * (p - c));
+    printf("%.1f\n", area);
+    return 0;
+}</code></pre>
+<div class='cnote'>记得 -lm，三条边用 %lf</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>改成已知两边夹角求面积</td><td>面积 = 0.5*a*b*sin(C)，要用 math.sin(math.radians(C)) 先把角度转弧度</td><td>思路 1</td></tr>
+<tr><td>保留 k 位小数（k 由输入给）</td><td>f"{area:.{k}f}"，C 里用 printf("%.*f", k, area)</td><td>思路 1 与 3</td></tr>
+<tr><td>输入可能是整数也可能是小数</td><td>统一用 float 读最省心；C 里用 %lf 读 int 输入也能成功</td><td>思路 1 与 3</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P5707</span><span class='nm'>【深基2.例12】上学迟到</span><span class='st ac'>AC</span></div>
+<div class='meta'>53 分钟 · 提交 3 次</div>
+<div><span class='k'>向上取整</span><span class='k'>时间换算</span><span class='k'>取模补零</span><span class='k'>跨天</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>Unaccepted</b>　15:33:00 165B，0ms / 0B —— 运行时错误，不是答案错（推断：变量没定义或输入读法不对）</li>
+<li><b>Unaccepted</b>　16:24:57 214B，0ms / 0B —— 还是运行时错误，比上一版多 49 字节</li>
+<li><b>AC</b>　16:26:05 215B，228ms / 4.51MB，100 分 —— 只比上一版多 1 个字节就过了</li>
+</ul>
+<div class='sec'>卡在哪</div><div>两次 0ms / 0B 的 Unaccepted：先以为是答案错，其实是程序运行到一半就崩了；改成向上取整的写法后一次过</div>
+<div class='sec'>下次遇到同类先做</div><div>看到「最晚 / 至少 / 需要几个」先想向上取整：整数除法向上取整写 -(-a // b)，C 里写 (a + b - 1) / b</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int s, v, t, m;
+
+    scanf("%d%d", &amp;s, &amp;v);
+    t = (s + v - 1) / v + 10;   /* 向上取整：a/b 向上 = (a+b-1)/b */
+    m = 8 * 60 - t;
+    if (m &lt; 0) m += 24 * 60;
+    printf("%02d:%02d\n", m / 60, m % 60);
+    return 0;
+}</code></pre>
+<div class='cnote'>· C 的整数除法也是向下取整，向上取整写 (s + v - 1) / v</div>
+<div class='cnote'>· printf 的 %02d 就是 Python 的 :02d，不足两位补 0</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>向上取整</td><td><code>用 -(-s // v) 这个技巧，或者 import math 用 ceil</code></td><td><code>同样有技巧 (s + v - 1) / v，也可以用 math.h 的 ceil()，但要链接 -lm</code></td></tr>
+<tr><td>补零输出</td><td><code>f"{m//60:02d}:{m%60:02d}"</code></td><td><code>printf("%02d:%02d", m/60, m%60)</code></td></tr>
+<tr><td>读入</td><td><code>map(int, input().split()) 一行读两个</code></td><td><code>scanf("%d%d", &amp;s, &amp;v)，%d%d 之间不用写空格</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · C 的向上取整</b> <span class='dim'>C · O(1)</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+int main(void){
+    int s, v, t, m;
+    scanf("%d%d", &amp;s, &amp;v);
+    t = (s + v - 1) / v + 10;
+    m = 8 * 60 - t;
+    if (m &lt; 0) m += 24 * 60;
+    printf("%02d:%02d\n", m / 60, m % 60);
+    return 0;
+}</code></pre>
+<div class='cnote'>(a+b-1)/b 是 C 里最常用的向上取整，不用浮点</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>改成 7:30 前到校</td><td>把 8 * 60 换成 7 * 60 + 30，其余不动</td><td>思路 1</td></tr>
+<tr><td>垃圾分类改成 15 分钟</td><td>常数 +10 改成 +15；建议把它提成变量 MIN_PREP，改起来只有一处</td><td>思路 1 与 2</td></tr>
+<tr><td>输入给的是「几点几分必须到」</td><td>先读 h m 两个数，截止分钟 = h*60+m，再走同一套减法</td><td>思路 2</td></tr>
+</table>
+</div>
+<h2>2026-11-29　5 题 · 提交 9 次 · 一次过 3</h2>
+<div class='card'><div class='hd'><span class='pid'>P5706</span><span class='nm'>【深基2.例8】再分肥宅水</span><span class='st ac'>AC</span></div>
+<div class='meta'>10 分钟 · 提交 1 次</div>
+<div><span class='k'>浮点除法</span><span class='k'>保留三位小数</span><span class='k'>整数乘法</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>AC</b>　21:11:59 93B，105ms / 4.40MB，100 分 —— 一次通过</li>
+</ul>
+<div class='sec'>卡在哪</div><div>无，一次过</div>
+<div class='sec'>下次遇到同类先做</div><div>看到保留 3 位小数，直接写 f-string 的 :.3f，不要先 round 再 print</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+int main(){
+    double t; int n;
+    scanf("%lf%d", &amp;t, &amp;n);
+    printf("%.3f\n", t / n);    /* 保留 3 位小数 */
+    printf("%d\n", n * 2);
+    return 0;
+}</code></pre>
+<div class='cnote'>· double 用 %lf 读入，用 %.3f 输出</div>
+<div class='cnote'>· n 是 int，n*2 直接就是整数，不会出现 6.0</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>类型系统</td><td><code>float(int) 随时转换，print 什么都能打</code></td><td><code>scanf 的格式符必须和变量类型严格配对：%lf 对 double，%d 对 int，配错是未定义行为</code></td></tr>
+<tr><td>保留小数</td><td><code>f"{x:.3f}" 直接四舍五入</code></td><td><code>printf("%.3f") ，同样四舍五入</code></td></tr>
+<tr><td>个数要整数</td><td><code>int(n)*2</code></td><td><code>n 直接声明成 int，输出 %d，天然不会变成 6.0</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · printf 严格类型</b> <span class='dim'>C · O(1)</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+int main(){
+    double t; int n;
+    scanf("%lf%d", &amp;t, &amp;n);
+    printf("%.3f\n", t / n);
+    printf("%d\n", n * 2);
+    return 0;
+}</code></pre>
+<div class='cnote'>%lf 读 double、%.3f 输出；n 声明成 int 就不会打出 6.0</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>保留 k 位小数（k 由输入给）</td><td>f"{x:.{k}f}"；C 用 printf("%.*f", k, x)</td><td>思路 1 与 3</td></tr>
+<tr><td>四舍五入到整数 vs 截断</td><td>round() 与 int() 不同；C 用 +0.5 强转</td><td>思路 2</td></tr>
+<tr><td>输出百分比 37.5%</td><td>格式串里写 %% 转义</td><td>思路 1 与 3</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P5705</span><span class='nm'>【深基2.例7】数字反转</span><span class='st ac'>AC</span></div>
+<div class='meta'>4 分钟 · 提交 4 次</div>
+<div><span class='k'>字符串读入</span><span class='k'>切片反转</span><span class='k'>别用 float</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　16:54:28 26B，0ms/0B —— 运行就崩，最可能是把带小数点的字符串直接 int() 或 float 反转后再转 int</li>
+<li><b>WA</b>　16:55:05 26B —— 不崩了但答案错，可能用了 float 运算导致小数点位置/前导 0 丢失</li>
+<li><b>RE</b>　16:57:00 32B，0ms/0B —— 又崩一次，改动后仍在对含 '.' 的字符串做数值转换</li>
+<li><b>AC</b>　16:58:09 34B，100 分 —— 改成把输入当纯字符串反转</li>
+</ul>
+<div class='sec'>卡在哪</div><div>一开始当成数学题，用 float 处理小数，忽略了反转的是字符顺序</div>
+<div class='sec'>下次遇到同类先做</div><div>看到“反转/倒序”先想字符串切片 [::-1]，不要碰数值类型</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(){
+    char s[100];
+    scanf("%s", s);                 /* 数组名不用加 &amp; */
+    for (int i = (int)strlen(s) - 1; i &gt;= 0; i--) putchar(s[i]);
+    printf("\n");
+    return 0;
+}</code></pre>
+<div class='cnote'>· 数组名 s 本身就是地址，scanf 里不能再写 &amp;s</div>
+<div class='cnote'>· 用 %s 读进来，4.321 就是纯字符串，不会变成小数</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>反转手段</td><td><code>s[::-1] 切片一行</code></td><td><code>没有切片：strlen(s) 算长度，再从末尾往前 putchar</code></td></tr>
+<tr><td>另一种思路</td><td><code>也可以当字符串处理</code></td><td><code>C 还能用取模反转整数，但 4.321 这种带小数点的题就不适用，所以这题 C 也按字符串做</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · 数组倒序输出</b> <span class='dim'>C · O(n)</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(){
+    char s[100]; scanf("%s", s);
+    for (int i = (int)strlen(s) - 1; i &gt;= 0; i--) putchar(s[i]);
+    printf("\n");
+    return 0;
+}</code></pre>
+<div class='cnote'>C 没有切片，只能先拿长度再倒着走</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>整数反转 123 变 321</td><td>int 取模循环，不用字符串</td><td>思路 2</td></tr>
+<tr><td>反转后去前导零 1200 变 21</td><td>int 反转天然去掉；字符串要先 lstrip('0')</td><td>思路 1 与 2 对比</td></tr>
+<tr><td>句子单词顺序反转</td><td>Python ' '.join(s.split()[::-1])；C 双指针交换单词</td><td>思路 1 与 3</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P5704</span><span class='nm'>【深基2.例6】字母转换</span><span class='st ac'>AC</span></div>
+<div class='meta'>8 分钟 · 提交 1 次</div>
+<div><span class='k'>字符</span><span class='k'>ASCII</span><span class='k'>大小写</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>AC</b>　15:32:50 一次过，43B，100 分</li>
+</ul>
+<div class='sec'>卡在哪</div><div>无</div>
+<div class='sec'>下次遇到同类先做</div><div>小写转大写直接 c.upper()</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+int main(){
+    char c;
+    scanf(" %c", &amp;c);
+    printf("%c\n", c - 32);    /* 小写字母比大写大 32 */
+    return 0;
+}</code></pre>
+<div class='cnote'>· C 里 char 就是小整数，可以直接减 32 变成大写</div>
+<div class='cnote'>· scanf 读字符时前面留一个空格，才不会读到回车</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>字符的本质</td><td><code>字符是字符串，要 ord() 转数字再 chr() 转回来</code></td><td><code>char 本来就是小整数，c - 32 直接就是大写</code></td></tr>
+<tr><td>读入</td><td><code>input().strip()</code></td><td><code>scanf(" %c") —— 空格用来吃掉换行</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · char 就是整数</b> <span class='dim'>C · O(1)</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+int main(){
+    char c; scanf(" %c", &amp;c);
+    printf("%c\n", c - 32);
+    return 0;
+}</code></pre>
+<div class='cnote'>C 里不用 ord/chr，char 直接参与算术</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>大写转小写</td><td>upper() 改 lower()；C 里 c + 32</td><td>三条都适用</td></tr>
+<tr><td>整句大小写互换</td><td>逐字符 isupper 后 ±32</td><td>思路 2</td></tr>
+<tr><td>凯撒密码 +k</td><td>(ord(c)-97+k)%26+97，取模是关键</td><td>思路 2</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>P5703</span><span class='nm'>【深基2.例5】苹果采购</span><span class='st ac'>AC</span></div>
+<div class='meta'>5 分钟 · 提交 1 次</div>
+<div><span class='k'>输入两个整数</span><span class='k'>split</span><span class='k'>乘法</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>AC</b>　15:15:20 一次过，41B，100 分</li>
+</ul>
+<div class='sec'>卡在哪</div><div>无</div>
+<div class='sec'>下次遇到同类先做</div><div>读两个数用 map(int, input().split())</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+int main(){
+    long long a, b;
+    scanf("%lld%lld", &amp;a, &amp;b);
+    printf("%lld\n", a * b);
+    return 0;
+}</code></pre>
+<div class='cnote'>· a、b 最大 10^9，乘起来 10^18 会超出 int（约 2.1*10^9），必须用 long long + %lld</div>
+<div class='cnote'>· Python 整数不会溢出，这正是两种语言最大的差别之一</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>会不会溢出</td><td><code>a*b 想多大就多大</code></td><td><code>a、b 到 10^9 时 a*b 是 10^18，int 装不下，必须 long long</code></td></tr>
+<tr><td>先选类型再写公式</td><td><code>不用考虑</code></td><td><code>选类型本身就是解题的一部分：unsigned long long 也行但没必要</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · 选够大的类型</b> <span class='dim'>C · O(1)</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+int main(){
+    long long a, b;
+    scanf("%lld%lld", &amp;a, &amp;b);
+    printf("%lld\n", a * b);
+    return 0;
+}</code></pre>
+<div class='cnote'>10^9 × 10^9 = 10^18 超过 int 的 2.1e9，必须 long long</div></div>
+<div class='sol'><div><b>解法 2 · 取模防溢出</b> <span class='dim'>C · O(1)</span></div>
+<pre><code>/* (a*b)%m：a,b 都到 1e18 时要用 unsigned long long 中转 */
+unsigned long long r = ((unsigned long long)(a % m) * (b % m)) % m;</code></pre>
+<div class='cnote'>Python 直接 (a*b)%m；C 得先想清楚哪一步会溢出</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>a、b 到 10^100（高精度乘法）</td><td>Python 直接乘；C 要手写高精度</td><td>思路 1 的边界</td></tr>
+<tr><td>求 (a*b) % m</td><td>Python (a*b)%m；C 用 unsigned long long / __int128</td><td>思路 3</td></tr>
+<tr><td>累加 1..n 可能超 int</td><td>先看 n 量级再选类型</td><td>思路 2</td></tr>
+</table>
+</div>
+<div class='card'><div class='hd'><span class='pid'>B2005</span><span class='nm'>字符三角形</span><span class='st ac'>AC</span></div>
+<div class='meta'>15 分钟 · 提交 2 次</div>
+<div><span class='k'>输出格式</span><span class='k'>空格数</span><span class='k'>循环</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>WA</b>　15:02:06 提交，94B，4 个测试点全 WA —— 整行形状不对，不是边界问题</li>
+<li><b>AC</b>　15:04:27 改成 90B 后 100 分</li>
+</ul>
+<div class='sec'>卡在哪</div><div>第一次行首空格和字符数没对上，输出整体歪了</div>
+<div class='sec'>下次遇到同类先做</div><div>写循环前先把样例三行抄进注释，标出每行空格数和字符数</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+int main(){
+    char c;
+    scanf(" %c", &amp;c);          /* 前面的空格用来跳过换行符 */
+    for (int i = 0; i &lt; 3; i++){
+        for (int j = 0; j &lt; 2 - i; j++) printf(" ");
+        for (int j = 0; j &lt; 2 * i + 1; j++) printf("%c", c);
+        printf("\n");
+    }
+    return 0;
+}</code></pre>
+<div class='cnote'>· scanf(" %c") 里的那个空格很关键：不加会读到上一行留下的回车</div>
+<div class='cnote'>· C 没有字符串乘法，空格和字符都得用 for 循环一个一个打</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>输出方式</td><td><code>print(' '*(2-i) + c*(2*i+1)) 一行搞定</code></td><td><code>没有字符串乘法，空格和字符都用 for 循环逐个 printf</code></td></tr>
+<tr><td>算法本身</td><td><code>同样两层循环逻辑</code></td><td><code>同样两层循环逻辑 —— 这题思路一致</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · 两层 for 打印</b> <span class='dim'>C · O(n^2)</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+int main(){
+    char c; scanf(" %c", &amp;c);
+    for (int i = 0; i &lt; 3; i++){
+        for (int j = 0; j &lt; 2 - i; j++) printf(" ");
+        for (int j = 0; j &lt; 2 * i + 1; j++) printf("%c", c);
+        printf("\n");
+    }
+    return 0;
+}</code></pre>
+<div class='cnote'>C 没有字符串乘法，空格和字符都靠循环</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>n 行三角形（不固定 3 行）</td><td>range(3) 改 range(n)，空格数改成 n-1-i</td><td>思路 1、2</td></tr>
+<tr><td>菱形（上下两个三角形）</td><td>上半 n 行递增、下半 n-1 行递减</td><td>思路 1</td></tr>
+<tr><td>数字塔 1/121/12321</td><td>把 i 转字符串再镜像拼接</td><td>思路 1</td></tr>
+</table>
+</div>
+<script>if(location.hostname==='127.0.0.1'){setInterval(()=>location.reload(),20000);}</script>
