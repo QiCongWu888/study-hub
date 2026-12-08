@@ -4,8 +4,142 @@
 <style>body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:16px 16px 60px;background:#f5f6f8;color:#1f2328}a{color:#1a5fb4;text-decoration:none}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#1f2328;border-left:3px solid #1a5fb4;padding-left:8px}.top{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:10px 0}.top b{color:#1a5fb4}.k{display:inline-block;background:#eaf1fb;color:#1c4f8f;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}.card{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.pid{font-weight:700;color:#1f2328}.nm{color:#3d444d}.st{font-size:12px;padding:1px 8px;border-radius:10px}.ac{background:#e6f4ea;color:#1a7f37}.wa{background:#fdecea;color:#c0392b}.meta{font-size:12px;color:#6b7280;margin:4px 0 8px}.sec{font-size:13px;color:#6b7280;margin:10px 0 4px;font-weight:600}ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}.ai{background:#f4f8ff;border:1px solid #d8e5f8;border-radius:8px;padding:8px 12px;margin-top:10px}.ai .t{color:#1a5fb4;font-size:12px;font-weight:700;margin-bottom:4px}.cbox{background:#fbfdf9;border:1px solid #d9e8cf;border-radius:8px;padding:10px 12px;margin-top:10px}.cbox .sec{color:#4b7a34}.cnote{font-size:13px;color:#4b5563;margin:4px 0 0}.dim{color:#6b7280;font-size:12px}pre{background:#f6f8fa;border:1px solid #e3e6ea;border-radius:8px;padding:10px;overflow:auto;font-size:13px}code{font-family:Consolas,Menlo,monospace}.nav{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.nav a{display:inline-block;padding:9px 15px;border-radius:10px;background:#fff;border:1px solid #e3e6ea;font-weight:600}.nav a.on{background:#1a5fb4;color:#fff;border-color:#1a5fb4}table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}th,td{border:1px solid #e3e6ea;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f5f6f8;font-weight:600}.big{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.big a{flex:1 1 240px;display:block;background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:16px 18px}.big a b{display:block;font-size:18px;color:#1f2328;margin-bottom:4px}.big a span{font-size:13px;color:#6b7280}.big a.p{border-left:4px solid #1a5fb4}.big a.c{border-left:4px solid #4b7a34}@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}</style>
 <div class='nav'><a href='题解.html'>总览</a><a href='题解-Python.html'>Python 版</a><a href='题解-C.html' class='on'>C 版</a><a href='../index.html'>回总站</a></div>
 <h1>C 版</h1>
-<div class='top'>C 代码 · C 要点 · 和 Python 的差别　<b>12</b> 题</div>
+<div class='top'>C 代码 · C 要点 · 和 Python 的差别　<b>13</b> 题</div>
 <div class='top' style='font-size:13px;color:#6b7280'>写 C 作业时看这一页：每题先看代码，再看下面的要点和差别表。</div>
+<h2>2026-12-08　1 题 · 提交 3 次 · 一次过 0</h2>
+<div class='card'><div class='hd'><span class='pid'>作业01</span><span class='nm'>奇数阶幻方（罗伯法）</span><span class='st ac'>AC</span></div>
+<div class='meta'>40 分钟 · 提交 3 次</div>
+<div><span class='k'>二维数组</span><span class='k'>模拟</span><span class='k'>边界回绕</span><span class='k'>罗伯法</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>CE</b>　第 1 版（WPS 里的原稿）：`int ;` 没写变量名、p / home_p 没声明、最后的输出只写了 `for ()` —— 编译直接不过</li>
+<li><b>WA</b>　第 2 版：循环写 k &lt; n*n 少填一个数；『右上被占』写成 next_row -= 1（应该是当前位置的下一行）；漏了 home_row = next_row 的前移</li>
+<li><b>AC</b>　第 3 版（已编译验证）：补声明、改 k &lt;= n*n、占位改为 (r+1, c)、每步前移 → n=3 得 8 1 6 / 3 5 7 / 4 9 2，n=5 每行每列对角线都是 65</li>
+</ul>
+<div class='sec'>卡在哪</div><div>罗伯法三条规则里第 3 条写错了：右上被占时要落在【当前位置的正下方】，你写成了相对那个被占格子再上移一行；另外『当前位置』从头到尾没前移，每个数都从同一个起点算</div>
+<div class='sec'>下次遇到同类先做</div><div>下一题做蛇形填数（洛谷 P5731）或螺旋矩阵，把『按规则走 + 边界回绕』写成函数 next(r,c) 复用</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+
+/* 奇数阶幻方 —— 罗伯法 (Siamese method)
+ * 规则三条：
+ *   1) 1 放在第一行正中
+ *   2) 之后每个数放在上一个数的「右上」，越界就回绕（上行出界去最后一行，右列出界去第一列）
+ *   3) 右上已被占，就放在上一个数的「正下方」
+ */
+
+int main(void)
+{
+    int n, k;
+    int r, c, nr, nc;
+    int p[11][11] = {0};   /* 下标 1..n，n 最大 9，多留一位防越界 */
+
+    printf("n (1-9 odd): ");
+    if (scanf("%d", &amp;n) != 1) return 0;
+    if (n &lt; 1 || n &gt; 9 || n % 2 == 0) {
+        printf("only odd 1-9 supported\n");
+        return 0;
+    }
+
+    r = 1;              /* 第一行 */
+    c = n / 2 + 1;      /* 正中列（1 基） */
+    p[r][c] = 1;
+
+    for (k = 2; k &lt;= n * n; k++) {   /* 注意是 &lt;= ，否则最后一个数丢 */
+        nr = r - 1;
+        nc = c + 1;
+        if (nr &lt; 1) nr = n;         /* 上越界 → 最后一行 */
+        if (nc &gt; n) nc = 1;         /* 右越界 → 第一列 */
+
+        if (p[nr][nc] != 0) {       /* 右上被占 → 放在当前位置正下方 */
+            nr = r + 1;
+            nc = c;
+            if (nr &gt; n) nr = 1;
+        }
+
+        p[nr][nc] = k;
+        r = nr;                     /* 当前位置前移，这一句最容易漏 */
+        c = nc;
+    }
+
+    for (r = 1; r &lt;= n; r++) {
+        for (c = 1; c &lt;= n; c++) {
+            printf("%4d", p[r][c]);
+        }
+        printf("\n");
+    }
+    return 0;
+}</code></pre>
+<div class='cnote'>· 数组开 [11][11]，下标 1..n，越界永远有地方可回绕</div>
+<div class='cnote'>· 循环 k &lt;= n*n，少一个都不行</div>
+<div class='cnote'>· 占位特判基于当前位置 (r, c)，不是候选位置 (nr, nc)</div>
+<div class='cnote'>· 每轮结束必须 r = nr; c = nc; 前移当前位置</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>数组怎么开</td><td><code>a = [[0]*(n+1) for _ in range(n+1)]，边用边建</code></td><td><code>int p[11][11] = {0}; 大小必须编译期定死</code></td></tr>
+<tr><td>越界回绕</td><td><code>(r-1) % n 一行搞定，负数也能算对</code></td><td><code>要写 if (nr &lt; 1) nr = n; 两行</code></td></tr>
+<tr><td>输出对齐</td><td><code>f'{x:4d}'</code></td><td><code>printf("%4d", x)</code></td></tr>
+</table>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · 罗伯法 · C 数组模拟</b> <span class='dim'>C · O(n²)</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+/* 奇数阶幻方 —— 罗伯法 (Siamese method)
+ * 规则三条：
+ *   1) 1 放在第一行正中
+ *   2) 之后每个数放在上一个数的「右上」，越界就回绕（上行出界去最后一行，右列出界去第一列）
+ *   3) 右上已被占，就放在上一个数的「正下方」
+ */
+
+int main(void)
+{
+    int n, k;
+    int r, c, nr, nc;
+    int p[11][11] = {0};   /* 下标 1..n，n 最大 9，多留一位防越界 */
+
+    printf("n (1-9 odd): ");
+    if (scanf("%d", &amp;n) != 1) return 0;
+    if (n &lt; 1 || n &gt; 9 || n % 2 == 0) {
+        printf("only odd 1-9 supported\n");
+        return 0;
+    }
+
+    r = 1;              /* 第一行 */
+    c = n / 2 + 1;      /* 正中列（1 基） */
+    p[r][c] = 1;
+
+    for (k = 2; k &lt;= n * n; k++) {   /* 注意是 &lt;= ，否则最后一个数丢 */
+        nr = r - 1;
+        nc = c + 1;
+        if (nr &lt; 1) nr = n;         /* 上越界 → 最后一行 */
+        if (nc &gt; n) nc = 1;         /* 右越界 → 第一列 */
+
+        if (p[nr][nc] != 0) {       /* 右上被占 → 放在当前位置正下方 */
+            nr = r + 1;
+            nc = c;
+            if (nr &gt; n) nr = 1;
+        }
+
+        p[nr][nc] = k;
+        r = nr;                     /* 当前位置前移，这一句最容易漏 */
+        c = nc;
+    }
+
+    for (r = 1; r &lt;= n; r++) {
+        for (c = 1; c &lt;= n; c++) {
+            printf("%4d", p[r][c]);
+        }
+        printf("\n");
+    }
+    return 0;
+}</code></pre>
+<div class='cnote'>最标准的写法，作业和面试都用这个</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>n 是偶数怎么办</td><td>罗伯法失效；4k 阶用双偶数交换法，4k+2 阶用斯特拉奇法</td><td>超出本次，知道有这个坑就行</td></tr>
+<tr><td>怎么验证对不对</td><td>加三行：每行和、每列和、两条对角线和都等于 n*(n*n+1)//2</td><td>任何构造类题目都该写验证，别用眼睛看</td></tr>
+<tr><td>换一道同类题</td><td>蛇形填数（洛谷 P5731）、螺旋矩阵：一样的『按规则走 + 边界回绕』</td><td>把回绕写成函数 next(r,c)，两题共用</td></tr>
+</table>
+</div>
 <h2>2026-12-05　5 题 · 提交 16 次 · 一次过 0</h2>
 <div class='card'><div class='hd'><span class='pid'>P5721</span><span class='nm'>【深基4.例6】数字直角三角形</span><span class='st ac'>AC</span></div>
 <div class='meta'>9 分钟 · 提交 3 次</div>

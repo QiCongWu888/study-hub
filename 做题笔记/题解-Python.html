@@ -4,7 +4,69 @@
 <style>body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:16px 16px 60px;background:#f5f6f8;color:#1f2328}a{color:#1a5fb4;text-decoration:none}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#1f2328;border-left:3px solid #1a5fb4;padding-left:8px}.top{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:10px 0}.top b{color:#1a5fb4}.k{display:inline-block;background:#eaf1fb;color:#1c4f8f;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}.card{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.pid{font-weight:700;color:#1f2328}.nm{color:#3d444d}.st{font-size:12px;padding:1px 8px;border-radius:10px}.ac{background:#e6f4ea;color:#1a7f37}.wa{background:#fdecea;color:#c0392b}.meta{font-size:12px;color:#6b7280;margin:4px 0 8px}.sec{font-size:13px;color:#6b7280;margin:10px 0 4px;font-weight:600}ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}.ai{background:#f4f8ff;border:1px solid #d8e5f8;border-radius:8px;padding:8px 12px;margin-top:10px}.ai .t{color:#1a5fb4;font-size:12px;font-weight:700;margin-bottom:4px}.cbox{background:#fbfdf9;border:1px solid #d9e8cf;border-radius:8px;padding:10px 12px;margin-top:10px}.cbox .sec{color:#4b7a34}.cnote{font-size:13px;color:#4b5563;margin:4px 0 0}.dim{color:#6b7280;font-size:12px}pre{background:#f6f8fa;border:1px solid #e3e6ea;border-radius:8px;padding:10px;overflow:auto;font-size:13px}code{font-family:Consolas,Menlo,monospace}.nav{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.nav a{display:inline-block;padding:9px 15px;border-radius:10px;background:#fff;border:1px solid #e3e6ea;font-weight:600}.nav a.on{background:#1a5fb4;color:#fff;border-color:#1a5fb4}table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}th,td{border:1px solid #e3e6ea;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f5f6f8;font-weight:600}.big{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.big a{flex:1 1 240px;display:block;background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:16px 18px}.big a b{display:block;font-size:18px;color:#1f2328;margin-bottom:4px}.big a span{font-size:13px;color:#6b7280}.big a.p{border-left:4px solid #1a5fb4}.big a.c{border-left:4px solid #4b7a34}@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}</style>
 <div class='nav'><a href='题解.html'>总览</a><a href='题解-Python.html' class='on'>Python 版</a><a href='题解-C.html'>C 版</a><a href='../index.html'>回总站</a></div>
 <h1>Python 版</h1>
-<div class='top'>Python 写法 · 术语对照 · 逐行讲解　<b>12</b> 题</div>
+<div class='top'>Python 写法 · 术语对照 · 逐行讲解　<b>13</b> 题</div>
+<h2>2026-12-08　1 题 · 提交 3 次 · 一次过 0</h2>
+<div class='card'><div class='hd'><span class='pid'>作业01</span><span class='nm'>奇数阶幻方（罗伯法）</span><span class='st ac'>AC</span></div>
+<div class='meta'>40 分钟 · 提交 3 次</div>
+<div><span class='k'>二维数组</span><span class='k'>模拟</span><span class='k'>边界回绕</span><span class='k'>罗伯法</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>CE</b>　第 1 版（WPS 里的原稿）：`int ;` 没写变量名、p / home_p 没声明、最后的输出只写了 `for ()` —— 编译直接不过</li>
+<li><b>WA</b>　第 2 版：循环写 k &lt; n*n 少填一个数；『右上被占』写成 next_row -= 1（应该是当前位置的下一行）；漏了 home_row = next_row 的前移</li>
+<li><b>AC</b>　第 3 版（已编译验证）：补声明、改 k &lt;= n*n、占位改为 (r+1, c)、每步前移 → n=3 得 8 1 6 / 3 5 7 / 4 9 2，n=5 每行每列对角线都是 65</li>
+</ul>
+<div class='sec'>卡在哪</div><div>罗伯法三条规则里第 3 条写错了：右上被占时要落在【当前位置的正下方】，你写成了相对那个被占格子再上移一行；另外『当前位置』从头到尾没前移，每个数都从同一个起点算</div>
+<div class='sec'>下次遇到同类先做</div><div>下一题做蛇形填数（洛谷 P5731）或螺旋矩阵，把『按规则走 + 边界回绕』写成函数 next(r,c) 复用</div>
+<div class='ai'><div class='t'>复盘 · 入门题细讲</div>
+<div class='sec'>真正用到的知识点</div><ul><li>二维数组的 1 基用法：开 n+1 阶，第 0 行列空着不用，和数学课本一致</li><li>边界回绕：上行出界去最后一行，右列出界去第一列</li><li>『右上被占则下移』这一条特判（罗伯法唯一的例外规则）</li><li>循环边界 &lt;= 与 &lt; 的区别（填 n² 个数）</li><li>矩阵行列对角线求和验证构造结果</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>magic square</code>　幻方：n×n 格子填 1..n²，每行、每列、两条对角线之和都等于 n(n²+1)/2</li><li><code>Siamese method</code>　罗伯法／暹罗法：奇数阶幻方的经典构造法，1 放首行正中，之后每次往右上走</li><li><code>1-based index</code>　下标从 1 开始。C 里就是数组开大一位，把第 0 行第 0 列空着不用</li><li><code>wrap around</code>　回绕：走出上边界就回到最后一行，走出右边界就回到第一列</li></ul>
+<div class='sec'>一步一步</div><ol><li>int p[11][11] = {0}; —— n 最大 9，下标用 1..n，所以开 11×11 留足边界，全部清零</li><li>r = 1; c = n / 2 + 1; —— 1 放第一行正中；n=3 时 c=2，n=5 时 c=3。注意是 n/2+1 不是 n/2</li><li>for (k = 2; k &lt;= n * n; k++) —— 从 2 填到 n²。写成 &lt; 会少填最后一个数，这是新手最常见的丢分点</li><li>nr = r - 1; nc = c + 1; —— 先算出『右上』这个候选位置</li><li>if (nr &lt; 1) nr = n; —— 上行出界，绕到最后一行</li><li>if (nc &gt; n) nc = 1; —— 右列出界，绕回第一列</li><li>if (p[nr][nc] != 0) { nr = r + 1; nc = c; } —— 右上已经填过，就落在【当前位置的正下方】，并且下边界也要判断</li><li>p[nr][nc] = k; r = nr; c = nc; —— 填数，然后把当前位置移到刚填的格子。最后这两句漏了，下一轮还会从旧起点算</li><li>最后双重循环从 1 到 n 输出，%4d 对齐</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>第 1 版：编译不过（缺变量名、缺数组声明、输出循环没写完）</li><li>第 2 版：能跑但结果错——少填一个数 + 占位规则写反 + 位置不前移</li><li>第 3 版：三处改完，n=3 / n=5 均正确，每行每列两条对角线和都为 n(n²+1)/2</li></ul>
+<div class='sec'>最容易搞错</div><div>['『右上被占就下移』—— 下移是相对【当前位置】，不是相对那个已被占的格子', '循环是 k &lt;= n*n，不是 k &lt; n*n（要填 n² 个数）', '1 基下标：p[0][*] 和 p[*][0] 永远是 0，输出时从 1 开始遍历', 'n 必须是奇数；偶数阶罗伯法不成立（4k 用双偶数交换法，4k+2 用斯特拉奇法）']</div>
+<div class='sec'>可以套用的金架（Python）</div><pre><code>r=1; c=n/2+1; a[r][c]=1;
+for (k = 2; k &lt;= n*n; k++) {
+    nr = r-1; nc = c+1;
+    if (nr &lt; 1) nr = n;
+    if (nc &gt; n) nc = 1;
+    if (a[nr][nc]) { nr = r+1; nc = c; if (nr &gt; n) nr = 1; }
+    a[nr][nc] = k;
+    r = nr; c = nc;
+}</code></pre>
+<div class='sec'>下次先做</div><div>先把『当前位置』和『下一个位置』拆成两组变量写清楚再动手；你这一版最大的问题是把两者混成了一个。</div>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · 罗伯法 · Python 取模版</b> <span class='dim'>Python · O(n²)</span></div>
+<pre><code>n = int(input())
+a = [[0] * n for _ in range(n)]
+r, c = 0, n // 2
+a[r][c] = 1
+for k in range(2, n * n + 1):
+    nr, nc = (r - 1) % n, (c + 1) % n
+    if a[nr][nc]:
+        nr, nc = (r + 1) % n, c
+    a[nr][nc] = k
+    r, c = nr, nc
+for row in a:
+    print(' '.join(f'{x:3d}' for x in row))</code></pre>
+<div class='cnote'>0 基写法，两个 if 换成 % n，代码短一半</div></div>
+<div class='sol'><div><b>解法 2 · 先填后算（同一算法换组织）</b> <span class='dim'>Python · O(n²)</span></div>
+<pre><code>n = int(input())
+a = [[0] * n for _ in range(n)]
+r, c = 0, n // 2
+for k in range(1, n * n + 1):
+    a[r][c] = k
+    nr, nc = (r - 1) % n, (c + 1) % n
+    if a[nr][nc]:
+        nr, nc = (r + 1) % n, c
+    r, c = nr, nc</code></pre>
+<div class='cnote'>把『填』放循环开头，省掉最后一个数的单独处理，逻辑更顺</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>n 是偶数怎么办</td><td>罗伯法失效；4k 阶用双偶数交换法，4k+2 阶用斯特拉奇法</td><td>超出本次，知道有这个坑就行</td></tr>
+<tr><td>怎么验证对不对</td><td>加三行：每行和、每列和、两条对角线和都等于 n*(n*n+1)//2</td><td>任何构造类题目都该写验证，别用眼睛看</td></tr>
+<tr><td>换一道同类题</td><td>蛇形填数（洛谷 P5731）、螺旋矩阵：一样的『按规则走 + 边界回绕』</td><td>把回绕写成函数 next(r,c)，两题共用</td></tr>
+</table>
+</div>
 <h2>2026-12-05　5 题 · 提交 16 次 · 一次过 0</h2>
 <div class='card'><div class='hd'><span class='pid'>P5721</span><span class='nm'>【深基4.例6】数字直角三角形</span><span class='st ac'>AC</span></div>
 <div class='meta'>9 分钟 · 提交 3 次</div>
