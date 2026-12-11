@@ -4,7 +4,56 @@
 <style>body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:16px 16px 60px;background:#f5f6f8;color:#1f2328}a{color:#1a5fb4;text-decoration:none}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#1f2328;border-left:3px solid #1a5fb4;padding-left:8px}.top{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:10px 0}.top b{color:#1a5fb4}.k{display:inline-block;background:#eaf1fb;color:#1c4f8f;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}.card{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.pid{font-weight:700;color:#1f2328}.nm{color:#3d444d}.st{font-size:12px;padding:1px 8px;border-radius:10px}.ac{background:#e6f4ea;color:#1a7f37}.wa{background:#fdecea;color:#c0392b}.meta{font-size:12px;color:#6b7280;margin:4px 0 8px}.sec{font-size:13px;color:#6b7280;margin:10px 0 4px;font-weight:600}ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}.ai{background:#f4f8ff;border:1px solid #d8e5f8;border-radius:8px;padding:8px 12px;margin-top:10px}.ai .t{color:#1a5fb4;font-size:12px;font-weight:700;margin-bottom:4px}.cbox{background:#fbfdf9;border:1px solid #d9e8cf;border-radius:8px;padding:10px 12px;margin-top:10px}.cbox .sec{color:#4b7a34}.cnote{font-size:13px;color:#4b5563;margin:4px 0 0}.dim{color:#6b7280;font-size:12px}pre{background:#f6f8fa;border:1px solid #e3e6ea;border-radius:8px;padding:10px;overflow:auto;font-size:13px}code{font-family:Consolas,Menlo,monospace}.nav{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.nav a{display:inline-block;padding:9px 15px;border-radius:10px;background:#fff;border:1px solid #e3e6ea;font-weight:600}.nav a.on{background:#1a5fb4;color:#fff;border-color:#1a5fb4}table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}th,td{border:1px solid #e3e6ea;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f5f6f8;font-weight:600}.big{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.big a{flex:1 1 240px;display:block;background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:16px 18px}.big a b{display:block;font-size:18px;color:#1f2328;margin-bottom:4px}.big a span{font-size:13px;color:#6b7280}.big a.p{border-left:4px solid #1a5fb4}.big a.c{border-left:4px solid #4b7a34}@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}</style>
 <div class='nav'><a href='题解.html'>总览</a><a href='题解-Python.html' class='on'>Python 版</a><a href='题解-C.html'>C 版</a><a href='../index.html'>回总站</a></div>
 <h1>Python 版</h1>
-<div class='top'>Python 写法 · 术语对照 · 逐行讲解　<b>13</b> 题</div>
+<div class='top'>Python 写法 · 术语对照 · 逐行讲解　<b>14</b> 题</div>
+<h2>2026-12-11　1 题 · 提交 4 次 · 一次过 0</h2>
+<div class='card'><div class='hd'><span class='pid'>P1421</span><span class='nm'>小玉买文具</span><span class='st ac'>AC</span></div>
+<div class='meta'>5 分钟 · 提交 4 次</div>
+<div><span class='k'>整除</span><span class='k'>单位换算</span><span class='k'>整数运算</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　21:25:56 提交，43B，0ms/0B —— 运行时报错，元角没有换成同一单位，或读入/类型用错</li>
+<li><b>WA</b>　21:27:00 提交，55B，104ms 0 分 —— 跑完了但答案错，多半是用了小数除法，边界被吃掉</li>
+<li><b>RE</b>　21:27:44 提交，51B，0ms/0B —— 改完又错，变量或类型又踩一次</li>
+<li><b>AC</b>　21:30:36 提交，56B，103ms，100 分 —— 一次过，改成了全用角做整数除法</li>
+</ul>
+<div class='sec'>卡在哪</div><div>三次失败都是同一个原因：元和角没统一成同一个单位，直接拿 1.9 元去算。等比换算成 19 角之后一次就过。</div>
+<div class='sec'>下次遇到同类先做</div><div>看到“元/角”“小时/分钟”这类混合单位，第一步先全部换成最小单位，再动笔写公式。</div>
+<div class='ai'><div class='t'>复盘 · 讲思路</div>
+<div class='sec'>真正用到的知识点</div><ul><li>单位换算：1 元 = 10 角，a 元 b 角 = a*10+b 角</li><li>整除 //：向下去整，适合“最多能买几个”</li><li>整数 vs 小数：金额尽量用整数（角、分），别用浮点</li></ul>
+<div class='sec'>术语 / 英文对照</div><ul><li><code>unit conversion</code>　单位换算，把不同单位统一成同一个再算</li><li><code>floor division</code>　整除，Python 的 //，结果是向下取整的整数</li><li><code>float error</code>　浮点误差，0.1+0.2 != 0.3 就是它，用钱算账会出错</li><li><code>edge case</code>　边界情况，比如刚好能买整数支、差一角不够</li></ul>
+<div class='sec'>一步一步</div><ol><li>1. a, b = map(int, input().split())：读入元和角两个整数</li><li>2. money = a * 10 + b：统一换算成“角”，全程只用整数</li><li>3. ans = money // 19：19 角一支，整除得到最多能买几支</li><li>4. print(ans)：输出这一个整数</li></ol>
+<div class='sec'>每次提交错在哪</div><ul><li>['RE 43B', '读入或单位没处理好，程序直接崩']</li><li>['WA 55B', '能跑但答案错，用小数算导致差一支']</li><li>['RE 51B', '改动时又把类型搞错']</li><li>['AC 56B', '全换成角、整数除法，一次过']</li></ul>
+<div class='sec'>最容易搞错</div><div>['用 / 会得到 5.42 这样的小数，输出不是整数', '写成 // 1.9 仍然有浮点误差，不安全', '把 1 元 9 角写成 1.9 元再运算，边界容易差一支', 'round() 是四舍五入，不是向下取整，别用错']</div>
+<div class='sec'>可以套用的金架（Python）</div><pre><code>a, b = map(int, input().split())
+print((a * 10 + b) // 19)</code></pre>
+<div class='sec'>下次先做</div><div>先把所有量换算成同一个最小单位（角），全程用整数整除。</div>
+</div>
+<div class='sols'><div class='sec'>同一道题的几种解法</div>
+<div class='sol'><div><b>解法 1 · 统一换算成角（推荐）</b> <span class='dim'>Python · O(1)</span></div>
+<pre><code>a, b = map(int, input().split())
+print((a * 10 + b) // 19)</code></pre>
+<div class='cnote'>最快最稳，把元角一次性换成角，整数运算没有误差</div></div>
+<div class='sol'><div><b>解法 2 · 用小数再取整（反面教材）</b> <span class='dim'>Python · O(1)</span></div>
+<pre><code>a, b = map(int, input().split())
+money = a + b / 10
+print(int(money / 1.9))</code></pre>
+<div class='cnote'>能过样例，但 b/10 和 /1.9 都引入浮点误差，遇到刚好整除的边界会少算一支</div></div>
+<div class='sol'><div><b>解法 3 · 一支一支减（模拟）</b> <span class='dim'>Python · O(money)</span></div>
+<pre><code>a, b = map(int, input().split())
+money = a * 10 + b
+cnt = 0
+while money &gt;= 19:
+    money -= 19
+    cnt += 1
+print(cnt)</code></pre>
+<div class='cnote'>最好懂，但慢；用来验证前两种写法对不对很合适</div></div>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>价格改成 2 元 3 角</td><td>把 19 改成 23</td><td>思路 1</td></tr>
+<tr><td>问“还剩几角”</td><td>输出 (a*10+b) % 19</td><td>思路 1</td></tr>
+<tr><td>给的钱是小数（如 10.5 元）</td><td>统一乘 10 变角，仍用整数</td><td>思路 1</td></tr>
+</table>
+</div>
 <h2>2026-12-08　1 题 · 提交 3 次 · 一次过 0</h2>
 <div class='card'><div class='hd'><span class='pid'>作业01</span><span class='nm'>奇数阶幻方（罗伯法）</span><span class='st ac'>AC</span></div>
 <div class='meta'>40 分钟 · 提交 3 次</div>

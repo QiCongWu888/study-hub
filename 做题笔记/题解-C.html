@@ -4,8 +4,46 @@
 <style>body{font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:16px 16px 60px;background:#f5f6f8;color:#1f2328}a{color:#1a5fb4;text-decoration:none}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:26px 0 8px;color:#1f2328;border-left:3px solid #1a5fb4;padding-left:8px}.top{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:10px 0}.top b{color:#1a5fb4}.k{display:inline-block;background:#eaf1fb;color:#1c4f8f;border-radius:4px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}.card{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.pid{font-weight:700;color:#1f2328}.nm{color:#3d444d}.st{font-size:12px;padding:1px 8px;border-radius:10px}.ac{background:#e6f4ea;color:#1a7f37}.wa{background:#fdecea;color:#c0392b}.meta{font-size:12px;color:#6b7280;margin:4px 0 8px}.sec{font-size:13px;color:#6b7280;margin:10px 0 4px;font-weight:600}ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}.ai{background:#f4f8ff;border:1px solid #d8e5f8;border-radius:8px;padding:8px 12px;margin-top:10px}.ai .t{color:#1a5fb4;font-size:12px;font-weight:700;margin-bottom:4px}.cbox{background:#fbfdf9;border:1px solid #d9e8cf;border-radius:8px;padding:10px 12px;margin-top:10px}.cbox .sec{color:#4b7a34}.cnote{font-size:13px;color:#4b5563;margin:4px 0 0}.dim{color:#6b7280;font-size:12px}pre{background:#f6f8fa;border:1px solid #e3e6ea;border-radius:8px;padding:10px;overflow:auto;font-size:13px}code{font-family:Consolas,Menlo,monospace}.nav{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.nav a{display:inline-block;padding:9px 15px;border-radius:10px;background:#fff;border:1px solid #e3e6ea;font-weight:600}.nav a.on{background:#1a5fb4;color:#fff;border-color:#1a5fb4}table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}th,td{border:1px solid #e3e6ea;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f5f6f8;font-weight:600}.big{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.big a{flex:1 1 240px;display:block;background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:16px 18px}.big a b{display:block;font-size:18px;color:#1f2328;margin-bottom:4px}.big a span{font-size:13px;color:#6b7280}.big a.p{border-left:4px solid #1a5fb4}.big a.c{border-left:4px solid #4b7a34}@media(max-width:640px){body{font-size:15px}.card{padding:10px 12px}}</style>
 <div class='nav'><a href='题解.html'>总览</a><a href='题解-Python.html'>Python 版</a><a href='题解-C.html' class='on'>C 版</a><a href='../index.html'>回总站</a></div>
 <h1>C 版</h1>
-<div class='top'>C 代码 · C 要点 · 和 Python 的差别　<b>13</b> 题</div>
+<div class='top'>C 代码 · C 要点 · 和 Python 的差别　<b>14</b> 题</div>
 <div class='top' style='font-size:13px;color:#6b7280'>写 C 作业时看这一页：每题先看代码，再看下面的要点和差别表。</div>
+<h2>2026-12-11　1 题 · 提交 4 次 · 一次过 0</h2>
+<div class='card'><div class='hd'><span class='pid'>P1421</span><span class='nm'>小玉买文具</span><span class='st ac'>AC</span></div>
+<div class='meta'>5 分钟 · 提交 4 次</div>
+<div><span class='k'>整除</span><span class='k'>单位换算</span><span class='k'>整数运算</span></div>
+<div class='sec'>提交记录</div><ul>
+<li><b>RE</b>　21:25:56 提交，43B，0ms/0B —— 运行时报错，元角没有换成同一单位，或读入/类型用错</li>
+<li><b>WA</b>　21:27:00 提交，55B，104ms 0 分 —— 跑完了但答案错，多半是用了小数除法，边界被吃掉</li>
+<li><b>RE</b>　21:27:44 提交，51B，0ms/0B —— 改完又错，变量或类型又踩一次</li>
+<li><b>AC</b>　21:30:36 提交，56B，103ms，100 分 —— 一次过，改成了全用角做整数除法</li>
+</ul>
+<div class='sec'>卡在哪</div><div>三次失败都是同一个原因：元和角没统一成同一个单位，直接拿 1.9 元去算。等比换算成 19 角之后一次就过。</div>
+<div class='sec'>下次遇到同类先做</div><div>看到“元/角”“小时/分钟”这类混合单位，第一步先全部换成最小单位，再动笔写公式。</div>
+<div class='cbox'><div class='sec'>C 语言写法</div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int a, b;
+    scanf("%d %d", &amp;a, &amp;b);
+    printf("%d\n", (a * 10 + b) / 19);
+    return 0;
+}</code></pre>
+<div class='cnote'>· C 里两个 int 相除 / 就是整除，正数时结果和 // 一样</div>
+<div class='cnote'>· 别写成 1.9 参与运算，浮点会带来误差</div>
+<div class='cnote'>· (a * 10 + b) 要先用括号括起来，否则先算除法就错了</div>
+<div class='cnote'>· int 就够：a、b 都很小，乘积最大几万</div>
+<div class='sec'>和 Python 的差别</div><table><tr><th>差别在哪</th><th>Python 怎么做</th><th>C 必须怎么做</th></tr>
+<tr><td>整除写法</td><td><code>money // 19</code></td><td><code>(a * 10 + b) / 19</code></td></tr>
+<tr><td>浮点风险</td><td><code>用 / 会得到 float，再 // 也带误差</code></td><td><code>int 相除天然整除，没有误差</code></td></tr>
+<tr><td>读入两个数</td><td><code>map(int, input().split())</code></td><td><code>scanf("%d %d", &amp;a, &amp;b)</code></td></tr>
+</table>
+</div>
+<div class='sec'>举一反三（换成这些场景还写得出来吗）</div>
+<table><tr><th>变形</th><th>要改什么</th><th>用哪条思路</th></tr>
+<tr><td>价格改成 2 元 3 角</td><td>把 19 改成 23</td><td>思路 1</td></tr>
+<tr><td>问“还剩几角”</td><td>输出 (a*10+b) % 19</td><td>思路 1</td></tr>
+<tr><td>给的钱是小数（如 10.5 元）</td><td>统一乘 10 变角，仍用整数</td><td>思路 1</td></tr>
+</table>
+</div>
 <h2>2026-12-08　1 题 · 提交 3 次 · 一次过 0</h2>
 <div class='card'><div class='hd'><span class='pid'>作业01</span><span class='nm'>奇数阶幻方（罗伯法）</span><span class='st ac'>AC</span></div>
 <div class='meta'>40 分钟 · 提交 3 次</div>
