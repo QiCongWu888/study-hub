@@ -96,7 +96,7 @@ details.lay .rt{color:var(--dim);font-size:12px;font-weight:400}
   <a href="#t6">证书</a>
   <a href="#t7">雷达</a>
   <a href="#t8">写作</a>
-  <a href="#t9">时间</a> <a href="每日5行.html">5行</a> <a href="学生福利.html">福利</a> <a href="经济学台.html">经济</a> <a href="免费课程.html">免费课</a> <a href="学习进度.html">剧集</a> <a href="证据墙.html">证据</a>
+  <a href="#t9">时间</a> <a href="每日5行.html">5行</a> <a href="安全计划.html">安全</a> <a href="学生福利.html">福利</a> <a href="经济学台.html">经济</a> <a href="免费课程.html">免费课</a> <a href="学习进度.html">剧集</a> <a href="证据墙.html">证据</a>
 </nav>
 
 <section id="t0">
@@ -105,6 +105,7 @@ details.lay .rt{color:var(--dim);font-size:12px;font-weight:400}
   打勾存在这台电脑的浏览器里，换浏览器不同步。</p>
   <div class="bar"><i id="pbar"></i></div>
   <div id="planbox"></div>
+  <div id="sectoday" style="margin-top:14px"></div>
   <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
     <button onclick="exportCSV()">导出打卡记录 CSV</button>
     <button onclick="clearToday()">清空今天的勾</button>
@@ -401,10 +402,11 @@ details.lay .rt{color:var(--dim);font-size:12px;font-weight:400}
 </section>
 
 <footer>
-  学习总站 v1 · 生成于 2026-12-08 · 子站：<a href="学习台.html">心理学习台</a> ·
+  学习总站 v1 · 生成于 2026-12-12 · 子站：<a href="学习台.html">心理学习台</a> ·
   <a href="安全台.html">安全台</a> · <a href="https://qicongwu888.github.io/" target="_blank" rel="noopener">博客（启明记）</a> · 文档在 <code>D:\学习总站\文档\</code> · <a href="洛谷刷题表.md">洛谷刷题表</a> · <a href="时间账.md">时间账</a> · <a href="学生福利.html">学生福利清单</a> · <a href="经济学台.html">经济学 5 分钟</a> · <a href="免费课程.html">免费课程清单</a> · <a href="书单-待下单.md">买书清单</a> · <a href="打卡表.html">打卡表</a> · <a href="做题笔记/题解.html">做题笔记</a> · <a href="学习进度.html">学习进度（剧集）</a> · <a href="证据墙.html">证据墙</a>
 </footer>
 </div>
+<script src="plan-data.js"></script>
 <script>
 const PLAN = {"1": [["12:40–12:55", "英语", "听或读 15 分钟，手机放远点", "英语", "所有技术岗", "能读英文文档"], ["21:50–22:00", "心理", "手机 10 分钟：看一节课或一段长文", "理解人", "用户研究/产品", "能说清人为什么这么做"], ["22:00–22:10", "记录", "今天 5 行：做完什么、卡在哪、明天三件事", "复盘", "所有岗位", "每周有连续性记录"]], "2": [["12:40–12:55", "英语", "听或读 15 分钟", "英语", "所有技术岗", "能读英文文档"], ["19:00–21:30", "主项目", "蓝桥杯 2 题（洛谷入门题单）+ 每题写一句思路", "算法", "软件开发", "Python 解题 200 题"], ["21:30–21:55", "安全", "25 分钟：本周 W2，按安全台今日模板做", "安全", "安全运营", "懂基础攻防与法条"], ["22:00–22:10", "心理", "手机 10 分钟", "理解人", "用户研究", "能说清人为什么这么做"], ["22:10–22:20", "记录", "5 行记录 + 明天三件事", "复盘", "所有岗位", "每周有连续性记录"]], "3": [["14:30–17:00", "主项目", "蓝桥杯 4 题（整块时间，先易后难，卡 20 分钟看题解）", "算法", "软件开发", "Python 解题 200 题"], ["17:00–17:30", "心理", "书桌 30 分钟：读 20 页 + 写 3 条观察", "理解人", "用户研究", "100 条结构化观察记录"], ["19:00–19:15", "英语", "听或读 15 分钟", "英语", "所有技术岗", "能读英文文档"], ["22:00–22:10", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]], "4": [["19:00–20:45", "主项目", "蓝桥杯 2 题 + 把昨天的错题重写一遍", "算法", "软件开发", "Python 解题 200 题"], ["20:45–21:10", "安全", "25 分钟：安全台今日模板", "安全", "安全运营", "懂基础攻防与法条"], ["21:20–21:30", "心理", "手机 10 分钟", "理解人", "用户研究", "能说清人为什么这么做"], ["21:30–21:40", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]], "5": [["16:30–18:30", "主项目", "本周周测：2 题限时 60 分钟，剩下时间对答案", "算法", "软件开发", "能限时独立解题"], ["18:30–19:15", "健身", "户外或弹力带 45 分钟", "体能", "所有岗位", "能扛住实习强度"], ["20:00–20:25", "安全", "25 分钟：安全台今日模板", "安全", "安全运营", "懂基础攻防与法条"], ["21:00–21:30", "心理", "书桌 30 分钟", "理解人", "用户研究", "100 条结构化观察记录"], ["22:00–22:10", "记录", "5 行记录 + 本周复盘三条", "复盘", "所有岗位", "每周有连续性记录"]], "6": [["09:00–12:00", "主项目", "整块 3 小时：先 4 题，再写一篇题解或博客草稿", "算法+写作", "软件开发", "有公网博客和题解"], ["14:00–14:30", "心理", "书桌 30 分钟：本周读到的一个人性结论", "理解人", "用户研究", "能说清人为什么这么做"], ["15:40–16:40", "写作", "把本周一道题写成 800 字：错在哪、怎么想通的", "写作", "所有岗位", "博客持续更新"], ["17:00–17:45", "健身", "户外或单杠 45 分钟", "体能", "所有岗位", "能扛住实习强度"], ["22:00–22:10", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]], "0": [["09:30–10:15", "健身", "有氧或拉伸 45 分钟", "体能", "所有岗位", "能扛住实习强度"], ["15:00–17:00", "主项目", "补欠的题 + 下周计划：只定三件事", "算法+计划", "软件开发", "每周有明确交付"], ["17:00–17:10", "心理", "手机 10 分钟", "理解人", "用户研究", "能说清人为什么这么做"], ["19:30–20:00", "计划", "30 分钟计划会：上周哪塌了、下周排七个格子", "复盘", "所有岗位", "能自己排优先级"], ["22:00–22:10", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]]};
 const CERTS = [["2026-12-18 14:00", "蓝桥杯报名截止", "2026-12-18"], ["2027-01-04 ~ 01-17", "期末考试周", "2027-01-04"], ["2027-04-10 / 11", "蓝桥杯省赛（第 18 届）", "2027-04-10"], ["2027-02 下旬", "软考：寒假最后一周看真题结构", "2027-02-22"], ["2027-03 中下旬", "软考报名（上学期）", "2027-03-15"], ["2027-04 起", "软考冲刺 6–8 周", "2027-04-15"], ["2027-05 下旬", "软考中级：软件设计师", "2027-05-22"], ["2027-11 上旬", "软考中级（顺延档）", "2027-11-01"], ["2028-06", "华为 ICT 大赛", "2028-06-01"], ["2028-09", "HCIA-AI", "2028-09-01"], ["2028 年内", "鸿蒙 HCIA（H14-211）", "2028-10-01"], ["2029-11", "软考高级（试考）", "2029-11-01"]];
@@ -573,6 +575,62 @@ countdown();
     a.click();
   };
   upd();
+})();
+
+(function () {
+  var box = document.getElementById('sectoday');
+  if (!box || !window.SEC_PLAN) return;
+  var P = window.SEC_PLAN;
+  var KEY = 'sec-plan-v1';
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseYmd(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var start = parseYmd(P.start);
+  var idx = Math.floor((today - start) / 86400000);
+  var week = Math.floor(idx / 7) + 1;
+  if (week < 1) week = 1;
+  if (week > P.totalWeeks) week = P.totalWeeks;
+  var wk = P.weeks[week - 1];
+  var dow = today.getDay();
+  var wins = P.windows[String(dow)] || [];
+  var WD = '日一二三四五六';
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  if (!st.done) st.done = {};
+  if (typeof st.labs !== 'number') st.labs = 0;
+  var day = ymd(today);
+  var list = st.done[day] || [];
+
+  var h = '<div class="card" style="background:var(--soft);border:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">';
+  h += '<b>安全 · 第 ' + week + ' / ' + P.totalWeeks + ' 周</b>';
+  h += '<a href="安全计划.html" style="font-size:13px">看完整计划 →</a></div>';
+  h += '<div style="font-size:13px;color:var(--dim);margin:4px 0 8px">本周主题：' + wk.theme + '</div>';
+  if (!wins.length) {
+    h += '<div style="font-size:13.5px;color:var(--dim)">今天周' + WD[dow] + '满课，不排块。睡前看一眼今天的笔记就够。</div>';
+  } else {
+    for (var i = 0; i < wins.length; i++) {
+      var w = wins[i];
+      var on = list.indexOf(String(i)) >= 0;
+      h += '<div style="display:flex;gap:8px;align-items:flex-start;padding:5px 0">';
+      h += '<input type="checkbox" data-si="' + i + '"' + (on ? ' checked' : '') + ' onchange="secTick(this)">';
+      h += '<div style="flex:1"><b style="font-variant-numeric:tabular-nums">' + pad(w[0]) + ':' + pad(w[1]) + '</b>　';
+      h += '<span>' + w[3] + ' · ' + w[4] + '</span>';
+      h += '<div style="font-size:13px;color:var(--dim)">' + wk.act + '</div></div></div>';
+    }
+  }
+  h += '</div>';
+  box.innerHTML = h;
+
+  window.secTick = function (el) {
+    var i = el.getAttribute('data-si');
+    var arr = st.done[day] || [];
+    var p2 = arr.indexOf(i);
+    if (el.checked && p2 < 0) arr.push(i);
+    if (!el.checked && p2 >= 0) arr.splice(p2, 1);
+    st.done[day] = arr;
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  };
 })();
 </script>
 </body></html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安全之路 · 48 周计划</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f8;color:#1f2328;font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 70px}
+a{color:#1a5fb4;text-decoration:none}
+h1{font-size:23px;margin:8px 0 4px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:14px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.nav a{padding:7px 13px;border:1px solid #e3e6ea;border-radius:999px;background:#fff;font-size:13.5px}
+.nav a.on{background:#1a5fb4;color:#fff;border-color:#1a5fb4}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+h2{font-size:17px;margin:26px 0 8px;padding-left:9px;border-left:4px solid #1a5fb4}
+.big{font-size:26px;font-weight:700;letter-spacing:.5px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dim{color:#6b7280;font-size:13px}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:#eaf1fb;color:#1c4f8f;margin-left:6px}
+.pill.g{background:#e6f4ea;color:#1a7f37}
+.bar{height:9px;background:#eef1f5;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#22c55e);width:0}
+.blk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #f0f2f5}
+.blk:first-of-type{border-top:0}
+.blk input{margin-top:4px;width:17px;height:17px;cursor:pointer}
+.blk .t{font-weight:600;font-variant-numeric:tabular-nums;min-width:96px}
+.blk .b{flex:1}
+.blk .k{font-size:11.5px;color:#6b7280}
+.blk.done .b .x{color:#9aa1ab;text-decoration:line-through}
+.wk{display:flex;gap:10px;padding:7px 0;border-top:1px solid #f0f2f5;font-size:14px}
+.wk:first-of-type{border-top:0}
+.wk .w{min-width:44px;color:#9aa1ab;font-variant-numeric:tabular-nums}
+.wk.now{background:#f4f8ff;border-radius:8px;padding:7px 8px;margin:0 -8px}
+.wk.now .w{color:#1a5fb4;font-weight:700}
+details{border:1px solid #e3e6ea;border-radius:10px;background:#fff;margin:8px 0;padding:8px 14px}
+summary{cursor:pointer;font-weight:600;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:13.5px}
+th,td{border:1px solid #e3e6ea;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f5f6f8}
+button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #d7dbe0;border-radius:8px;background:#fff;cursor:pointer}
+.labbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.labbox .n{font-size:22px;font-weight:700;color:#1a5fb4;font-variant-numeric:tabular-nums}
+.rule{margin:8px 0}
+.rule b{display:block;font-size:14px}
+.rule span{color:#4b5563;font-size:13.5px}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#9a3412;margin:10px 0}
+@media(max-width:620px){h1{font-size:20px}.blk .t{min-width:80px}}
+</style></head><body><div class="wrap">
+<div class="nav">
+  <a href="index.html">← 回总站</a>
+  <a class="on" href="安全计划.html">安全计划</a>
+  <a href="学习进度.html">学习进度</a>
+  <a href="每日5行.html">每日 5 行</a>
+</div>
+<h1>Web 安全 · 48 周</h1>
+<div class="sub" id="sub"></div>
+
+<div class="card">
+  <div class="row"><div><span class="big" id="weekNo">--</span></div>
+  <div class="dim" id="phaseName"></div></div>
+  <div class="bar"><i id="wbar"></i></div>
+  <div class="dim" id="phaseGoal"></div>
+</div>
+
+<h2>今天</h2>
+<div class="card" id="today"></div>
+
+<h2>本周</h2>
+<div class="card" id="week"></div>
+
+<h2>进度与奖励</h2>
+<div class="card">
+  <div class="labbox">
+    <span class="dim">已完成 lab</span>
+    <span class="n" id="labN">0</span>
+    <button onclick="addLab(1)">+1</button>
+    <button onclick="addLab(-1)">−1</button>
+  </div>
+  <div class="bar"><i id="labbar"></i></div>
+  <div class="dim" id="nextRw" style="margin-bottom:6px"></div>
+  <div id="rwList"></div>
+</div>
+
+<h2>48 周路线</h2>
+<div id="phases"></div>
+
+<h2>资源</h2>
+<div class="card" id="res"></div>
+
+<h2>规则（含合规红线）</h2>
+<div class="warn">只打授权靶场和你自己名下的资产；SRC 只测官方声明范围。未授权测试在国内属违法（《网络安全法》《刑法》285/286 条），别拿未来赌一时手痒。</div>
+<div class="card" id="rules"></div>
+
+<div class="card dim" id="foot"></div>
+</div>
+<script src="plan-data.js"></script>
+<script>
+var P = window.SEC_PLAN;
+var KEY = 'sec-plan-v1';
+var st = {done:{}, labs:0};
+try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); st.done = o.done || {}; st.labs = o.labs || 0; } catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+function pad(n){ return (n<10?'0':'')+n; }
+function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function parseYmd(s){ var p=s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function dayDiff(a,b){ return Math.round((b-a)/86400000); }
+var WD = '日一二三四五六';
+
+var START = parseYmd(P.start);
+var today = new Date(); today.setHours(0,0,0,0);
+var idx = dayDiff(START, today);
+var week = Math.floor(idx/7) + 1;
+if (week < 1) week = 1;
+if (week > P.totalWeeks) week = P.totalWeeks;
+var dow = today.getDay();
+var wk = P.weeks[week-1];
+
+document.getElementById('sub').textContent = '起算 ' + P.start + '（第 1 周周一）· 每周 6–8 小时 · 主线 Web 安全（PortSwigger）';
+document.getElementById('weekNo').textContent = '第 ' + week + ' / ' + P.totalWeeks + ' 周';
+var ph = P.phases.filter(function(x){ return week>=x.weeks[0] && week<=x.weeks[1]; })[0] || {};
+document.getElementById('phaseName').textContent = ph.name || '';
+document.getElementById('phaseGoal').textContent = '本周主题：' + wk.theme;
+document.getElementById('wbar').style.width = Math.round(week*100/P.totalWeeks) + '%';
+
+(function(){
+  var wins = (P.windows[String(dow)] || []);
+  var box = document.getElementById('today');
+  if (!wins.length) {
+    box.innerHTML = '<div class="dim">今天（周' + WD[dow] + '）没有排块——满课日，只要求睡前看 1 分钟今天的笔记。</div>';
+    return;
+  }
+  var list = st.done[ymd(today)] || [];
+  var h = '<div class="dim" style="margin-bottom:6px">' + ymd(today) + ' 周' + WD[dow] + ' · 本周主题：' + wk.theme + '</div>';
+  wins.forEach(function(w, i){
+    var on = list.indexOf(String(i)) >= 0;
+    h += '<div class="blk' + (on?' done':'') + '">' +
+         '<input type="checkbox"' + (on?' checked':'') + ' onchange="tick(this)" data-i="' + i + '">' +
+         '<div class="t">' + pad(w[0]) + ':' + pad(w[1]) + '<div class="k">' + w[2] + ' 分钟</div></div>' +
+         '<div class="b"><div class="x">' + w[3] + ' · ' + w[4] + '</div>' +
+         '<div class="k">' + wk.act + '</div></div></div>';
+  });
+  box.innerHTML = h;
+})();
+
+function tick(el){
+  var d = ymd(today), i = el.getAttribute('data-i');
+  var list = st.done[d] || [];
+  var p = list.indexOf(i);
+  if (el.checked && p < 0) list.push(i);
+  if (!el.checked && p >= 0) list.splice(p, 1);
+  st.done[d] = list; save();
+  el.closest('.blk').classList.toggle('done', el.checked);
+}
+
+(function(){
+  var h = '';
+  for (var d = 0; d < 7; d++) {
+    var dt = addDays(today, d - dow);
+    var w2 = P.windows[String(dt.getDay())] || [];
+    var total = w2.reduce(function(a,b){ return a+b[2]; }, 0);
+    var doneN = (st.done[ymd(dt)] || []).length;
+    h += '<div class="wk"><div class="w">' + (dt.getMonth()+1) + '/' + dt.getDate() + '</div>' +
+         '<div style="flex:1">周' + WD[dt.getDay()] + ' · ' +
+         (w2.length ? (w2.length + ' 块 / ' + total + ' 分钟 · 完成 ' + doneN + '/' + w2.length) : '不排块') + '</div></div>';
+  }
+  h += '<div class="dim" style="margin-top:8px">周六周日各 3 块共 150 分钟，周五 50，周二/三/四各 25，周一不排 —— 合计约 6.5 小时。</div>';
+  document.getElementById('week').innerHTML = h;
+})();
+
+function addLab(n){ st.labs = Math.max(0, (st.labs||0) + n); save(); renderLabs(); }
+function renderLabs(){
+  document.getElementById('labN').textContent = st.labs || 0;
+  document.getElementById('labbar').style.width = Math.min(100, Math.round((st.labs||0))) + '%';
+  var labRw = P.rewards.filter(function(r){ return r.unit==='lab'; });
+  var next = null;
+  for (var i=0;i<labRw.length;i++){ if ((st.labs||0) < labRw[i].at) { next = labRw[i]; break; } }
+  document.getElementById('nextRw').textContent = next ? ('下一个奖励：' + next.at + ' 关 → ' + next.name) : 'lab 奖励全部达成';
+  var h = '<table><tr><th>达成条件</th><th>奖励</th><th>为什么</th></tr>';
+  P.rewards.forEach(function(r){
+    var got = (st.labs||0) >= r.at && r.unit === 'lab';
+    h += '<tr><td>' + (r.unit==='lab' ? r.at + ' 个 lab' : '连续 ' + r.at + ' 天') +
+         (got ? ' <span class="pill g">已达成</span>' : '') + '</td><td>' + r.name + '</td><td class="dim">' + r.why + '</td></tr>';
+  });
+  h += '</table>';
+  document.getElementById('rwList').innerHTML = h;
+}
+renderLabs();
+
+(function(){
+  var h = '';
+  P.phases.forEach(function(p2){
+    var open = (week >= p2.weeks[0] && week <= p2.weeks[1]) ? ' open' : '';
+    h += '<details' + open + '><summary>' + p2.name + '　<span class="dim">第 ' + p2.weeks[0] + '–' + p2.weeks[1] + ' 周</span></summary>' +
+         '<div class="dim" style="margin:6px 0">目标：' + p2.goal + '<br>验收：' + p2.out + '</div>';
+    P.weeks.forEach(function(w2){
+      if (w2.w < p2.weeks[0] || w2.w > p2.weeks[1]) return;
+      h += '<div class="wk' + (w2.w===week?' now':'') + '"><div class="w">' + w2.w + '周</div>' +
+           '<div style="flex:1"><b>' + w2.theme + '</b><div class="dim">' + w2.act + '　→　' + w2.out + '</div></div></div>';
+    });
+    h += '</details>';
+  });
+  document.getElementById('phases').innerHTML = h;
+})();
+
+(function(){
+  var h = '';
+  P.resources.forEach(function(r){
+    var name = r[1].indexOf('http') === 0 ? '<a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + ' ↗</a>' : r[0];
+    h += '<div style="padding:7px 0;border-top:1px solid #f0f2f5">' + name + '<div class="dim">' + r[2] + '</div></div>';
+  });
+  document.getElementById('res').innerHTML = h;
+  var g = '';
+  P.rules.forEach(function(r){ g += '<div class="rule"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; });
+  document.getElementById('rules').innerHTML = g;
+  document.getElementById('foot').innerHTML = '数据存在这台电脑的浏览器里（换设备不同步）。改课表或时间窗：改 build/make_hacker_plan.py 里的 WINDOWS 再重跑。';
+})();
+</script></body></html>
