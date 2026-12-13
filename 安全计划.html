@@ -44,6 +44,12 @@ button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #d7dbe0;bor
 .rule{margin:8px 0}
 .rule b{display:block;font-size:14px}
 .rule span{color:#4b5563;font-size:13.5px}
+.earnhd{font-weight:600;font-size:14px;margin:16px 0 4px;padding-left:8px;border-left:3px solid #1a5fb4}
+.tbl{font-size:13px}
+.rules{margin:4px 0 0 18px;padding:0}
+.rules li{margin:3px 0;font-size:13.5px;color:#374151}
+.tip{font-size:13px;color:#4b5563;background:#f4f8ff;border:1px solid #d8e5f8;border-radius:8px;padding:8px 12px;margin-top:12px}
+.pill.g{background:#e6f4ea;color:#1a7f37}
 .warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#9a3412;margin:10px 0}
 @media(max-width:620px){h1{font-size:20px}.blk .t{min-width:80px}}
 </style></head><body><div class="wrap">
@@ -78,8 +84,23 @@ button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #d7dbe0;bor
     <button onclick="addLab(-1)">−1</button>
   </div>
   <div class="bar"><i id="labbar"></i></div>
-  <div class="dim" id="nextRw" style="margin-bottom:6px"></div>
-  <div id="rwList"></div>
+  <div class="dim" id="nextRw" style="margin-bottom:10px"></div>
+
+  <div class="earnhd">奖励从哪来：只花自己赚的钱</div>
+  <table class="tbl">
+    <tr><th>来源</th><th>做什么</th><th>预期金额</th><th>多久能到</th></tr>
+    <tbody id="earnSrc"></tbody>
+  </table>
+
+  <div class="earnhd">里程碑：不是奖品，是赚钱的资格</div>
+  <table class="tbl">
+    <tr><th>lab</th><th>解锁什么</th><th>说明</th></tr>
+    <tbody id="earnMs"></tbody>
+  </table>
+
+  <div class="earnhd">四条规矩</div>
+  <ul id="earnRules" class="rules"></ul>
+  <div class="tip">每笔收入记进 <a href="外快账本.html">外快账本</a>：到账 ×30% 奖励自己，70% 存着买设备 / 报证书。</div>
 </div>
 
 <h2>48 周路线</h2>
@@ -171,20 +192,34 @@ function tick(el){
 
 function addLab(n){ st.labs = Math.max(0, (st.labs||0) + n); save(); renderLabs(); }
 function renderLabs(){
-  document.getElementById('labN').textContent = st.labs || 0;
-  document.getElementById('labbar').style.width = Math.min(100, Math.round((st.labs||0))) + '%';
-  var labRw = P.rewards.filter(function(r){ return r.unit==='lab'; });
-  var next = null;
-  for (var i=0;i<labRw.length;i++){ if ((st.labs||0) < labRw[i].at) { next = labRw[i]; break; } }
-  document.getElementById('nextRw').textContent = next ? ('下一个奖励：' + next.at + ' 关 → ' + next.name) : 'lab 奖励全部达成';
-  var h = '<table><tr><th>达成条件</th><th>奖励</th><th>为什么</th></tr>';
-  P.rewards.forEach(function(r){
-    var got = (st.labs||0) >= r.at && r.unit === 'lab';
-    h += '<tr><td>' + (r.unit==='lab' ? r.at + ' 个 lab' : '连续 ' + r.at + ' 天') +
-         (got ? ' <span class="pill g">已达成</span>' : '') + '</td><td>' + r.name + '</td><td class="dim">' + r.why + '</td></tr>';
+  var labs = st.labs || 0;
+  document.getElementById('labN').textContent = labs;
+  document.getElementById('labbar').style.width = Math.min(100, Math.round(labs)) + '%';
+
+  var nxt = null;
+  for (var i=0;i<P.earn.milestones.length;i++){
+    if (labs < P.earn.milestones[i][0]) { nxt = P.earn.milestones[i]; break; }
+  }
+  document.getElementById('nextRw').textContent = nxt
+    ? ('再打 ' + (nxt[0] - labs) + ' 个 lab → ' + nxt[1])
+    : '里程碑全部解锁，最后一条是：到账累计 ¥3000';
+
+  var s = '';
+  P.earn.sources.forEach(function(x){
+    s += '<tr><td><b>' + x[0] + '</b></td><td>' + x[1] + '</td><td>' + x[2] + '</td><td class="dim">' + x[3] + '</td></tr>';
   });
-  h += '</table>';
-  document.getElementById('rwList').innerHTML = h;
+  document.getElementById('earnSrc').innerHTML = s;
+
+  var m = '';
+  P.earn.milestones.forEach(function(x){
+    var got = labs >= x[0];
+    m += '<tr><td><b>' + x[0] + '</b>' + (got ? ' <span class="pill g">已解锁</span>' : '') +
+         '</td><td>' + x[1] + '</td><td class="dim">' + x[2] + '</td></tr>';
+  });
+  document.getElementById('earnMs').innerHTML = m;
+
+  document.getElementById('earnRules').innerHTML =
+    P.earn.rules.map(function(r){ return '<li>' + r + '</li>'; }).join('');
 }
 renderLabs();
 
