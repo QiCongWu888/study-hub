@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提示词课程计划 · 5 岗位 × 6 周</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#1a1a1a;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:26px;margin:0 0 6px}
+.lead{color:#555;font-size:13.5px;margin:6px 0 12px}
+.bar{height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:#1d4ed8;transition:width .3s}
+.stat{font-size:13px;color:#555;margin-bottom:10px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;margin:10px 0}
+.card.now{border-color:#1d4ed8;background:#f8fbff}
+h2{font-size:18px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #1d4ed8}
+details{background:#fff;border:1px solid #e5e7eb;border-radius:10px;margin:8px 0;padding:8px 12px}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}
+a{color:#1d4ed8;text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#eef2ff;color:#1d4ed8;margin-right:6px}
+.tag.phase{background:#fef3c7;color:#92400e}
+.pts li{color:#333}
+.lab{background:#f8fafc;border-left:3px solid #1d4ed8;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.hw{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:6px 0}
+.small{font-size:12.5px;color:#6b7280}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{border:1px solid #d1d5db;background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font-size:13.5px}
+.tabs button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.note{background:#eef2ff;border-left:3px solid #1d4ed8;padding:8px 12px;border-radius:6px;font-size:13.5px;margin:10px 0}
+</style></head><body>
+<div class="wrap">
+<h1>提示词 · 5 个岗位方向 · 每个 6 周</h1>
+<p class="lead">2027-01-18 起 · 每个方向 6 周 × 每周 2 小时 · 模式和安全板块一样：每周一课 + 一份要交的东西</p>
+<div class="bar"><i id="bar"></i></div>
+<div class="stat" id="stat"></div>
+<div class="tabs" id="tabs"></div>
+<div class="note">先选一个方向（推荐「软件开发」或「AI 应用」），一次只走一条线，别五个一起开。勾保存在本机浏览器。</div>
+<div id="weeks"></div>
+<h2>通用课程（所有方向都看）</h2>
+<div class="card">
+<ul>
+<li><a href="https://learnprompting.org/docs/intro" target="_blank" rel="noopener">Learn Prompting</a>（开源免费，最完整）</li>
+<li><a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener">OpenAI · Prompt Engineering Guide</a></li>
+<li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Anthropic · Prompt Engineering</a></li>
+<li><a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank" rel="noopener">DeepLearning.AI · ChatGPT Prompt Engineering for Developers</a>（免费）</li>
+</ul></div>
+</div>
+<script>window.__TRACKS__ = {"软件开发": [{"title": "提示词骨架：角色 / 背景 / 任务 / 约束 / 输出格式", "course": [["Learn Prompting · Basics", "https://learnprompting.org/docs/intro"], ["OpenAI · Prompt engineering", "https://platform.openai.com/docs/guides/prompt-engineering"]], "points": ["六个要素：角色、背景、任务、输入、约束、输出格式", "为什么要给示例（few-shot）", "输出格式写成 JSON / 表格更可控"], "tasks": ["同一需求写 3 个版本提示词，对比输出差异", "把过程记在 GitHub 仓库 prompts-lab/01.md"]}, {"title": "需求 → 接口 → 代码", "course": [["Anthropic · 提示词工程文档", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"]], "points": ["把需求拆成输入、输出、边界", "约束要写：语言版本、复杂度、不能用的库", "先让模型给接口再写实现"], "tasks": ["用提示词生成一个小工具（CSV → JSON）", "记录 3 次迭代：哪句话改了什么输出"]}, {"title": "Code Review：让 AI 找 bug 与边界", "course": [["OpenAI · Prompt engineering（Code 部分）", "https://platform.openai.com/docs/guides/prompt-engineering"]], "points": ["给它明确的检查清单：空输入、越界、异常", "要求「列出问题 + 行号 + 修复建议」", "不信它说的，自己跑一遍验证"], "tasks": ["用提示词审查自己一份旧作业", "写出 3 条真实存在的问题并修复"]}, {"title": "调试：报错 → 假设 → 最小复现 → 验证", "course": [["Learn Prompting · 常见模式", "https://learnprompting.org/docs/intro"]], "points": ["贴完整报错和最小代码", "要求它列 3 个假设，而不是直接改代码", "一次只验证一个假设"], "tasks": ["拿一个真实报错走完这 4 步并写成记录"]}, {"title": "测试用例生成与边界覆盖", "course": [["Anthropic · 提示词工程文档", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"]], "points": ["按等价类、边界值、异常路径让它列用例", "输出成表格：输入 / 期望 / 理由", "生成后再自己补 3 条它没给的"], "tasks": ["给前两周的工具生成测试并跑通"]}, {"title": "作品：提示词库 + 复盘", "course": [["DeepLearning.AI · Prompt Engineering（免费）", "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/"]], "points": ["把 5 周的提示词整理成 prompts/ 目录", "每篇写：用了什么、改了什么、效果如何", "README 写清使用说明"], "tasks": ["GitHub 提交 prompts-lab 仓库 + 1 篇 800 字复盘"]}], "AI 应用": [{"title": "系统提示词与角色设定", "course": [["Learn Prompting · Basics", "https://learnprompting.org/docs/intro"], ["Anthropic · System Prompts", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"]], "points": ["system vs user 的分工", "角色设定要含边界和不做什么", "输出格式与拒答规则"], "tasks": ["给你自己的 AI 助手写一份系统提示词并测试 5 个问题"]}, {"title": "RAG：上下文注入、引用、拒答", "course": [["OpenAI · RAG 与提示工程", "https://platform.openai.com/docs/guides/prompt-engineering"]], "points": ["把检索结果按 id 编号喂进去", "要求引用 id、找不到就说不确定", "上下文长度与截断策略"], "tasks": ["写一个 RAG 提示词模板：能引用、能拒答", "用 5 个问题测它会不会胡编"]}, {"title": "工具调用（function calling）", "course": [["Anthropic · 工具使用", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"]], "points": ["什么情况下调用工具、什么时候直接回答", "参数 JSON schema 要写清", "调用失败时怎么让它重试"], "tasks": ["给一个「查天气 + 算数」的工具写调用提示并测通"]}, {"title": "Agent 提示词：规划 → 执行 → 反思", "course": [["Learn Prompting · 高级模式", "https://learnprompting.org/docs/intro"]], "points": ["ReAct 思路：想一步、做一步、看结果", "失败时如何自我纠正", "设置停止条件，防止死循环"], "tasks": ["写一个 3 步规划提示词，跑通一次"]}, {"title": "评测集与 A/B 对比", "course": [["OpenAI · 提示词评测方法", "https://platform.openai.com/docs/guides/prompt-engineering"]], "points": ["20 条固定测试题 + 评分表", "同一题两个版本提示词对比", "把通过率记下来"], "tasks": ["做 20 条评测集，出一张对比表"]}, {"title": "作品：原型提示词库 + 评测报告", "course": [["DeepLearning.AI · Prompt Engineering（免费）", "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/"]], "points": ["把 5 周成果整理成 prompts-ai/ 目录", "评测报告：换了什么、提升多少", "写明适用场景与风险"], "tasks": ["GitHub 提交 prompts-ai 仓库 + 评测报告"]}], "安全": [{"title": "安全场景提示词：能做什么、不能做什么", "course": [["Learn Prompting · Basics", "https://learnprompting.org/docs/intro"]], "points": ["只做防御性用途：审计、检查单、培训", "不能让 AI 帮找未授权目标", "输出要能人工核验"], "tasks": ["写一份「安全提示词使用边界」清单（10 条）"]}, {"title": "威胁建模（STRIDE）", "course": [["Anthropic · 提示词工程文档", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"]], "points": ["给架构图和流程，让它按 STRIDE 列威胁", "每个威胁要写攻击面与影响", "按风险排序"], "tasks": ["对自己的一个项目做一次 STRIDE 建模"]}, {"title": "代码审计提示（CWE 清单）", "course": [["OpenAI · Prompt engineering", "https://platform.openai.com/docs/guides/prompt-engineering"]], "points": ["要求输出：文件 / 行号 / CWE 编号 / 修复", "区分「确定」和「可疑」", "每条漏洞要给出验证方法"], "tasks": ["用提示词审一个开源小项目的 3 个文件"]}, {"title": "日志与告警分析", "course": [["Anthropic · 提示词工程文档", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"]], "points": ["告警降噪：让 AI 归类并给置信度", "输出成：时间 / 来源 / 判断 / 下一步", "敏感信息脱敏后再喂"], "tasks": ["拿一段合成日志，让它归出 3 类事件"]}, {"title": "合规检查单（等保 / 网安法）", "course": [["网安法全文（中央网信办）", "https://www.cac.gov.cn/2021-06/11/c_1624994566919140.htm"]], "points": ["让它按等保要求列检查单", "不能把法条当判断依据，必须人工核对原文", "输出成可执行的清单"], "tasks": ["做一份 10 项检查单 + 每项写明法条依据"]}, {"title": "作品：安全评估报告（AI 起草 + 人工核验）", "course": [["OWASP Top 10", "https://owasp.org/www-project-top-ten/"]], "points": ["报告结构：范围 / 方法 / 发现 / 修复 / 附录", "注明哪些是 AI 生成、哪些人工验证", "红线：只测自己或授权的环境"], "tasks": ["GitHub 提交一份安全评估报告 + 提示词模板"]}], "数据": [{"title": "数据分析提示词基础", "course": [["Learn Prompting · Basics", "https://learnprompting.org/docs/intro"]], "points": ["先给表结构，再提问题", "要求输出步骤 + 结果 + 置信度", "数据里 PII 要脱敏"], "tasks": ["用一份 CSV 写 3 个分析问题并让 AI 回答"]}, {"title": "自然语言 → SQL", "course": [["OpenAI · Prompt engineering", "https://platform.openai.com/docs/guides/prompt-engineering"]], "points": ["表结构、字段含义、示例数据三件套", "让它写 SQL 并解释每一步", "要自己跑一遍验证结果"], "tasks": ["对一个示例库写 5 条 SQL 并验证"]}, {"title": "数据清洗：缺失 / 异常 / 重复", "course": [["Anthropic · 提示词工程文档", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"]], "points": ["让它先给清洗方案，再写代码", "说明每步处理的理由和影响", "保留原始数据副本"], "tasks": ["对一份脏数据写清洗脚本并输出前后对比"]}, {"title": "图表解读与结论", "course": [["Learn Prompting · 常见模式", "https://learnprompting.org/docs/intro"]], "points": ["给图表 / 数据 + 问题，要求结论带证据", "区分相关与因果", "让它给置信度和反面解释"], "tasks": ["选 2 张图，各写 200 字解读并标出不确定"]}, {"title": "指标定义与口径对齐", "course": [["OpenAI · Prompt engineering", "https://platform.openai.com/docs/guides/prompt-engineering"]], "points": ["同一个「活跃用户」有几种口径", "让它列出可能的定义差异", "输出成口径表"], "tasks": ["写一张 3 个指标的「口径对齐表」"]}, {"title": "作品：一份数据分析报告", "course": [["DeepLearning.AI · Prompt Engineering（免费）", "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/"]], "points": ["问题 → 数据 → 方法 → 结论 → 局限", "SQL 与提示词放在附录", "结论要能被数据支撑"], "tasks": ["GitHub 提交分析报告 + SQL 脚本"]}], "产品": [{"title": "用户研究提示词基础", "course": [["Learn Prompting · Basics", "https://learnprompting.org/docs/intro"]], "points": ["先给目标用户和场景，再提问题", "让 AI 追问而不是直接给结论", "输出要能落地成动作"], "tasks": ["给一个校园场景写用户画像提示词并跑 3 轮"]}, {"title": "用户访谈提纲", "course": [["Anthropic · 提示词工程文档", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"]], "points": ["开放题为主、避免诱导性提问", "每个问题后面准备 2 个追问", "要区分事实问题与假设问题"], "tasks": ["写一份 10 题的访谈提纲 + 追问库"]}, {"title": "需求 → PRD", "course": [["OpenAI · Prompt engineering", "https://platform.openai.com/docs/guides/prompt-engineering"]], "points": ["PRD 模板：背景 / 目标 / 范围 / 流程 / 验收", "让它补边界情况", "把「不做什么」写清楚"], "tasks": ["写一份一页 PRD"]}, {"title": "竞品分析矩阵", "course": [["Learn Prompting · 常见模式", "https://learnprompting.org/docs/intro"]], "points": ["维度先定：价格 / 功能 / 用户 / 评价", "要求列出信息来源", "别让它编数据，要自己核实"], "tasks": ["做一张 3 个竞品的矩阵表"]}, {"title": "用户反馈归类与优先级", "course": [["Anthropic · 提示词工程文档", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"]], "points": ["把 50 条反馈归类成 5 类", "按频次 × 影响排优先级", "保留原话作为证据"], "tasks": ["拿真实或合成的 30 条反馈做一次归类"]}, {"title": "作品：一页 PRD + 用户旅程", "course": [["DeepLearning.AI · Prompt Engineering（免费）", "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/"]], "points": ["把 5 周产出整理成一页作品", "写明方法、数据来源与局限", "README 写使用说明"], "tasks": ["GitHub 提交 prd.md + 用户旅程图"]}]};</script>
+<script>
+(function () {
+  var TRACKS = window.__TRACKS__;
+  var KEY = 'prompt-course-v1';
+  var curTrack = localStorage.getItem(KEY + '-track') || Object.keys(TRACKS)[0];
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var tabBox = document.getElementById('tabs');
+  var box = document.getElementById('weeks');
+  var bar = document.getElementById('bar');
+  var stat = document.getElementById('stat');
+  function total(){ var n = 0; Object.keys(TRACKS).forEach(function(t){ n += TRACKS[t].length; }); return n; }
+  function count(){ return Object.keys(st).filter(function(k){ return st[k]; }).length; }
+  function refresh(){ var n = count(); bar.style.width = (n * 100 / total()).toFixed(1) + '%'; stat.textContent = '已完成 ' + n + ' / ' + total() + ' 个勾'; }
+  function renderTabs(){
+    var h = '';
+    Object.keys(TRACKS).forEach(function(t){
+      h += '<button data-t="' + t + '"' + (t === curTrack ? ' class="on"' : '') + '>' + t + '</button>';
+    });
+    tabBox.innerHTML = h;
+    tabBox.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){ curTrack = b.getAttribute('data-t'); localStorage.setItem(KEY + '-track', curTrack); renderTabs(); renderWeeks(); });
+    });
+  }
+  function renderWeeks(){
+    var arr = TRACKS[curTrack];
+    var h = '';
+    arr.forEach(function (w, i) {
+      var k = curTrack + '|' + i;
+      var on = st[k] ? ' checked' : '';
+      h += '<details><summary>第 ' + (i + 1) + ' 周 · ' + w.title + '</summary>';
+      h += '<div><b>课程：</b>';
+      w.course.forEach(function(c){ h += '<a href="' + c[1] + '" target="_blank" rel="noopener">' + c[0] + '</a> · '; });
+      h += '</div>';
+      h += '<ul class="pts">';
+      w.points.forEach(function(p){ h += '<li>' + p + '</li>'; });
+      h += '</ul><div class="small"><b>这周要交的：</b></div>';
+      w.tasks.forEach(function(t){ h += '<div class="lab">' + t + '</div>'; });
+      h += '<label class="chk"><input type="checkbox" data-k="' + k + '"' + on + '><span>这周完成</span></label></details>';
+    });
+    box.innerHTML = h;
+    box.querySelectorAll('input[data-k]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var k = cb.getAttribute('data-k');
+        if (cb.checked) st[k] = 1; else delete st[k];
+        save(); refresh();
+      });
+    });
+  }
+  renderTabs(); renderWeeks(); refresh();
+})();
+</script>
+</body></html>

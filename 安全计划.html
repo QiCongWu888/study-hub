@@ -1,254 +1,123 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>安全之路 · 48 周计划</title>
+<title>安全课程计划 · 24 周</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f6f8;color:#1f2328;font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:16px 16px 70px}
-a{color:#1a5fb4;text-decoration:none}
-h1{font-size:23px;margin:8px 0 4px}
-.sub{color:#6b7280;font-size:13px;margin-bottom:14px}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.nav a{padding:7px 13px;border:1px solid #e3e6ea;border-radius:999px;background:#fff;font-size:13.5px}
-.nav a.on{background:#1a5fb4;color:#fff;border-color:#1a5fb4}
-.card{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
-h2{font-size:17px;margin:26px 0 8px;padding-left:9px;border-left:4px solid #1a5fb4}
-.big{font-size:26px;font-weight:700;letter-spacing:.5px}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.dim{color:#6b7280;font-size:13px}
-.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:#eaf1fb;color:#1c4f8f;margin-left:6px}
-.pill.g{background:#e6f4ea;color:#1a7f37}
-.bar{height:9px;background:#eef1f5;border-radius:99px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#22c55e);width:0}
-.blk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #f0f2f5}
-.blk:first-of-type{border-top:0}
-.blk input{margin-top:4px;width:17px;height:17px;cursor:pointer}
-.blk .t{font-weight:600;font-variant-numeric:tabular-nums;min-width:96px}
-.blk .b{flex:1}
-.blk .k{font-size:11.5px;color:#6b7280}
-.blk.done .b .x{color:#9aa1ab;text-decoration:line-through}
-.wk{display:flex;gap:10px;padding:7px 0;border-top:1px solid #f0f2f5;font-size:14px}
-.wk:first-of-type{border-top:0}
-.wk .w{min-width:44px;color:#9aa1ab;font-variant-numeric:tabular-nums}
-.wk.now{background:#f4f8ff;border-radius:8px;padding:7px 8px;margin:0 -8px}
-.wk.now .w{color:#1a5fb4;font-weight:700}
-details{border:1px solid #e3e6ea;border-radius:10px;background:#fff;margin:8px 0;padding:8px 14px}
-summary{cursor:pointer;font-weight:600;font-size:14.5px}
-table{border-collapse:collapse;width:100%;margin:6px 0;font-size:13.5px}
-th,td{border:1px solid #e3e6ea;padding:6px 8px;text-align:left;vertical-align:top}
-th{background:#f5f6f8}
-button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #d7dbe0;border-radius:8px;background:#fff;cursor:pointer}
-.labbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.labbox .n{font-size:22px;font-weight:700;color:#1a5fb4;font-variant-numeric:tabular-nums}
-.rule{margin:8px 0}
-.rule b{display:block;font-size:14px}
-.rule span{color:#4b5563;font-size:13.5px}
-.earnhd{font-weight:600;font-size:14px;margin:16px 0 4px;padding-left:8px;border-left:3px solid #1a5fb4}
-.tbl{font-size:13px}
-.rules{margin:4px 0 0 18px;padding:0}
-.rules li{margin:3px 0;font-size:13.5px;color:#374151}
-.tip{font-size:13px;color:#4b5563;background:#f4f8ff;border:1px solid #d8e5f8;border-radius:8px;padding:8px 12px;margin-top:12px}
-.pill.g{background:#e6f4ea;color:#1a7f37}
-.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#9a3412;margin:10px 0}
-@media(max-width:620px){h1{font-size:20px}.blk .t{min-width:80px}}
-</style></head><body><div class="wrap">
-<div class="nav">
-  <a href="index.html">← 回总站</a>
-  <a class="on" href="安全计划.html">安全计划</a>
-  <a href="学习进度.html">学习进度</a>
-  <a href="每日5行.html">每日 5 行</a>
-</div>
-<h1>Web 安全 · 48 周</h1>
-<div class="sub" id="sub"></div>
-
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#1a1a1a;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:26px;margin:0 0 6px}
+.lead{color:#555;font-size:13.5px;margin:6px 0 12px}
+.bar{height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:#1d4ed8;transition:width .3s}
+.stat{font-size:13px;color:#555;margin-bottom:10px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;margin:10px 0}
+.card.now{border-color:#1d4ed8;background:#f8fbff}
+h2{font-size:18px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #1d4ed8}
+details{background:#fff;border:1px solid #e5e7eb;border-radius:10px;margin:8px 0;padding:8px 12px}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}
+a{color:#1d4ed8;text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#eef2ff;color:#1d4ed8;margin-right:6px}
+.tag.phase{background:#fef3c7;color:#92400e}
+.pts li{color:#333}
+.lab{background:#f8fafc;border-left:3px solid #1d4ed8;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.hw{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:6px 0}
+.small{font-size:12.5px;color:#6b7280}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{border:1px solid #d1d5db;background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font-size:13.5px}
+.tabs button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.note{background:#eef2ff;border-left:3px solid #1d4ed8;padding:8px 12px;border-radius:6px;font-size:13.5px;margin:10px 0}
+</style></head><body>
+<div class="wrap">
+<h1>Web 安全 · 24 周课程计划</h1>
+<p class="lead">2027-01-18 开始 · 寒假 6 周（每周 6 小时）+ 学期 18 周（每周 4 小时） · 主线 PortSwigger Web Security Academy（免费网页课 + 自动验收 lab）</p>
+<div class="bar"><i id="bar"></i></div>
+<div class="stat" id="stat"></div>
+<div id="todaybox"></div>
+<div class="note">今天只看「今天这块」和「本周主题」；下面的 24 周列表点开当详情。勾保存在这台电脑的浏览器里。</div>
+<h2>全部 24 周</h2>
+<div id="weeks"></div>
+<h2>规矩</h2>
 <div class="card">
-  <div class="row"><div><span class="big" id="weekNo">--</span></div>
-  <div class="dim" id="phaseName"></div></div>
-  <div class="bar"><i id="wbar"></i></div>
-  <div class="dim" id="phaseGoal"></div>
+<ul>
+<li>每周只开一个主题：看完课再做 lab，别跳。</li>
+<li>lab 卡住 30 分钟就看提示，看完合上自己重做。</li>
+<li>每篇 writeup 必须写：请求、响应、利用链、修复。</li>
+<li>只打 PortSwigger 靶场、DVWA、Juice Shop、CTF 这些合法环境；不碰真实站点。</li>
+</ul></div>
 </div>
-
-<h2>今天</h2>
-<div class="card" id="today"></div>
-
-<h2>本周</h2>
-<div class="card" id="week"></div>
-
-<h2>进度与奖励</h2>
-<div class="card">
-  <div class="labbox">
-    <span class="dim">已完成 lab</span>
-    <span class="n" id="labN">0</span>
-    <button onclick="addLab(1)">+1</button>
-    <button onclick="addLab(-1)">−1</button>
-  </div>
-  <div class="bar"><i id="labbar"></i></div>
-  <div class="dim" id="nextRw" style="margin-bottom:10px"></div>
-
-  <div class="earnhd">奖励从哪来：只花自己赚的钱</div>
-  <table class="tbl">
-    <tr><th>来源</th><th>做什么</th><th>预期金额</th><th>多久能到</th></tr>
-    <tbody id="earnSrc"></tbody>
-  </table>
-
-  <div class="earnhd">里程碑：不是奖品，是赚钱的资格</div>
-  <table class="tbl">
-    <tr><th>lab</th><th>解锁什么</th><th>说明</th></tr>
-    <tbody id="earnMs"></tbody>
-  </table>
-
-  <div class="earnhd">四条规矩</div>
-  <ul id="earnRules" class="rules"></ul>
-  <div class="tip">每笔收入记进外快账本：到账 ×30% 奖励自己，70% 存着买设备 / 报证书。</div>
-</div>
-
-<h2>48 周路线</h2>
-<div id="phases"></div>
-
-<h2>资源</h2>
-<div class="card" id="res"></div>
-
-<h2>规则（含合规红线）</h2>
-<div class="warn">只打授权靶场和你自己名下的资产；SRC 只测官方声明范围。未授权测试在国内属违法（《网络安全法》《刑法》285/286 条），别拿未来赌一时手痒。</div>
-<div class="card" id="rules"></div>
-
-<div class="card dim" id="foot"></div>
-</div>
-<script src="plan-data.js"></script>
+<script>window.__PLAN__ = {"start": "2027-01-18", "total": 24, "weeks": [{"w": 1, "range": "01-18 ~ 01-24", "phase": "0 · 地基", "theme": "HTTP 与抓包", "hours": 6, "course": [["MDN · HTTP 概览", "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Overview"], ["PortSwigger · Getting started", "https://portswigger.net/web-security/getting-started"]], "points": ["HTTP 请求/响应四要素：方法、路径、头、体", "Cookie / Session 怎么保持登录", "DevTools → Network 能看到什么", "代理（Burp）为什么能拦到 HTTPS 流量"], "labs": ["装 Burp Suite 社区版 + FoxyProxy（或内置浏览器），抓到 3 个请求", "把 1 个请求发到 Repeater 重放，改一个参数看响应", "GitHub 新建仓库 web-security-lab，README 写 3 条观察"], "hw": "GitHub 提交 README.md：3 条 HTTP 观察（截图 + 一句话结论）", "check": "Burp 能拦包并重放；README 有 3 条记录", "slots": {"2": "看课（1.5h）", "4": "做 lab（1.5h）", "6": "看课 + 做 lab（2h）", "0": "写 writeup + 复盘（1h）"}}, {"w": 2, "range": "01-25 ~ 01-31", "phase": "0 · 地基", "theme": "Burp 三件套 + OWASP Top 10", "hours": 6, "course": [["PortSwigger · Getting started（代理/重放/入侵）", "https://portswigger.net/web-security/getting-started"], ["OWASP Top 10 中文", "https://owasp.org/www-project-top-ten/"]], "points": ["Proxy 拦包改包、Repeater 反复调、Intruder 跑字典", "Top 10 每一条对应哪些岗位在查", "扫描器能做什么、不能替代什么"], "labs": ["Burp 改包 3 次，观察响应差异", "Intruder 对登录接口跑一次常见口令字典（自己的靶场）"], "hw": "在 GitHub 写 intruder-notes.md：Intruder 的 3 个使用注意", "check": "能独立用 Burp 拦包改包；知道扫描器不是万能", "slots": {"2": "看课（1.5h）", "4": "做 lab（1.5h）", "6": "看课 + 做 lab（2h）", "0": "写 writeup + 复盘（1h）"}}, {"w": 3, "range": "02-01 ~ 02-07", "phase": "1 · Web 核心", "theme": "信息泄露", "hours": 6, "course": [["PortSwigger · Information disclosure", "https://portswigger.net/web-security/information-disclosure"]], "points": ["常见泄露点：备份文件、注释、错误页、Git 泄露、robots.txt", "为什么错误信息会给攻击者指路", "修复：统一错误页、去掉调试信息"], "labs": ["做该主题全部 Apprentice labs", "至少 2 个 Practitioner lab"], "hw": "writeup-01：选 1 个 lab，写清请求、响应、利用链、修复", "check": "5 个 lab 标 solved；writeup 有复现步骤", "slots": {"2": "看课（1.5h）", "4": "做 lab（1.5h）", "6": "看课 + 做 lab（2h）", "0": "写 writeup + 复盘（1h）"}}, {"w": 4, "range": "02-08 ~ 02-14", "phase": "1 · Web 核心", "theme": "认证漏洞", "hours": 6, "course": [["PortSwigger · Authentication", "https://portswigger.net/web-security/authentication"]], "points": ["用户名枚举、口令爆破、多因素认证绕过", "密码重置的常见缺陷（token 可猜、逻辑跳步）", "会话保持：Cookie 属性 Secure/HttpOnly/SameSite"], "labs": ["该主题 Apprentice labs 全做", "至少 2 个 Practitioner lab"], "hw": "writeup-02：认证漏洞 1 个 + 修复建议（≤ 400 字）", "check": "labs 标 solved；能说清一种重置流程的漏洞", "slots": {"2": "看课（1.5h）", "4": "做 lab（1.5h）", "6": "看课 + 做 lab（2h）", "0": "写 writeup + 复盘（1h）"}}, {"w": 5, "range": "02-15 ~ 02-21", "phase": "1 · Web 核心", "theme": "SQL 注入（一）", "hours": 6, "course": [["PortSwigger · SQL injection", "https://portswigger.net/web-security/sql-injection"]], "points": ["', --, OR 1=1 的原理；字符型 vs 数字型", "用 UNION 取数据；ORDER BY 测列数", "为什么注入能读到数据库结构"], "labs": ["Apprentice SQLi labs（前 5 个）"], "hw": "writeup-03：完整写一个 UNION 注入过程（含 payload 解释）", "check": "能独立手工注入；不依赖 sqlmap", "slots": {"2": "看课（1.5h）", "4": "做 lab（1.5h）", "6": "看课 + 做 lab（2h）", "0": "写 writeup + 复盘（1h）"}}, {"w": 6, "range": "02-22 ~ 02-28", "phase": "1 · Web 核心", "theme": "SQL 注入（二）+ 寒假复盘", "hours": 6, "course": [["PortSwigger · SQL injection（盲注部分）", "https://portswigger.net/web-security/sql-injection"]], "points": ["盲注：布尔条件、时间延时、报错", "第二道防线：参数化查询", "寒假 6 周复盘：完成率、卡点、下学期排法"], "labs": ["挑 2 个 Practitioner(blind) labs"], "hw": "寒假总复盘：GitHub 写 01-review.md（完成率 / 最大卡点 / 下学期要补的）", "check": "寒假目标：仓库有 5 篇 writeup + 1 篇复盘", "slots": {"2": "看课（1.5h）", "4": "做 lab（1.5h）", "6": "看课 + 做 lab（2h）", "0": "写 writeup + 复盘（1h）"}}, {"w": 7, "range": "03-01 ~ 03-07", "phase": "1 · Web 核心", "theme": "访问控制", "hours": 4, "course": [["PortSwigger · Access control", "https://portswigger.net/web-security/access-control"]], "points": ["水平越权 / 垂直越权；IDOR", "前端隐藏 ≠ 后端鉴权", "修复：服务端校验 + 最小权限"], "labs": ["Apprentice labs 全做 + 1 个 Practitioner"], "hw": "writeup-04：IDOR 的发现与修复", "check": "能一眼看出哪些接口没做鉴权", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 8, "range": "03-08 ~ 03-14", "phase": "1 · Web 核心", "theme": "XSS（反射 / 存储）", "hours": 4, "course": [["PortSwigger · Cross-site scripting", "https://portswigger.net/web-security/cross-site-scripting"]], "points": ["反射型 / 存储型 / DOM 型三者的区别", "上下文：HTML、属性、JS 字符串里分别怎么转义", "CSP 是第二道防线"], "labs": ["该主题 Apprentice labs 6 个"], "hw": "writeup-05：存储型 XSS 的利用与修复", "check": "能在正确上下文里写出 payload", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 9, "range": "03-15 ~ 03-21", "phase": "1 · Web 核心", "theme": "XSS（DOM / CSP）", "hours": 4, "course": [["PortSwigger · DOM-based vulnerabilities", "https://portswigger.net/web-security/dom-based"]], "points": ["source → sink 模型", "DOM 型为什么服务端过滤拦不住", "CSP 的常见配置与绕过思路"], "labs": ["2 个 DOM 相关 lab + 1 个 CSP lab"], "hw": "writeup-06：DOM 型 XSS 一条链", "check": "能说清 source 和 sink 分别是什么", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 10, "range": "03-22 ~ 03-28", "phase": "1 · Web 核心", "theme": "CSRF", "hours": 4, "course": [["PortSwigger · CSRF", "https://portswigger.net/web-security/csrf"]], "points": ["状态改变接口 + 浏览器自动带 Cookie", "token 校验、SameSite、Referer 检查", "为什么 GET 接口不该改状态"], "labs": ["该主题 labs（Apprentice 全做）"], "hw": "writeup-07：CSRF 的 PoC 页面怎么写", "check": "能区分 CSRF 与 XSS 的应用场景", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 11, "range": "03-29 ~ 04-04", "phase": "1 · Web 核心", "theme": "SSRF", "hours": 4, "course": [["PortSwigger · SSRF", "https://portswigger.net/web-security/ssrf"]], "points": ["服务端替攻击者发请求；打内网/云元数据", "黑名单绕过的常见思路", "修复：白名单、禁止内网地址、禁止重定向"], "labs": ["该主题 Apprentice + 2 个 Practitioner"], "hw": "writeup-08：一次 SSRF 读内网的过程", "check": "能看懂内网地址与云元数据地址", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 12, "range": "04-05 ~ 04-11", "phase": "1 · Web 核心", "theme": "文件上传与路径遍历", "hours": 4, "course": [["PortSwigger · File upload", "https://portswigger.net/web-security/file-upload"], ["PortSwigger · Path traversal", "https://portswigger.net/web-security/file-path-traversal"]], "points": ["上传：后缀白名单、MIME、内容检测、Webshell", "路径遍历：../ 与编码绕过", "修复：重命名为随机名、存到非 Web 目录"], "labs": ["两个主题 Apprentice labs 各做几个"], "hw": "writeup-09：文件上传拿 Webshell 的完整步骤", "check": "知道上传点该检查哪 4 层", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 13, "range": "04-12 ~ 04-18", "phase": "1 · Web 核心", "theme": "命令注入与 XXE", "hours": 4, "course": [["PortSwigger · OS command injection", "https://portswigger.net/web-security/os-command-injection"], ["PortSwigger · XXE", "https://portswigger.net/web-security/xxe"]], "points": ["拼接命令的常见写法与分号、管道", "XXE：外部实体 + 文件系统读取", "为什么禁用外部实体实体解析"], "labs": ["两主题 Apprentice labs 各做几个"], "hw": "writeup-10：命令注入 / XXE 二选一", "check": "能识别危险的参数拼接", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 14, "range": "04-19 ~ 04-25", "phase": "1 · Web 核心", "theme": "反序列化入门", "hours": 4, "course": [["PortSwigger · Insecure deserialization", "https://portswigger.net/web-security/deserialization"]], "points": ["序列化格式与信任边界", "PHP/Java 反序列化常见利用点（概念）", "修复：不反序列化不可信数据 + 白名单类"], "labs": ["该主题 2 个 Apprentice lab"], "hw": "writeup-11：反序列化漏洞原理 300 字", "check": "能解释它为什么比注入更危险", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 15, "range": "04-26 ~ 05-02", "phase": "1 · Web 核心", "theme": "JWT 与 API 测试", "hours": 4, "course": [["PortSwigger · JWT attacks", "https://portswigger.net/web-security/jwt"], ["PortSwigger · API testing", "https://portswigger.net/web-security/api-testing"]], "points": ["JWT 三段结构与 alg=none、弱密钥", "API 测试：隐藏参数、HTTP 方法、版本枚举", "越权测试要从哪几个点切入"], "labs": ["JWT 2 个 lab + API testing 1 个 lab"], "hw": "writeup-12：JWT 篡改拿管理员", "check": "能看懂 JWT 并用 Burp 改它", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 16, "range": "05-03 ~ 05-09", "phase": "1 · Web 核心", "theme": "CORS / 点击劫持 / WebSocket", "hours": 4, "course": [["PortSwigger · CORS", "https://portswigger.net/web-security/cors"], ["PortSwigger · Clickjacking", "https://portswigger.net/web-security/clickjacking"], ["PortSwigger · WebSockets", "https://portswigger.net/web-security/websockets"]], "points": ["CORS 配置错误怎么成漏洞", "点击劫持：透明 iframe + 诱导点击", "WebSocket 跨域握手问题"], "labs": ["每个主题各 1 个 lab"], "hw": "writeup-13：三个主题挑一个写", "check": "能看懂响应头里的 CORS 配置", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 17, "range": "05-10 ~ 05-16", "phase": "1 · Web 核心", "theme": "请求走私与缓存投毒（了解）", "hours": 4, "course": [["PortSwigger · Request smuggling", "https://portswigger.net/web-security/request-smuggling"], ["PortSwigger · Web cache poisoning", "https://portswigger.net/web-security/web-cache-poisoning"]], "points": ["HTTP 请求边界与 CL/TE 冲突", "缓存键、缓存投毒与缓存欺骗", "先进概念：先理解，不强求 labs"], "labs": ["看懂原理即可；能做 1 个基础 lab 更好"], "hw": "writeup-14：用自己的话解释请求走私", "check": "能讲清 CL/TE 不一致为什么被利用", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 18, "range": "05-17 ~ 05-23", "phase": "1 · Web 核心", "theme": "竞态条件 + GraphQL", "hours": 4, "course": [["PortSwigger · Race conditions", "https://portswigger.net/web-security/race-conditions"], ["PortSwigger · GraphQL", "https://portswigger.net/web-security/graphql"]], "points": ["并发窗口：先发多请求再比较结果", "GraphQL：查询、内省、批量绕过", "这对第 2 阶段的漏洞复现很有用"], "labs": ["竞态 1 个 lab + GraphQL 1 个 lab"], "hw": "writeup-15：本周两个主题各 1 段总结", "check": "阶段 1 结束：GitHub 有 15 篇 writeup", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 19, "range": "05-24 ~ 05-30", "phase": "2 · 实战", "theme": "DVWA 全关卡（Low → Medium）", "hours": 4, "course": [["DVWA（开源源码靶场）", "https://github.com/digininja/DVWA"]], "points": ["用 Docker 起 DVWA：Low 做一遍，Medium 再一遍", "同一漏洞在低/中两档的差别", "每关记录：payload → 响应 → 修复方式"], "labs": ["Low 关卡全通；Medium 至少 8 关"], "hw": "GitHub 提交 dvwa.md：每关一行（漏洞、payload、修复）", "check": "能独立把 DVWA 起起来并打通 Low", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 20, "range": "05-31 ~ 06-06", "phase": "2 · 实战", "theme": "OWASP Juice Shop 30 挑战", "hours": 4, "course": [["Juice Shop（开源靶场）", "https://github.com/juice-shop/juice-shop"]], "points": ["真实业务里的组合漏洞", "挑战分类：XSS / 越权 / 注入 / 逻辑", "用 Burp 抓流量的习惯"], "labs": ["完成 30 个挑战 + 记录所用技巧"], "hw": "GitHub 提交 juice-shop.md：30 挑战目录表", "check": "挑战记录里有漏洞类型和 payload", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 21, "range": "06-07 ~ 06-13", "phase": "2 · 实战", "theme": "CTF：BUUCTF Web 10 题", "hours": 4, "course": [["BUUCTF", "https://buuoj.cn/"]], "points": ["CTF 和工程漏洞的区别", "常见 Web 题型：源码泄露、文件包含、命令执行", "时间分配：30 分钟卡住就看题解，看完自己重做"], "labs": ["10 道 Web 题，全部自己重做一遍"], "hw": "GitHub 提交 ctf.md：10 题的题解 + 关键 payload", "check": "10 题有题解；重做能过", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 22, "range": "06-14 ~ 06-20", "phase": "3 · 作品", "theme": "漏洞报告与作品集", "hours": 4, "course": [["怎么写漏洞报告（模板）", ""]], "points": ["报告六段：标题 / 摘要 / 复现 / 影响 / 修复 / 证据", "GitHub 仓库结构：README + writeups/ + reports/", "作品集是找实习时最硬的证据"], "labs": ["选 3 个做过的 lab 写完整报告（含影响与修复）"], "hw": "GitHub 提交 3 份报告 + 仓库 README 目录", "check": "不看你的解释，别人照报告能复现", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 23, "range": "06-21 ~ 06-27", "phase": "3 · 作品", "theme": "工具链：ffuf / gobuster / nuclei", "hours": 4, "course": [["nuclei 项目（开源）", "https://github.com/projectdiscovery/nuclei"], ["ffuf 项目（开源）", "https://github.com/ffuf/ffuf"]], "points": ["被动采集 vs 主动扫描", "只扫自己靶场/授权范围（合规红线）", "写第一个 nuclei 模板（自己靶场）"], "labs": ["在 DVWA 上跑一次目录扫描 + 一个 nuclei 模板"], "hw": "GitHub 提交 tooling.md：命令 + 输出说明", "check": "能说清每个参数在干什么", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}, {"w": 24, "range": "06-28 ~ 07-04", "phase": "4 · 求职", "theme": "求职对照 + 下学期计划", "hours": 4, "course": [["安全运营 / 等保测评 岗位要求（智联/猎聘）", ""]], "points": ["抄 3 条 JD 的 10 项要求，自己打分", "大一暑假该补什么：证书、项目、实习", "下学期计划：二选一（安全方向 / Web 开发）"], "labs": ["做一张「岗位要求 ↔ 我的现状 ↔ 缺口」表"], "hw": "GitHub 提交 career.md：3 条 JD 对照表 + 下学期计划", "check": "表里有真实 JD 原文", "slots": {"3": "看课（1.5h）", "6": "做 lab（1.5h）", "0": "writeup（1h）"}}]};</script>
 <script>
-var P = window.SEC_PLAN;
-var KEY = 'sec-plan-v1';
-var st = {done:{}, labs:0};
-try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); st.done = o.done || {}; st.labs = o.labs || 0; } catch(e){}
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
-function pad(n){ return (n<10?'0':'')+n; }
-function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
-function parseYmd(s){ var p=s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
-function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
-function dayDiff(a,b){ return Math.round((b-a)/86400000); }
-var WD = '日一二三四五六';
-
-var START = parseYmd(P.start);
-var today = new Date(); today.setHours(0,0,0,0);
-var idx = dayDiff(START, today);
-var week = Math.floor(idx/7) + 1;
-if (week < 1) week = 1;
-if (week > P.totalWeeks) week = P.totalWeeks;
-var dow = today.getDay();
-var wk = P.weeks[week-1];
-
-document.getElementById('sub').textContent = '起算 ' + P.start + '（第 1 周周一）· 每周 6–8 小时 · 主线 Web 安全（PortSwigger）';
-document.getElementById('weekNo').textContent = '第 ' + week + ' / ' + P.totalWeeks + ' 周';
-var ph = P.phases.filter(function(x){ return week>=x.weeks[0] && week<=x.weeks[1]; })[0] || {};
-document.getElementById('phaseName').textContent = ph.name || '';
-document.getElementById('phaseGoal').textContent = '本周主题：' + wk.theme;
-document.getElementById('wbar').style.width = Math.round(week*100/P.totalWeeks) + '%';
-
-(function(){
-  var wins = (P.windows[String(dow)] || []);
-  var box = document.getElementById('today');
-  if (!wins.length) {
-    box.innerHTML = '<div class="dim">今天（周' + WD[dow] + '）没有排块——满课日，只要求睡前看 1 分钟今天的笔记。</div>';
-    return;
+(function () {
+  var PLAN = window.__PLAN__;
+  var KEY = 'sec-course-v1';
+  var box = document.getElementById('weeks');
+  var todayBox = document.getElementById('todaybox');
+  var bar = document.getElementById('bar');
+  var stat = document.getElementById('stat');
+  var WD = ['日','一','二','三','四','五','六'];
+  function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  var now = new Date(); now.setHours(0,0,0,0);
+  var start = new Date(PLAN.start + 'T00:00:00');
+  var idx = Math.floor((now - start) / 86400000);
+  var curWeek = idx < 0 ? 0 : Math.min(PLAN.weeks.length, Math.floor(idx / 7) + 1);
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function count(){ return Object.keys(st).filter(function(k){return st[k];}).length; }
+  function refresh(){
+    var n = count();
+    bar.style.width = (n * 100 / PLAN.total).toFixed(1) + '%';
+    stat.textContent = '已完成 ' + n + ' / ' + PLAN.total + ' 个勾';
   }
-  var list = st.done[ymd(today)] || [];
-  var h = '<div class="dim" style="margin-bottom:6px">' + ymd(today) + ' 周' + WD[dow] + ' · 本周主题：' + wk.theme + '</div>';
-  wins.forEach(function(w, i){
-    var on = list.indexOf(String(i)) >= 0;
-    h += '<div class="blk' + (on?' done':'') + '">' +
-         '<input type="checkbox"' + (on?' checked':'') + ' onchange="tick(this)" data-i="' + i + '">' +
-         '<div class="t">' + pad(w[0]) + ':' + pad(w[1]) + '<div class="k">' + w[2] + ' 分钟</div></div>' +
-         '<div class="b"><div class="x">' + w[3] + ' · ' + w[4] + '</div>' +
-         '<div class="k">' + wk.act + '</div></div></div>';
-  });
-  box.innerHTML = h;
-})();
-
-function tick(el){
-  var d = ymd(today), i = el.getAttribute('data-i');
-  var list = st.done[d] || [];
-  var p = list.indexOf(i);
-  if (el.checked && p < 0) list.push(i);
-  if (!el.checked && p >= 0) list.splice(p, 1);
-  st.done[d] = list; save();
-  el.closest('.blk').classList.toggle('done', el.checked);
-}
-
-(function(){
-  var h = '';
-  for (var d = 0; d < 7; d++) {
-    var dt = addDays(today, d - dow);
-    var w2 = P.windows[String(dt.getDay())] || [];
-    var total = w2.reduce(function(a,b){ return a+b[2]; }, 0);
-    var doneN = (st.done[ymd(dt)] || []).length;
-    h += '<div class="wk"><div class="w">' + (dt.getMonth()+1) + '/' + dt.getDate() + '</div>' +
-         '<div style="flex:1">周' + WD[dt.getDay()] + ' · ' +
-         (w2.length ? (w2.length + ' 块 / ' + total + ' 分钟 · 完成 ' + doneN + '/' + w2.length) : '不排块') + '</div></div>';
-  }
-  h += '<div class="dim" style="margin-top:8px">周六周日各 3 块共 150 分钟，周五 50，周二/三/四各 25，周一不排 —— 合计约 6.5 小时。</div>';
-  document.getElementById('week').innerHTML = h;
-})();
-
-function addLab(n){ st.labs = Math.max(0, (st.labs||0) + n); save(); renderLabs(); }
-function renderLabs(){
-  var labs = st.labs || 0;
-  document.getElementById('labN').textContent = labs;
-  document.getElementById('labbar').style.width = Math.min(100, Math.round(labs)) + '%';
-
-  var nxt = null;
-  for (var i=0;i<P.earn.milestones.length;i++){
-    if (labs < P.earn.milestones[i][0]) { nxt = P.earn.milestones[i]; break; }
-  }
-  document.getElementById('nextRw').textContent = nxt
-    ? ('再打 ' + (nxt[0] - labs) + ' 个 lab → ' + nxt[1])
-    : '里程碑全部解锁，最后一条是：到账累计 ¥3000';
-
-  var s = '';
-  P.earn.sources.forEach(function(x){
-    s += '<tr><td><b>' + x[0] + '</b></td><td>' + x[1] + '</td><td>' + x[2] + '</td><td class="dim">' + x[3] + '</td></tr>';
-  });
-  document.getElementById('earnSrc').innerHTML = s;
-
-  var m = '';
-  P.earn.milestones.forEach(function(x){
-    var got = labs >= x[0];
-    m += '<tr><td><b>' + x[0] + '</b>' + (got ? ' <span class="pill g">已解锁</span>' : '') +
-         '</td><td>' + x[1] + '</td><td class="dim">' + x[2] + '</td></tr>';
-  });
-  document.getElementById('earnMs').innerHTML = m;
-
-  document.getElementById('earnRules').innerHTML =
-    P.earn.rules.map(function(r){ return '<li>' + r + '</li>'; }).join('');
-}
-renderLabs();
-
-(function(){
-  var h = '';
-  P.phases.forEach(function(p2){
-    var open = (week >= p2.weeks[0] && week <= p2.weeks[1]) ? ' open' : '';
-    h += '<details' + open + '><summary>' + p2.name + '　<span class="dim">第 ' + p2.weeks[0] + '–' + p2.weeks[1] + ' 周</span></summary>' +
-         '<div class="dim" style="margin:6px 0">目标：' + p2.goal + '<br>验收：' + p2.out + '</div>';
-    P.weeks.forEach(function(w2){
-      if (w2.w < p2.weeks[0] || w2.w > p2.weeks[1]) return;
-      h += '<div class="wk' + (w2.w===week?' now':'') + '"><div class="w">' + w2.w + '周</div>' +
-           '<div style="flex:1"><b>' + w2.theme + '</b><div class="dim">' + w2.act + '　→　' + w2.out + '</div></div></div>';
+  function renderToday(){
+    if (idx < 0) {
+      todayBox.innerHTML = '<div class="card now"><b>还没开始</b><div class="small">计划从 ' + PLAN.start + ' 开始，还有 ' + Math.ceil(-idx/7) + ' 周。现在先过期末。</div></div>';
+      return;
+    }
+    if (curWeek === 0) return;
+    var w = PLAN.weeks[curWeek - 1];
+    var dow = String(now.getDay());
+    var slot = (w.slots && w.slots[dow]) || '自由安排：补 lab / 写 writeup';
+    var k = ymd(now) + '|' + curWeek;
+    var on = st[k] ? ' checked' : '';
+    todayBox.innerHTML = '<div class="card now"><div><b>第 ' + curWeek + ' / ' + PLAN.weeks.length + ' 周</b> · ' + w.phase + '</div>'
+      + '<div style="margin-top:4px"><b>本周主题：</b>' + w.theme + '　<span class="tag">' + w.hours + ' 小时/周</span></div>'
+      + '<div style="margin-top:6px"><b>今天（周' + WD[now.getDay()] + '）：</b>' + slot + '</div>'
+      + '<label class="chk" style="margin-top:8px"><input type="checkbox" id="todaychk"' + on + '><span>今天这块做完了</span></label>'
+      + '<div class="small" style="margin-top:6px">本周作业：' + w.hw + '</div></div>';
+    var cb = document.getElementById('todaychk');
+    if (cb) cb.addEventListener('change', function(){
+      if (cb.checked) st[k] = 1; else delete st[k];
+      save(); refresh();
     });
-    h += '</details>';
-  });
-  document.getElementById('phases').innerHTML = h;
+  }
+  function renderWeeks(){
+    var h = '';
+    PLAN.weeks.forEach(function (w) {
+      var k = 'w' + w.w;
+      var on = st[k] ? ' checked' : '';
+      h += '<details' + (w.w === curWeek ? ' open' : '') + '><summary>第 ' + w.w + ' 周 · ' + w.theme + ' <span class="tag phase">' + w.phase + '</span><span class="tag">' + w.hours + 'h</span><span class="small">' + w.range + '</span></summary>';
+      h += '<div><b>课程：</b>';
+      w.course.forEach(function(c){ h += (c[1] ? '<a href="' + c[1] + '" target="_blank" rel="noopener">' + c[0] + '</a>' : c[0]) + ' · '; });
+      h += '</div>';
+      if (w.points && w.points.length) { h += '<div class="small" style="margin-top:6px"><b>看完要能答上来：</b></div><ul class="pts">'; w.points.forEach(function(p){ h += '<li>' + p + '</li>'; }); h += '</ul>'; }
+      if (w.labs && w.labs.length) { h += '<div class="small"><b>作业：</b></div>'; w.labs.forEach(function(l){ h += '<div class="lab">' + l + '</div>'; }); }
+      h += '<div class="hw"><b>提交：</b>' + w.hw + '<br><b>验收：</b>' + w.check + '</div>';
+      h += '<label class="chk"><input type="checkbox" data-k="' + k + '"' + on + '><span>这周完成</span></label></details>';
+    });
+    box.innerHTML = h;
+    box.querySelectorAll('input[data-k]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var k = cb.getAttribute('data-k');
+        if (cb.checked) st[k] = 1; else delete st[k];
+        save(); refresh();
+      });
+    });
+  }
+  renderToday(); renderWeeks(); refresh();
 })();
-
-(function(){
-  var h = '';
-  P.resources.forEach(function(r){
-    var name = r[1].indexOf('http') === 0 ? '<a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + ' ↗</a>' : r[0];
-    h += '<div style="padding:7px 0;border-top:1px solid #f0f2f5">' + name + '<div class="dim">' + r[2] + '</div></div>';
-  });
-  document.getElementById('res').innerHTML = h;
-  var g = '';
-  P.rules.forEach(function(r){ g += '<div class="rule"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; });
-  document.getElementById('rules').innerHTML = g;
-  document.getElementById('foot').innerHTML = '数据存在这台电脑的浏览器里（换设备不同步）。改课表或时间窗：改 build/make_hacker_plan.py 里的 WINDOWS 再重跑。';
-})();
-</script></body></html>
+</script>
+</body></html>
