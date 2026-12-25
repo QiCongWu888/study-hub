@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人性案例 · 12 周 24 例</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:#1a1a1a;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:26px;margin:0 0 6px}
+.lead{color:#555;font-size:13.5px;margin:6px 0 12px}
+.bar{height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:#1d4ed8;transition:width .3s}
+.stat{font-size:13px;color:#555;margin-bottom:10px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;margin:10px 0}
+.card.now{border-color:#1d4ed8;background:#f8fbff}
+h2{font-size:18px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #1d4ed8}
+details{background:#fff;border:1px solid #e5e7eb;border-radius:10px;margin:8px 0;padding:8px 12px}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:3px 0}
+a{color:#1d4ed8;text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#eef2ff;color:#1d4ed8;margin-right:6px}
+.tag.c{background:#fef3c7;color:#92400e}
+.small{font-size:12.5px;color:#6b7280}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{border:1px solid #d1d5db;background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font-size:13.5px}
+.tabs button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.note{background:#eef2ff;border-left:3px solid #1d4ed8;padding:8px 12px;border-radius:6px;font-size:13.5px;margin:10px 0}
+.case{border-left:3px solid #1d4ed8;padding:8px 10px;margin:10px 0;background:#fbfdff}
+.case .ct{font-weight:700;font-size:15.5px}
+.fact{font-size:13.8px;margin:4px 0}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.view{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:6px 0}
+.acts{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:6px 0}
+.tpl{font-size:13.5px;line-height:1.9}
+@media(max-width:600px){.wrap{padding:16px 12px 50px}h1{font-size:22px}}
+</style></head><body>
+<div class="wrap">
+<a href="index.html" style="font-size:14px">← 回总站</a>
+<h1>人性案例 · 12 周 24 例</h1>
+<p class="lead">2027-01-18 起 · 每周 2 例 × 30 分钟（周三第 1 例、周六第 2 例）· 只练两件事：看穿手段，写出自己的判断</p>
+<div class="bar"><i id="bar"></i></div>
+<div class="stat" id="stat"></div>
+<div id="todaybox"></div>
+<div class="note"><b>判断卡模板（每例都写这四行）</b><div class="tpl">
+① <b>事实</b>：谁、何时、做了什么、结果是什么<br>
+② <b>手段</b>：用了哪些手法（锚定 / 稀缺 / 沉没成本 / 信息不对称 / 权威 / 人情 / 威胁 / 程序 / 标签）<br>
+③ <b>我的判断</b>：我站在谁那边、为什么、能验证的证据是什么<br>
+④ <b>3 个做法</b>：如果是我，会怎么做
+</div></div>
+<div class="note" style="background:#fff7ed;border-left-color:#ea580c">做法只用于防守和识别：分析公开事件、保护自己、看穿话术。别去学怎么骗人。</div>
+<div class="tabs" id="tabs"></div>
+<div id="weeks"></div>
+<h2>规矩</h2>
+<div class="card">
+<ul>
+<li>每周只做 2 例，各 30 分钟。先自己写判断卡，写完再点开「参考答案」对照。</li>
+<li>写完必须落到纸上或备忘录：四行，几十个字就行，不许只看不想。</li>
+<li>同一类套路连看到两次，就在判断卡上记一句「我又遇到它了」。</li>
+<li>只分析公开报道里的事实；不传播未经核实的消息，不做人身攻击。</li>
+</ul></div>
+<div class="card small">案例均来自公开报道，日期和数字以来源链接为准；判断和「3 个做法」是我的分析，不是标准答案，欢迎你反驳。</div>
+<div class="foot small" style="text-align:center;margin-top:22px">人性案例 · 生成于 2026-12-25</div>
+</div>
+<script>window.__PLAN__ = {"start": "2027-01-18", "weeks": [{"w": 1, "range": "01-18 ~ 01-24", "theme": "权力与绩效：公司怎么处理弱势员工", "cases": [{"n": 1, "k": "c1-1", "cat": "职场", "title": "网易暴力裁员", "when": "2019-11", "fact": "2019-11-24 一篇《网易裁员，让保安把身患绝症的我赶出公司。我在网易亲身经历的噩梦！》刷屏，作者自称网易游戏前员工：2019 年 1 月确诊扩张型心肌病，3 月底被主管评为 D 绩效。11-25 网易回应「确实存在不近人情行为」，向前同事致歉。", "src": [["澎湃新闻", "https://www.thepaper.cn/newsDetail_forward_5053788"], ["21 财经", "https://m.21jingji.com/article/20191125/herald/a87aa66dedfda8c6815e4d04b7569da9.html"]], "tactics": ["绩效标签：用 D 绩效把「赶人」包装成「考核结果」，让辞退看起来流程正确", "程序拖延：几个月反复交涉、变卦，消耗当事人的时间与耐心", "力量下放：让 HR 和保安去执行，个人对个人，公司躲在后面", "舆论碾压：先解决提出问题的人，直到文章刷屏才转身道歉"], "view": "公司压赔偿的动力来自成本结构：能少给就少给。员工最大的劣势是信息不对等——不知道 N、N+1、2N 怎么算。文章能翻盘，靠的是证据链（录音、邮件、绩效记录）加舆论压力，不是情绪。", "acts": ["任何绩效谈话都书面留痕（当场发邮件确认「今天的结论是……」）", "自己先算清：N=每满一年一个月；N+1 是代通知金；违法解除是 2N；年假折算", "绝不签「自愿离职」，要求出具书面解除通知书", "保留工资流水、诊断证明、录音，必要时劳动仲裁（争议时效 1 年）"]}, {"n": 2, "k": "c1-2", "cat": "职场", "title": "百度璩静事件", "when": "2024-05", "fact": "2024 年 5 月，百度副总裁、公关负责人璩静在抖音账号「我是璩(qú)静」发布《员工闹分手提离职我秒批》《300 封举报信洒满工位》等视频，引发舆论争议；5 月 9 日确认已从百度离职。", "src": [["维基百科", "https://zh.wikipedia.org/wiki/%E7%92%A9%E9%9D%99"], ["21 经济网", "https://www.21jingji.com/article/20240509/herald/4d39dd2d3b976eacafe81fab85b6444d.html"]], "tactics": ["人设营销：高管亲自下场做网红，用「霸道管理者」形象换流量", "强势话术：「员工闹分手提离职我秒批」——把员工当成本，把情绪当管理", "平台机制：争议内容自带流量，视频越狠传得越快", "公私边界模糊：个人账号说话=公司背书，出事先反噬公司"], "view": "高管个人 IP 和公司品牌绑在一起，收益和风险都不对称——流量归个人，骂名归公司。打工人的愤怒点在「你把我当什么」，这类台词正好踩中。", "acts": ["看一个人说话，先看位置：谁在受益、谁在担风险", "公开场合说的话就是公司背书：发送前先想「这句话被截图会怎样」", "学沟通要学结构（利益、情绪、退路），别学那句台词", "遇到爱用情绪爆发的领导：先记录事实，再判断值不值得留下"]}]}, {"w": 2, "range": "01-25 ~ 01-31", "theme": "个人 IP 与公司：谁离钱近谁有议价权", "cases": [{"n": 1, "k": "c2-1", "cat": "职场", "title": "东方甄选「小作文」与孙东旭被免", "when": "2023-12", "fact": "2023-12 东方甄选「小作文」风波：粉丝为董宇辉的文案是谁写的吵翻。12-16 董事会决议解除孙东旭行政总裁职位并罢免其执行董事，即时生效；12-18 董宇辉以「东方甄选高级合伙人」身份复播。", "src": [["新浪财经", "https://finance.sina.com.cn/jjxw/2023-12-19/doc-imzynpfp3296367.shtml"]], "tactics": ["「文案是谁写的」——表面是版权，实际是 IP 归属权和分配权之争", "管理层先去个人化，股价一跌又急忙重新绑定", "公众投票：舆论和股价一起压缩内部博弈空间", "职级对调当作表态：免董事、给合伙人，都是信号"], "view": "公司想降低对单个人的依赖，个人想拿到更大的分配权，这是结构性冲突，不是「谁对不起谁」。谁离用户和收入近，谁的议价权就高。", "acts": ["先画清「钱从哪来、谁离钱近」，再判断自己站在哪", "在组织里攒不可替代性：用户关系、技能、有据可查的产出", "对方提「去个人化」时，谈条件要落在纸上（股权、薪酬、岗位）", "别拿情绪当武器，先算股权结构和薪酬条款"]}, {"n": 2, "k": "c2-2", "cat": "谈判", "title": "董宇辉离职、与辉同行归董宇辉", "when": "2024-07-25", "fact": "港交所 2024-07-25 公告：董宇辉不再担任东方甄选雇员及合并联属实体的高级管理层，22:05 生效；俞敏洪已就董宇辉收购「与辉同行」的结算代价作出安排，并让公司向与辉同行免费提供自研信息系统。", "src": [["新华财经", "https://www.cnfin.com/gs-lb/detail/20240725/4080430_1.html"], ["港交所公告 PDF", "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0725/2024072501056_c.pdf"]], "tactics": ["「离职 + 收购」打包：不是简单的劳资分手，是一次资产重组", "品牌人格化之后，人走品牌也跟着走", "用免费提供系统、结算代价安排等条件，换体面分手和后续关系", "公告语言克制：只讲安排，不讲情绪"], "view": "个人 IP 大到一定程度，公司只剩两个选项：合伙或分手。分手价码看的是你的不可替代性——这就是谈判力，不是嗓门大。", "acts": ["谈判前先盘自己的资产：技能、用户、渠道、作品", "查公告、查股权结构再谈，别空手去", "底线、方案 B、书面化、必要时找律师——四件套", "别把「忠诚」当唯一筹码，先准备第二条路"]}]}, {"w": 3, "range": "02-01 ~ 02-07", "theme": "合伙人：51 / 49 股权与控制权", "cases": [{"n": 1, "k": "c3-1", "cat": "谈判", "title": "李子柒 vs 杭州微念", "when": "2021-10", "fact": "2021-10-25，四川子柒文化传播有限公司起诉杭州微念品牌管理有限公司及刘同明，绵阳市中级人民法院立案；子柒文化股权为微念 51%、李佳佳（李子柒）49%；此前 7 月中旬起停更 3 个多月。", "src": [["每日经济新闻", "https://nbd.com.cn/articles/2021-10-26/1963219.html"], ["中国经济网", "http://finance.ce.cn/stock/gsgdbd/202110/27/t20211027_37032253.shtml"]], "tactics": ["51/49 结构：差 2 个点，差的是控制权（董事席位、重大决策）", "IP、商标、账号挂在合资公司名下，不是个人名下", "停更 + 报警：弱势一方最后的杠杆是「不合作」", "舆论场施压：资本叙事 vs 打工人叙事"], "view": "51% 和 49% 不是「差不多」：一个能拍板，一个只能被通知。个人做内容、公司做运营，合作前必须谈死：谁拥有账号、IP、商标，收益怎么分。", "acts": ["合作前写清楚三张图：股权、IP 归属、退出与回购条款", "所有对外协议自己留一份，别只签不存", "起分歧先固定证据再谈，不要先在网上开炮", "账号、商标、域名别全挂在对方名下"]}, {"n": 2, "k": "c3-2", "cat": "职场", "title": "孟羽童与格力、王自如", "when": "2023-11", "fact": "2023-11 董明珠与孟羽童的「师徒」IP 被反复讨论；第一财经 11-08 报道：孟羽童当年 5 月已成立自己两家新公司；王自如称近两年半没看过格力给他的工资条。", "src": [["第一财经", "https://www.yicai.com/news/101899485.html"], ["界面新闻", "https://www.jiemian.com/article/10394521.html"]], "tactics": ["互蹭：企业拿个人当门面，个人拿企业当背书", "向上表演：「不在乎工资」是典型的姿态话术", "离职后舆论战：把私事公共化，各取所需", "「接班人」头衔落不到股权和薪酬上"], "view": "职场里「被捧」和「被用」常常同时发生。签合同时该看的是三件事：职业规划是否匹配、有没有竞业限制、作品和账号能不能带走。", "acts": ["被树成「接班人」之前，先问有没有股权、薪酬、职责的书面约定", "离职前看竞业条款和公司 IP 归属，别踩线", "想涨薪就谈价值，别等别人发现", "看一个领导的话，看他后续的动作，不是当天的表态"]}]}, {"w": 4, "range": "02-08 ~ 02-14", "theme": "法务与组织沟通：谈离职、降薪、重分利益", "cases": [{"n": 1, "k": "c4-1", "cat": "职场", "title": "华为 251 事件", "when": "2018-12 → 2019-12", "fact": "原华为员工李洪元离职 9 个月后被以涉嫌职务侵占报案，后改为泄露商业机密、敲诈勒索；2018-12-16 被传唤，2019-08-23 释放，共 251 天，因证据不足检方不起诉；2019 年 12 月初案件细节公开，华为回应。", "src": [["澎湃新闻", "https://thepaper.cn/newsDetail_forward_5133336"], ["维基百科", "https://zh.wikipedia.org/wiki/%E8%8F%AF%E7%82%BA251%E4%BA%8B%E4%BB%B6"]], "tactics": ["民事纠纷刑事化：谈判谈崩就报案，把矛盾变成刑事案件", "罪名三换：职务侵占 → 泄露商业机密 → 敲诈勒索", "羁押期间信息隔离：家属和当事人都难对外沟通", "检方不起诉 = 证据不足，但 251 天已经过去"], "view": "关键证据是：你索要的钱是不是自己的（补偿、工资）。要自己的钱不等同敲诈。录音、书面、第三方在场，是保护自己的最低配置；时间成本才是最狠的。", "acts": ["离职补偿只谈法定权益（N/N+1、年假折算），不说过头话、不说「不给我就曝光」", "全程书面 + 录音，重要谈话有第三方", "签字前读清「不再追究」「放弃一切主张」这类条款", "一旦对方说要报案/报警，先找律师，别自己接着谈"]}, {"n": 2, "k": "c4-2", "cat": "职场", "title": "京东高管降薪、基层缴齐五险一金", "when": "2022-11", "fact": "2022-11-22 刘强东发全员内部信：自 2023-01-01 起，京东集团副总监以上及对应 P/T 序列高管（超过 2000 名）现金薪酬降 10%–20%，职位越高降得越多；同时逐步把外包员工转为德邦自有员工、缴齐五险一金，未来投入数百亿设住房保障基金。", "src": [["新浪财经", "https://finance.sina.com.cn/tech/internet/2022-11-22/doc-imqmmthc5543691.shtml"], ["中国企业家", "https://finance.sina.com.cn/tech/internet/2022-11-23/doc-imqmmthc5639880.shtml"]], "tactics": ["「一升一降」叙事：高管降薪做道德高地，基层受益做人心", "用确定利益换信任：五险一金、住房基金是真金白银", "集团层面推动，不是个人抱怨", "内部信公开流传 = 公关效果叠加"], "view": "看组织调整不要只看口号，看谁的钱动了。这套做法能稳住基层，但能不能长期，要看考核和制度是否跟上。", "acts": ["公司要给你降薪，问清范围、期限、恢复条件，要书面", "自己给团队分利益：先算清再来承担", "学「一升一降」的说服结构：对比、代价、对象都写明白", "别把企业的慈善叙事当成你个人利益的保障"]}]}, {"w": 5, "range": "02-15 ~ 02-21", "theme": "系统与算法：效率背后谁在承担风险", "cases": [{"n": 1, "k": "c5-1", "cat": "职场", "title": "外卖骑手，困在系统里", "when": "2020-09", "fact": "2020-09-08《人物》发表《外卖骑手，困在系统里》，讲算法与数据驱动下骑手疲于奔命、违反交规；9-09 美团外卖回应称「对系统的问题责无旁贷」，将给骑手留出 8 分钟弹性时间。", "src": [["每日经济新闻", "https://www.nbd.com.cn/articles/2020-09-09/1502116.html"], ["每日经济新闻", "https://www.nbd.com.cn/articles/2020-09-09/1502137.html"]], "tactics": ["算法把风险转嫁给骑手：时限、路线、超时罚", "超时惩罚是行为激励，激励越狠、动作越险", "平台先给「优化系统」的表态，成本最低", "媒体调查 + 公众共情才是真正的杠杆"], "view": "效率被量化到分钟，风险就外包给最弱的人。改没改，要看可验证的指标：超时宽限有没有落地、交通违规和工伤有没有变化。", "acts": ["被数据考核时，先问指标是谁定的、对谁有利", "看系统设计的副作用：它把风险转给了谁", "自己写代码、做产品时，把「人的边界」写进需求", "遇到不合理指标：先记录数据，再谈，不要只靠抱怨"]}, {"n": 2, "k": "c5-2", "cat": "职场", "title": "拼多多员工猝死与「官方回复」", "when": "2020-12-29", "fact": "2020-12-29 拼多多一名 22 岁女员工凌晨下班后猝死（1998 年出生，2019-07 入职）；2021-01-04 拼多多官方账号在知乎作答「哪一个不是用命换钱」引发众怒；拼多多先说截图不实，知乎回应「身份真实无误」，拼多多随后说明确认情况属实。", "src": [["BBC 中文", "https://www.bbc.com/zhongwen/simp/chinese-news-55542433"], ["腾讯新闻", "https://news.qq.com/rain/a/TEC2021010400872500"]], "tactics": ["否认式公关：先否认、再被平台打脸", "把加班文化包装成「个人选择」", "「用命换钱」四个字点燃公众情绪", "平台（知乎）公布身份核验结果，否认空间归零"], "view": "危机公关第一铁律：先核实再否认。说错话的代价不是道歉，是「你连自己说过什么都不知道」——这比原问题更伤信任。", "acts": ["任何声明先内部核实证据，再发", "平时留好工时、考核、排班的记录", "遇到「自愿加班」话术，先问加班费是否按法律给", "危机处理顺序：事实 → 道歉 → 改进措施"]}]}, {"w": 6, "range": "02-22 ~ 02-28", "theme": "信息真伪：截图、声明与舆论", "cases": [{"n": 1, "k": "c6-1", "cat": "骗局", "title": "中国电科「怒怼领导」聊天记录是伪造的", "when": "2023-04", "fact": "2023 年 4 月初，多张「中国电科员工怒怼领导、拒绝清明加班」的微信群截图疯传；4 月 7 日四川德阳市公安局经开区分局通报：陈某龙（26 岁）从未有中国电科及关联企业从业经历，因求职未被录用，用图像处理软件虚设两个微信群、虚拟姓名头像，捏造聊天记录并发布，已被行政拘留。", "src": [["新华网", "http://news.cn/2023-04/07/c_1129503339.htm"], ["人民网", "http://society.people.com.cn/n1/2023/0407/c1008-32659632.html"]], "tactics": ["伪造微信群、姓名、头像（图像软件就能做）", "情绪代入：加班、领导、打工人，人人都能对号入座", "细节丰富反而更可信：时间、对话、@人都有", "动机是私怨（求职未被录用），不是维权"], "view": "情绪共鸣越强的消息，越要先查来源。截图自己证不了自己——官方通报、当事人账号、时间线，才对得上。", "acts": ["看热点先看来源和时间戳，再决定要不要转", "不把「群聊天截图」当证据", "自己说话要留证据，自己传播也要留根据", "转之前先问：如果这是假的，谁会获利"]}, {"n": 2, "k": "c6-2", "cat": "谈判", "title": "特斯拉上海车展车顶维权", "when": "2021-04-19", "fact": "2021-04-19 上海国际车展媒体日，一名身穿「刹车失灵」字样 T 恤的女士站上特斯拉展车车顶，高喊「刹车失灵」；特斯拉当晚发布声明，称诚恳接受意见和批评、驾驶安全和产品质量是原则，将持续与车主沟通。", "src": [["中新网", "https://www.chinanews.com/cj/2021/04-19/9458384.shtml"], ["特斯拉微博回应", "https://weibo.com/3615027564/KbGnn6DUD"]], "tactics": ["极端现场维权：制造画面，抢注意力", "企业用「原则性声明」回应具体争议：回避事实，强调立场", "双方争夺定义权：产品缺陷 vs 不当行为", "公众情绪成了第三股力量"], "view": "注意力是谈判里最猛的杠杆，但也是双刃剑：把冲突变成表演，能逼对方回应，也可能伤害自己的正当性。", "acts": ["动手前先问：我要的是解决，还是曝光？两者的策略不一样", "先固定证据：事故数据、监控、第三方检测", "给对方留台阶，谈判才有空间", "别做可能违法的现场行为，代价由你自己承担"]}]}, {"w": 7, "range": "03-01 ~ 03-07", "theme": "价格与情绪：话术是怎么让人掏钱的", "cases": [{"n": 1, "k": "c7-1", "cat": "营销", "title": "花西子 79 元眉笔", "when": "2023-09", "fact": "2023-09-10 李佳琦在直播中介绍 79 元一支的花西子眉笔，有网友说越来越贵，他反问「哪里贵了？这么多年都是这个价格……国货品牌很难的」；9-11 直播落泪道歉；9-19 花西子发《一封信》致歉。", "src": [["澎湃新闻", "https://thepaper.cn/newsDetail_forward_24670448"], ["澎湃新闻", "https://thepaper.cn/newsDetail_forward_24570682"]], "tactics": ["价格锚定：「这么多年都是这个价」把贵说成合理", "身份捆绑：国货难 → 消费者要支持", "主播与品牌的利益共同体（佣金）", "把顾客放在对立面，情绪先于价格"], "view": "「性价比」之争一旦变成情绪之争，价格合不合理就不重要了。品牌站在顾客对面说话，道歉就一定会来，而且越晚越贵。", "acts": ["听到「都是这个价」先自己比价：搜同款、算克价、看电商", "别被「国货」「情怀」标签放下比较", "被带节奏时先退一步：谁在获利", "自己做营销：谦卑比强硬便宜得多"]}, {"n": 2, "k": "c7-2", "cat": "营销", "title": "拼多多「砍一刀」永远差 0.9%", "when": "2021 → 2022", "fact": "2021 年律师刘宇航因「砍一刀」始终差 0.9%、把拼多多告上法庭；2022-07-05 上海长宁法院一审认定拼多多构成对消费者知情权的侵害，判赔 400 元，驳回其余诉讼请求。", "src": [["中国经济网", "http://www.ce.cn/macro/more/202104/08/t20210408_36451336.shtml"], ["凤凰网", "https://i.ifeng.com/c/8HOdPgyw4h0"]], "tactics": ["目标梯度效应：差一点，更容易让人继续投入", "沉没成本：已经拉了几十个人，停手就亏", "随机进度造出「马上就到」的错觉", "规则不透明：奖励概率和门槛不写清楚"], "view": "这是教科书级的行为设计：让人「差一点」就继续。但规则不透明就越过法律线了——法院判的是知情权，不是活动本身。", "acts": ["看到「还差 0.01%」先算概率和沉没成本", "把时间换算成钱：我这一小时值多少", "做产品时可以用激励，但规则必须如实披露", "被套路：保存页面和规则，走投诉/起诉路径"]}]}, {"w": 8, "range": "03-08 ~ 03-14", "theme": "联名与信任：品牌资产怎么借", "cases": [{"n": 1, "k": "c8-1", "cat": "营销", "title": "瑞幸 × 茅台「酱香拿铁」", "when": "2023-09-04", "fact": "2023-09-04 瑞幸咖啡与茅台联名的「酱香拿铁」开卖；瑞幸 9-05 早间战报：首日销量突破 542 万杯、销售额突破 1 亿元；每杯茅台成本不超 7 元。", "src": [["财新", "https://m.caixin.com/m/2023-09-04/102100286.html"], ["央视网", "https://jingji.cctv.cn/2023/09/06/ARTIFZkQLd58NckCraJZ8W04230906.shtml"]], "tactics": ["稀缺 + 身份：茅台是高势能品牌，瑞幸提供平价触达", "社交货币：晒图、上热搜（喝了能不能开车）", "成本可控：每杯茅台成本不到 7 元，话题无价", "资产互换：瑞幸借「高端」，茅台借「年轻」"], "view": "联名的本质是交换品牌资产：谁借谁的势、谁出货。看效果不能只看首日热搜，要看有没有带来复购。", "acts": ["看联名先问：谁借谁的势？谁出钱？谁出货？", "不为「限量」「联名」付情绪溢价", "做营销可学「低成本、高势能」的路子", "算单位成本和复购，别只看首日数据"]}, {"n": 2, "k": "c8-2", "cat": "营销", "title": "海底捞涨价 4 天就道歉、恢复原价", "when": "2020-04", "fact": "2020 年 4 月复工后海底捞部分门店涨价引发批评；4-10 海底捞官微致歉，称涨价是「管理层错误决策」，内地门店菜品价格恢复至 1 月 26 日停业前标准。", "src": [["界面新闻", "https://www.jiemian.com/article/4240484.html"], ["澎湃新闻", "https://www.thepaper.cn/newsDetail_forward_6897694"]], "tactics": ["试探涨价：先涨，看反应", "「管理层错误决策」：把错误放在决策层，不推到员工", "快速回撤：4 天就恢复原价，止损比解释快", "道歉 + 行动，而不是道歉 + 解释"], "view": "危机公关的窗口很短。把错误归到决策层是聪明的姿态；真正让顾客回头的，是「恢复原价」这个动作。", "acts": ["遇到涨价先观望几天，别第一天就骂（可能回撤）", "记住：道歉 + 行动 > 道歉 + 解释", "自己当管理者：涨价之前先沟通、说清理由", "服务业定价跟信任挂钩，别只算毛利率"]}]}, {"w": 9, "range": "03-15 ~ 03-21", "theme": "信任崩塌：隐瞒、造假、补救", "cases": [{"n": 1, "k": "c9-1", "cat": "营销", "title": "苹果「降速门」", "when": "2017-12", "fact": "2017 年 12 月苹果承认 iOS 更新会限制部分旧款 iPhone 性能以防意外关机；12-28 发布说明致歉，称不会故意缩短产品寿命，并把中国区过保电池更换价从 608 元降到 218 元（至 2018 年 12 月）。", "src": [["澎湃新闻", "https://www.thepaper.cn/newsDetail_forward_1926713"], ["中证网", "https://www.cs.com.cn/xwzx/201712/t20171229_5646943.html"]], "tactics": ["「为你好」的理由：防意外关机", "信息不透明：更新说明里不告知会影响性能", "事后补救：降价换电池", "品牌信誉的损失远比降价收益大"], "view": "信任要多年积累，崩塌只要一次「隐瞒」。补救很贵，但必须做——而且要先承认，再解释。", "acts": ["读系统更新说明，尤其是「性能」「电池」相关条款", "关键硬件或数据问题，第一时间记录、留证据", "自己做系统：默认行为也要让用户知道", "别把用户当小白，他们迟早会发现"]}, {"n": 2, "k": "c9-2", "cat": "骗局", "title": "瑞幸财务造假", "when": "2020-04", "fact": "2020-04-02 盘前瑞幸公告：内部特别委员会调查发现，COO 刘剑及下属在 2019 年二季度至四季度虚增约 22 亿元交易额；当日股价收跌 75.57%，市值蒸发约 350 亿元。", "src": [["央视网", "http://jingji.cctv.com/2020/04/03/ARTIJF0KU4uED8uyrSooYHui200403.shtml"], ["新浪财经", "https://finance.sina.com.cn/roll/2020-04-03/doc-iimxxsth3394012.shtml"]], "tactics": ["虚增交易额：把数字做漂亮", "治理结构失效：靠内部特别委员会才发现", "做空报告先行，公告确认随后", "股价与市值的连锁崩塌"], "view": "数字可以修饰，现金流不会说谎。一旦造假公开，股价、估值、合作会连着崩，没人只受一处伤。", "acts": ["看公司先看现金流与收入质量（回款 vs 应收）", "传言、做空报告都要回到原始公告去核", "做业务：别用「数据好看」换长期", "学审计思路：独立第三方为什么必要"]}]}, {"w": 10, "range": "03-22 ~ 03-28", "theme": "虚假宣传：直播带货的底线", "cases": [{"n": 1, "k": "c10-1", "cat": "营销", "title": "三只羊「香港美诚月饼」", "when": "2024-09", "fact": "2024 年 9 月三只羊带货「香港美诚月饼」被质疑；9-26 合肥市联合调查组通报：构成虚假、引人误解的商业宣传，罚款 6894.91 万元、暂停经营限期整改；10-16 抖音公告同意其注销原账号、重新注册新账号等。", "src": [["央视网", "https://news.cctv.com/2024/09/26/ARTIPS5eFWb1I3LVLr06SWqE240926.shtml"], ["澎湃新闻", "https://m.thepaper.cn/newsDetail_forward_34263907"]], "tactics": ["「香港」标签：产地混淆", "直播话术：限时、福利、上链接", "流量明星背书放大信任", "平台处罚决定行业生态"], "view": "直播带货的信任成本极高：一句不实宣传，换来几千万罚款和停播。平台怎么罚，决定接下来谁还敢乱说。", "acts": ["买前查产地、查资质、查配料表", "保存直播回放与订单截图", "遇虚假宣传走平台投诉与市场监管举报", "自己带货：能不说就不说，别踩宣传底线"]}, {"n": 2, "k": "c10-2", "cat": "营销", "title": "辛巴「糖水燕窝」", "when": "2020-11", "fact": "2020 年 11 月消费者质疑「茗挚」燕窝；11-27 辛有志发文承认夸大宣传，称产品实为燕窝风味饮品、燕窝成分不足每碗 2 克，全部召回并「退一赔三」；后赔付 6198 万元。", "src": [["新京报", "https://www.bjnews.com.cn/detail/160647461615632.html"], ["澎湃新闻", "https://www.thepaper.cn/newsDetail_forward_10186595"]], "tactics": ["高价格 = 高信任：主播背书", "「工厂价」「赔本卖」话术", "出事后「退一赔三」是最低成本的止损", "信任账户一旦透支，很难再攒回来"], "view": "主播最贵的资产是信任。出了假货，「道歉 + 赔付」能保住最多，但信任是不可逆的。", "acts": ["买食品看配料表和执行标准、要检测报告", "保存购买凭证（订单、直播回放）", "自己做生意：先赔，再解释", "听到「工厂价」「内购价」先找疑点"]}]}, {"w": 11, "range": "03-29 ~ 04-04", "theme": "骗局结构：印章、传销、风控", "cases": [{"n": 1, "k": "c11-1", "cat": "骗局", "title": "腾讯状告老干妈，三个假公章", "when": "2020-07", "fact": "2020 年腾讯起诉老干妈拖欠广告费，老干妈称从未与腾讯合作；7-01 贵阳警方通报：曹某（36 岁）、刘某利（40 岁）、郑某君（37 岁）伪造老干妈公司印章、冒充其市场经营部经理与腾讯签协议，目的是获取腾讯推广活动配套赠送的网络游戏礼包码后倒卖，3 人已被刑拘。", "src": [["中新网", "https://www.chinanews.com/sh/2020/07-01/9226376.shtml"], ["澎湃新闻", "https://www.thepaper.cn/newsDetail_forward_8085059"]], "tactics": ["伪造公章与身份：冒名签约", "中间人空壳：一个人就能「代表」大公司", "利用大公司的广告合作流程拿赠品", "倒卖礼包码变现"], "view": "签约流程里，「原件、盖章、核验主体」才是防骗关键。合同不只看名片，要看工商信息、要看官方电话回拨。", "acts": ["任何合作先核实对方主体：工商信息 + 官方电话回拨", "盖章文件要原件，并核验", "别因为对方是「大公司客户」就省流程", "发现被骗：第一时间固定证据 + 报警"]}, {"n": 2, "k": "c11-2", "cat": "骗局", "title": "张庭 TST 传销案", "when": "2022-04", "fact": "2022 年 4 月湖北保康县市监局认定上海达尔威贸易有限公司组织策划传销：没收违法所得 1927.99 万元、罚款 170 万元（约 2098 万元）；2018-01 至 2021-07 涉传销主营营收 91.71 亿元。", "src": [["界面新闻", "https://m.jiemian.com/article/7316399.html"], ["新浪娱乐", "https://ent.sina.com.cn/s/h/2022-04-09/doc-imcwiwst0830888.shtml"]], "tactics": ["明星背书 + 微商裂变：拉人头、多层级返利", "产品价格虚高，利润来自代理费", "朋友圈炫富、晒收入", "「代理」「加盟」包装成创业"], "view": "识别传销看三点：拉人头、交入门费、多层返利。是不是传销看模式，不看产品、不看明星。", "acts": ["远离需要「发展下线」的赚钱方式", "查公司资质与工商处罚记录", "警惕高收益的「产品代理」「加盟」", "别把明星当资质"]}]}, {"w": 12, "range": "04-05 ~ 04-11", "theme": "诈骗识别 + 好的组织设计", "cases": [{"n": 1, "k": "c12-1", "cat": "骗局", "title": "缅北电诈：4.9 万人移交我方", "when": "2023-07 → 2024-08", "fact": "2023 年 7 月起公安部部署打击缅北涉我电信网络诈骗专项工作；截至 2024-05-27 已累计 4.9 万名电诈犯罪嫌疑人被移交我方，缅北果敢「四大家族」重大犯罪嫌疑人到案；2024-08 累计移交 5 万余名。", "src": [["央视网", "https://news.cctv.com/2024/05/27/ARTIYHOOzlO27NmxlCRUwtym240527.shtml"], ["央视网", "https://news.cctv.com/2024/08/22/ARTIcVVBQpZi5Gql0h1GZRZS240822.shtml"]], "tactics": ["杀猪盘：先给甜头，再收割", "熟人链 / 招聘骗局：高薪、游戏客服、老乡介绍", "先收费：保证金、押金、刷单返利", "境外、语音、视频造信息差"], "view": "所有诈骗的共同点：低风险高收益 + 时间压力 + 要你绕开正常流程（点链接、转私账）。三条有一，就停手。", "acts": ["遇到「高薪招聘」「刷单返利」先停手，先问为什么轮到我", "不向陌生人转账、不点陌生链接", "查 96110、国家反诈中心 APP", "给家人（尤其老人）做提醒和约定"]}, {"n": 2, "k": "c12-2", "cat": "职场", "title": "胖东来「委屈奖」", "when": "2023-03", "fact": "2023-03-27 胖东来回应「委屈奖」属实：最高 5000 元；员工每天工作 6–7 小时，还有 30 天带薪年假等。", "src": [["大河财立方", "https://dahecube.com/article/157870.html"], ["每日经济新闻", "https://www.nbd.com.cn/articles/2023-03-27/2728023.html"]], "tactics": ["制度性补偿：把情绪劳动明码标价", "高福利换高标准服务", "企业价值观外化，对外可见", "用制度（不是口号）托住服务态度"], "view": "服务好不是靠员工「忍」，是靠公司把「委屈」定价。这是长期成本，也是投资。", "acts": ["看一家公司是否重视人：看工资、休息时间、有没有心理补偿", "情绪劳动也是劳动，要计成本", "自己当管理者：先设计解决冲突的机制", "别用口头表扬取代钱和制度"]}]}]};</script>
+<script>
+(function () {
+  var PLAN = window.__PLAN__;
+  var KEY = 'human-cases-v1';
+  var WD = ['日','一','二','三','四','五','六'];
+  function pad(n){return (n<10?'0':'')+n;}
+  function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  function parseYmd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  var now = new Date(); now.setHours(0,0,0,0);
+  var start = parseYmd(PLAN.start);
+  var idx = Math.floor((now - start) / 86400000);
+  var curWeek = idx < 0 ? 0 : Math.min(PLAN.weeks.length, Math.floor(idx / 7) + 1);
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function total(){ var n = 0; PLAN.weeks.forEach(function(w){ n += w.cases.length; }); return n; }
+  function count(){ return Object.keys(st).filter(function(k){ return k.indexOf('c') === 0 && st[k]; }).length; }
+  var bar = document.getElementById('bar');
+  var stat = document.getElementById('stat');
+  var todayBox = document.getElementById('todaybox');
+  var box = document.getElementById('weeks');
+  var tabBox = document.getElementById('tabs');
+  var curCat = '全部';
+  function refresh(){ var n = count(); bar.style.width = (n * 100 / total()).toFixed(1) + '%'; stat.textContent = '已完成 ' + n + ' / ' + total() + ' 例判断卡'; }
+  function renderToday(){
+    if (idx < 0) {
+      todayBox.innerHTML = '<div class="card now"><b>还没开始</b><div class="small">计划从 ' + PLAN.start + ' 开始，还有 ' + Math.ceil(-idx / 7) + ' 周。现在先过期末。</div></div>';
+      return;
+    }
+    if (curWeek === 0) return;
+    var w = PLAN.weeks[curWeek - 1];
+    var h = '<div class="card now"><div><b>第 ' + curWeek + ' / ' + PLAN.weeks.length + ' 周</b> · ' + w.theme + '　<span class="small">' + w.range + '</span></div>';
+    h += '<div style="margin-top:6px">本周两例：';
+    w.cases.forEach(function(c){ h += '<div class="small" style="margin-top:2px">· <b>' + c.title + '</b>（' + c.cat + '）</div>'; });
+    h += '</div><div class="small" style="margin-top:6px">周三 17:00–17:30 做第 1 例，周六 14:00–14:30 做第 2 例。每例写四行：事实 → 手段 → 我的判断 → 3 个做法。</div></div>';
+    todayBox.innerHTML = h;
+  }
+  function caseHtml(c){
+    var on = st[c.k] ? ' checked' : '';
+    var src = '';
+    c.src.forEach(function(s){ src += (src ? ' · ' : '') + '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a>'; });
+    var t = '', a = '';
+    c.tactics.forEach(function(x){ t += '<li>' + x + '</li>'; });
+    c.acts.forEach(function(x){ a += '<li>' + x + '</li>'; });
+    return '<div class="case">'
+      + '<div class="ct"><span class="tag c">' + c.cat + '</span>' + c.title + ' <span class="small">' + c.when + '</span></div>'
+      + '<div class="fact"><b>事实：</b>' + c.fact + '</div>'
+      + '<div class="small">来源：' + src + '</div>'
+      + '<details><summary>写完自己的判断卡再看：手段 / 判断 / 3 个做法</summary>'
+      + '<div class="small"><b>用了哪些手段：</b></div><ul>' + t + '</ul>'
+      + '<div class="view"><b>我的判断：</b>' + c.view + '</div>'
+      + '<div class="acts"><b>如果是我，3 个做法：</b><ul>' + a + '</ul></div>'
+      + '</details>'
+      + '<label class="chk"><input type="checkbox" data-k="' + c.k + '"' + on + '><span>这例的判断卡写完了</span></label>'
+      + '</div>';
+  }
+  function renderTabs(){
+    var h = '';
+    ["全部", "职场", "谈判", "营销", "骗局"].forEach(function(t){ h += '<button data-t="' + t + '"' + (t === curCat ? ' class="on"' : '') + '>' + t + '</button>'; });
+    tabBox.innerHTML = h;
+    tabBox.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){ curCat = b.getAttribute('data-t'); renderTabs(); renderWeeks(); });
+    });
+  }
+  function renderWeeks(){
+    var h = '';
+    PLAN.weeks.forEach(function(w){
+      var cs = w.cases.filter(function(c){ return curCat === '全部' || c.cat === curCat; });
+      if (!cs.length) return;
+      h += '<details' + (w.w === curWeek ? ' open' : '') + '><summary>第 ' + w.w + ' 周 · ' + w.theme + ' <span class="small">' + w.range + '</span></summary>';
+      cs.forEach(function(c){ h += caseHtml(c); });
+      h += '</details>';
+    });
+    box.innerHTML = h;
+    box.querySelectorAll('input[data-k]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var k = cb.getAttribute('data-k');
+        if (cb.checked) st[k] = 1; else delete st[k];
+        save(); refresh();
+      });
+    });
+  }
+  renderToday(); renderTabs(); renderWeeks(); refresh();
+})();
+</script>
+</body></html>
