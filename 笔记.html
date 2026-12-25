@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学习笔记 · 按日期自动更新</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--line:#dfe4ec;--dim:#6b7684;--blue:#2563eb;--soft:#eef4ff;--grn:#0a7a4a;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1c2430;font:14.5px/1.55 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 20px 60px}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--dim);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.bar button,.bar input[type=date]{font:inherit;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.bar button:hover{background:var(--soft)}
+.pill{background:var(--soft);color:var(--blue);border-radius:999px;padding:3px 10px;font-size:12.5px}
+.tiny{font-size:12.5px;color:var(--dim);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.card .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.card .time{font-weight:700;color:var(--blue)}
+.card .name{font-weight:700}
+.card .week{font-size:12.5px;color:var(--dim)}
+.card .task{font-size:13px;color:#374151;margin-top:3px}
+.card .sec{margin-top:8px}
+.card .sec b{font-size:13px}
+.pts{margin:4px 0 0 18px;padding:0;font-size:13px;color:#2b3440}
+.pts li{margin:2px 0}
+.links a{margin-right:8px;font-size:13px;color:var(--blue);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.eg{background:#0f172a;color:#dbeafe;border-radius:8px;padding:8px 10px;font:12.5px/1.45 Consolas,monospace;white-space:pre-wrap;margin-top:6px;overflow-x:auto}
+.ta{width:100%;min-height:64px;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:13px/1.5 inherit;resize:vertical}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:13px;margin-top:6px;margin-right:14px;cursor:pointer}
+.stat{font-size:13px;color:var(--dim)}
+.kbox{display:flex;flex-wrap:wrap;gap:10px}
+h2{font-size:16px;margin:22px 0 6px}
+.foot{margin-top:30px;font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+footer a{color:var(--blue);text-decoration:none}
+@media print{.bar,.chk,.ta,.tiny{display:none} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="head"></div>
+<div class="bar">
+  <button id="prev">‹ 前一天</button>
+  <input type="date" id="date" min="2026-12-01" max="2028-12-31">
+  <button id="next">后一天 ›</button>
+  <button id="today">今天</button>
+  <span id="phase" class="pill"></span>
+  <button id="export">导出 .md</button>
+  <button id="print">打印</button>
+</div>
+<div class="stat" id="stat"></div>
+<div class="tiny">勾选保存在本机浏览器；与「安全计划 / 提示词计划 / 就业流程计划 / 人性案例 / 古人手腕」共用同一份进度。笔记内容按周更新（每周我补下周）。</div>
+<div id="day"></div>
+<div class="foot">← <a href="index.html">回总站</a> · <a href="安全计划.html">安全计划</a> · <a href="提示词计划.html">提示词计划</a> · <a href="就业流程计划.html">就业流程计划</a> · <a href="人性案例.html">人性案例</a> · <a href="古人手腕.html">古人手腕</a></div>
+</div>
+<script src="notes-data.js"></script>
+<script src="human-data.js"></script>
+<script src="ancient-data.js"></script>
+<script>
+(function(){
+  var N = window.NOTES;
+  var HUMAN = window.HUMAN_PLAN || {weeks:[]};
+  var ANCIENT = window.ANCIENT || {weeks:[]};
+  var START = N.start;
+  var WD = ['日','一','二','三','四','五','六'];
+  var dateEl = document.getElementById('date');
+  var dayEl = document.getElementById('day');
+  var phaseEl = document.getElementById('phase');
+  var statEl = document.getElementById('stat');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function today(){ return ymd(new Date()); }
+  function dateFrom(s){ return new Date(s + 'T00:00:00'); }
+  function addDays(s, n){ var d = dateFrom(s); d.setDate(d.getDate()+n); return ymd(d); }
+  function load(k){ try { return JSON.parse(localStorage.getItem(k)||'{}')||{}; } catch(e){ return {}; } }
+  function save(k,o){ try { localStorage.setItem(k, JSON.stringify(o)); } catch(e){} }
+  function weekIdx(ds){
+    var days = (dateFrom(ds) - dateFrom(START)) / 86400000;
+    if (days < 0) return 0;
+    return Math.floor(days / 7) + 1;
+  }
+  function phase(ds){
+    if (ds < '2027-01-04') return {name:'本学期（剩几天）', key:'term'};
+    if (ds >= '2027-01-04' && ds <= '2027-01-17') return {name:'期末考试周', key:'exam'};
+    if (ds >= '2027-01-18' && ds <= '2027-02-28') return {name:'寒假 · 40 小时/周', key:'winter'};
+    if (ds >= '2027-03-01') return {name:'下学期 · 课表待定', key:'next'};
+    return {name:'', key:''};
+  }
+  function itemsFor(ds){
+    var ph = phase(ds);
+    var wd = String(dateFrom(ds).getDay());
+    if (ph.key === 'exam') {
+      return [
+        ['09:00–11:30','复习','先复习今天要考的那门，只做真题和笔记','exam'],
+        ['14:00–16:30','复习','第二门：错题本过一遍，不学新东西','exam'],
+        ['21:00–21:30','休息','书桌 30 分钟，当放松','rest'],
+        ['22:00–22:10','记录','今天复习到哪、明天考什么','log']
+      ];
+    }
+    if (ph.key === 'winter') return (N.winter[wd] || []).map(function(x){ return [x[0], x[1], x[2], keyOf(x[1], x[2])]; });
+    if (ph.key === 'term') return (N.plan[wd] || []).map(function(x){ return [x[0], x[1], x[2], keyOf(x[1], x[2])]; });
+    return [];
+  }
+  function keyOf(name, task){
+    if (name === '主项目') { if ((task||'').indexOf('AIoT') >= 0) return 'aiot'; return 'algo'; }
+    if (name === '项目') return 'project';
+    if (name === '蟒蛇书') return 'python';
+    if (name === '安全') return 'sec';
+    if (name === '提示词') return 'prompt';
+    if (name === '就业流程') return 'flow';
+    if (name === '案例') return 'case';
+    if (name === '古人') return 'ancient';
+    if (name === '英语') return 'eng';
+    if (name === '健身') return 'fitness';
+    if (name === '写作') return 'writing';
+    if (name === '记录') return 'log';
+    if (name === '计划') return 'plan';
+    if (name === '复习') return 'exam';
+    return 'other';
+  }
+  var TIP = {
+    sec: '先看课 30–45 分钟 → 去 PortSwigger 打 lab → 写完 writeup 记 3 行结论；卡住先看题目提示。',
+    prompt: '每写完一个提示词，用同样的任务跑 2 次对比，把「哪句话改了什么」记下来。',
+    flow: '先做再说，交付物是文档不是想法；每步产出都要能放进 GitHub。',
+    algo: '每题 20 分钟上限：先写暴力拿分，再想优化；错题当天重写一遍。',
+    python: '每章代码都要在 python-lab/ 里敲一遍，不要只看不敲。',
+    aiot: '先让灯闪起来，再谈上云；每一步都留串口日志。',
+    project: '每完成一章就 commit 一次，跑不通先回退。',
+    eng: '30 分钟里：10 分钟生词 + 20 分钟听力/阅读。',
+    fitness: '热身 5 分钟；疼就停、酸才继续；弹力带绕两圈。',
+    case: '先看视频，带 3 个问题看，再写判断卡（事实/手段/我的判断/3 个做法）。',
+    ancient: '先看视频，做 1 道判断题，再写判断卡；史实和传说分开。',
+    writing: '把本周一道题写成 800 字：错在哪、怎么想通的。',
+    log: '写 5 行：做完什么 / 卡在哪 / 明天三件事。',
+    plan: '30 分钟计划会：上周哪塌了、下周排七个格子。',
+    exam: '只看真题和笔记，不学新东西；错题本过一遍。',
+    rest: '放松 30 分钟，别刷手机太久。'
+  };
+  var GEN = {
+    sec: ['先花 30–45 分钟看课，看完立刻去 PortSwigger 打 lab', '卡住先读题目提示，再回看对应章节', '每个 lab 写 3 行 writeup：请求、利用、修复', '不懂的术语先记在「我的笔记」，晚上统一查', '验收：能对别人讲清这条漏洞怎么产生、怎么修', '不要只收藏不实操：打 lab 才算学会'],
+    prompt: ['写提示词前先写清目标与约束', '同一个需求写 3 个版本，对比输出差异', '把成功的提示词存进 prompts-lab 对应文件', '记一行：哪句话改了什么输出', '让 AI 输出表格 / JSON 更好检查', '每次迭代都保存旧版本，方便回滚', '把提示词放进 prompts-lab/0N.md 并提交', '周五前把 3 个版本都推送到 GitHub'],
+    flow: ['交付物是文档，不是想法——写下来才算数', '用用户原话当证据，别只写总结', '每条需求写清验收标准和验收人', '本周产出放 GitHub requirements/ 目录', '不确定的先写假设，周末复盘时验证', '找同学评审一次并记录 3 条意见', '把 PRD 写进 requirements/PRD.md', '在 GitHub 项目板建任务'],
+    case: ['先看视频再写判断卡：事实 → 手段 → 我的判断 → 3 个做法', '案例页每例有 3 个问题，看完逐个回答', '把今天的判断卡写进「我的笔记」', '这周 2 例：周三第 1 例，周六第 2 例', '不要只骂人：写清制度、激励、信息差', '学的是识别和防御，不是模仿', '记下你第一次看错的地方', '想一个你身边的类似场景', '一句话总结这例的手法', '对照判断卡模板检查有没有漏项'],
+    ancient: ['先看第一段视频，再做 1 道判断题', '史实和传说分开：标「传说」的只当故事读', '写判断卡四行：事实 / 手段 / 我的判断 / 3 个做法', '记一句原文，方便以后引用', '看完想「今天怎么用」', '这周 2 例：周三第 1 例，周六第 2 例', '标出这句话是谁说给谁听的', '记下当时的环境限制（信息慢、传信靠人）', '和现代职场对照：换到今天谁是谁', '一句话总结这例的手腕'],
+    eng: ['30 分钟拆开用：10 分钟生词 + 20 分钟听/读', '手机放远，别中途切到别的 App', '把 3 个生词抄进「我的笔记」', '今天没状态也要听完 15 分钟', '第二天再听一遍前一天的录音', '每周看一次生词本', '生词只记今天遇到的，别贪多', '听力先听两遍再对照原文', '遇到连读/弱读标出来', '读的时候不查词，读完再查'],
+    fitness: ['热身 5 分钟：肩、肘、腕绕环', '弹力带先检查有没有破口', '组间休息 60–90 秒', '疼就停，酸才继续', '结束后拉伸 3 分钟', '记一下今天做了几组几次', '动作慢一点，控制住下放', '最后 2 组做到接近力竭', '呼吸别憋着：发力呼气', '一天没练也不要补成两倍'],
+    algo: ['读题 + 样例先手算一遍', '每题写一句思路（20 字以内）', '卡 20 分钟就看题解，然后合上重写', '写完造一组边界数据自测', '错题当天重写一遍', '数据范围决定用 int 还是 long long', '多组输入先写 while(scanf(...)!=EOF)', '输出格式逐字对样例', '数组多开 5 个位置防越界', '每道题记一行：用的哪个模板'],
+    python: ['每章代码都在 python-lab/ 里敲一遍', '跑不通先看报错最后一行', '改一个变量看输出变了什么', '章末练习至少做 2 道', '代码 push 到 GitHub', '看懂不如敲一遍，不看书写一遍', '报错先看最后一行 + 行号', '缩进错了会报 IndentationError', '每章结束写 3 行小结', '把踩过的坑记进「我的笔记」'],
+    aiot: ['每一步都留串口日志', '改一处就上传跑一次', '记下今天改了什么、现象是什么', '接线先拍照再上电', '不清楚就查数据手册', '先点灯，再传感器，再联网', '引脚号写死成常量别散在代码里', '网络断了要能看日志判断', '每完成一步就 commit', '烧录失败先看端口/驱动', '接线断电再插拔', '把能跑的版本留一个备份'],
+    project: ['每完成一章就 commit 一次', '跑不通先回退到上一个能跑的版本', '先画小方块再换图片', '写完更新 README', '别把密钥/大文件提交到 GitHub', '一次只改一个地方', '把类和方法各自干什么写进注释', '用常量代替写死的数字', '出错先看 traceback 最后一行', '做完一个小节就跑一次程序', '清空 pycache 再试一次', '把学到的函数名记在「我的笔记」'],
+    log: ['写 5 行：做完什么、卡在哪、明天三件事', '写具体一点，别写“今天学了”', '第 1 行：今天实际完成了哪几块', '第 2 行：今天卡在哪一步', '第 3 行：今天最有用的一条笔记', '第 4 行：明天三件事（按时间排）', '第 5 行：今天状态 1–5 分', '只写事实，不写感想', '写不完就写 3 行', '天天写，比写得好看重要'],
+    plan: ['上周哪一件没做？为什么', '下周七个格子怎么排', '下周只定三件事', '早一点写完，别拖到 22:00 之后', '看上周勾选：完成率低于 60% 就减量', '下周把最难的一块放在早上', '把下周要交的东西先列出来', '检查有没有撞课表', '给下周留一个空档（补做用）', '写一条本周原则（一句话）'],
+    writing: ['选本周一道错题/卡壳题', '写 800 字：错在哪、怎么想通', '结尾写一句下次怎么避免', '写完发到博客', '题目就写「我在 X 题上卡了 20 分钟」', '把错误代码和正确代码都贴上去', '写清楚手算样例时的想法', '写完后自己读一遍再发', '本篇留一句话给自己下次看', '一个月后回看一次这篇'],
+    exam: ['先看今天要考的那门，做一套真题', '错题本过一遍，不学新东西', '别熬夜，22:30 前睡', '手机放远，整块时间别看消息', '真题先做完再对答案', '错题只标「会/不会」', '不会的题先跳到会的', '考试当天带齐证件和笔', '提前 20 分钟到考场', '考完别对答案，准备下一门'],
+    rest: ['放松 30 分钟', '别刷手机太久，起来动一下', '喝水 + 走一走', '起来拉伸一下脖子和腰', '听会儿歌或闭眼 10 分钟', '不看学习内容', '定好明天几点睡', '洗漱完就躺下', '睡前别喝咖啡或浓茶', '手机放远一点充电']
+  };
+  var GEN_EG = {
+    sec: '例子：curl -i http://127.0.0.1:8000/ 看响应头（状态码/Server/Set-Cookie）；把这条请求拖进 Burp Repeater 改一个参数再发一次。',
+    prompt: '例子：「用 Python 写一个把 CSV 转 JSON 的脚本。输入：一个 CSV 文件路径；输出：同名 .json；约束：只用标准库、空值保留为空字符串；输出格式：给 3 行示例。」',
+    flow: '例子：把「我要一个背单词的小程序」写成用户故事：「作为背单词的学生，我想每天只背 20 个词，以便 30 天记住 600 词」＋验收：打开能看到今天的 20 个词。'
+  };
+  var SUBJECT_EXTRA = {algo:1, python:1, aiot:1, project:1, eng:1, fitness:1};
+  var SUBJECT_NAME = {algo:'蓝桥杯', python:'蟒蛇书', aiot:'AIoT', project:'项目', eng:'英语', fitness:'健身',
+                      sec:'安全', prompt:'提示词', flow:'就业流程', case:'人性案例', ancient:'古人手腕'};
+
+  function trackOf(prefix, fallback){
+    try { return localStorage.getItem(prefix + '-track') || fallback; } catch(e) { return fallback; }
+  }
+  function dataFor(key, wi){
+    if (wi <= 0) return null;
+    if (key === 'sec') return (N.sec || [])[wi-1] || null;
+    if (key === 'prompt') {
+      var t = trackOf('prompt-course-v1', Object.keys(N.prompt||{})[0]);
+      var arr = (N.prompt||{})[t] || [];
+      return arr[wi-1] ? {title: arr[wi-1].title, course: arr[wi-1].course, points: arr[wi-1].points, tasks: arr[wi-1].tasks, track: t} : null;
+    }
+    if (key === 'flow') {
+      var t2 = trackOf('flow-course-v1', Object.keys(N.flow||{})[0]);
+      var arr2 = (N.flow||{})[t2] || [];
+      return arr2[wi-1] ? {title: arr2[wi-1].title, course: arr2[wi-1].course, points: arr2[wi-1].points, tasks: arr2[wi-1].tasks, track: t2} : null;
+    }
+    if (SUBJECT_EXTRA[key]) return (N.extra[key] || [])[wi-1] || null;
+    if (key === 'case') return (HUMAN.weeks || [])[wi-1] || null;
+    if (key === 'ancient') return (ANCIENT.weeks || [])[wi-1] || null;
+    return null;
+  }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function render(ds){
+    dateEl.value = ds;
+    var ph = phase(ds);
+    phaseEl.textContent = ph.name;
+    var d4 = dateFrom(ds);
+    var header = '<h1>学习笔记 · ' + ds + ' 周' + WD[d4.getDay()] + '</h1>'
+      + '<div class="sub">按时间表自动出当天课程笔记 + 补充说明；我的笔记保存在本机浏览器，可导出 .md</div>';
+    document.getElementById('head').innerHTML = header;
+    var items = itemsFor(ds);
+    if (ph.key === 'exam') document.getElementById('head').insertAdjacentHTML('beforeend', '');
+    var h = '';
+    if (ph.key === 'next') {
+      h += '<div class="card"><b>2027-03-01 起：下学期 · 课表待定</b><div class="small" style="margin-top:4px">把下学期课表发我，我再排具体时段。在那之前按寒假的节奏继续；安全计划可接着第 7–24 周走。</div></div>';
+    }
+    if (!items.length && ph.key !== 'next') {
+      h += '<div class="card">这一天没有排课。</div>';
+    }
+    var notesStore = load('notes-v1');
+    var doneLocal = load('notes-done-v1');
+    var total = items.length, done = 0;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i], tm = it[0], name = it[1], task = it[2], key = it[3];
+      var wi = weekIdx(ds);
+      var d = dataFor(key, wi);
+      var k = ds + '|' + i;
+      // checkbox shared key?
+      var syncKey = null, syncStore = null, syncVal = false;
+      if (key === 'sec' && wi >= 1 && wi <= 24) { syncKey = ds + '|' + wi; syncStore = 'sec-course-v1'; }
+      else if ((key === 'prompt' || key === 'flow') && d) {
+        syncStore = key === 'prompt' ? 'prompt-course-v1' : 'flow-course-v1';
+        syncKey = (d.track || '') + '|' + (wi - 1);
+      }
+      if (syncKey) {
+        var st = load(syncStore);
+        syncVal = !!st[syncKey];
+      }
+      var isDone = syncKey ? syncVal : !!doneLocal[k];
+      if (isDone) done++;
+      var title = '';
+      if (d && d.theme) title = d.theme;
+      else if (d && d.t) title = d.t;
+      else if (d && d.title) title = d.title;
+      h += '<div class="card" data-i="' + i + '">';
+      h += '<div class="hd"><span class="time">' + esc(tm) + '</span><span class="name">' + esc(name) + '</span>';
+      if (wi > 0) h += '<span class="week">第 ' + wi + ' 周' + (title ? ' · ' + esc(title) : '') + '</span>';
+      h += '</div>';
+      h += '<div class="task">' + esc(task) + (TIP[key] ? '　<span style="color:#6b7684">· ' + TIP[key] + '</span>' : '') + '</div>';
+      // 要点
+      var pts = null, links = null, hw = '', eg = '';
+      if (key === 'sec' && d) { pts = d.points; links = d.course; hw = d.hw; }
+      else if ((key === 'prompt' || key === 'flow') && d) { pts = d.points; links = d.course; hw = (d.tasks || []).join('；'); }
+      else if (SUBJECT_EXTRA[key] && d) { pts = d.pts; eg = d.eg || ''; }
+      else if (key === 'eng' && !d && N.pre && N.pre.eng) { pts = N.pre.eng.pts; eg = N.pre.eng.eg; }
+      else if (key === 'algo' && !d && N.pre && N.pre.algo) { pts = N.pre.algo.pts; eg = N.pre.algo.eg; }
+      else if (key === 'sec' && !d && N.pre && N.pre.sec) { pts = N.pre.sec.pts; }
+      if (key === 'sec' && d && d.labs) pts = (pts || []).concat(d.labs);
+      if (pts && GEN[key]) {
+        var g2 = GEN[key];
+        for (var gi = 0; gi < g2.length && pts.length < 10; gi++) {
+          if (pts.indexOf(g2[gi]) < 0) pts.push(g2[gi]);
+        }
+      } else if (GEN[key]) { pts = GEN[key].slice(); }
+      if (pts && pts.length > 15) pts = pts.slice(0, 15);
+      if (!eg && GEN_EG[key]) eg = GEN_EG[key];
+      if (pts && pts.length) {
+        h += '<div class="sec"><b>' + ((key === 'case' || key === 'ancient') ? '怎么学' : '要点') + '</b><ul class="pts">';
+        for (var q = 0; q < pts.length; q++) h += '<li>' + esc(pts[q]) + '</li>';
+        h += '</ul></div>';
+      }
+      if (links) {
+        h += '<div class="links" style="margin-top:6px"><b style="font-size:13px">课程/资料：</b>';
+        for (var r = 0; r < links.length; r++) {
+          if (links[r][1]) h += '<a href="' + esc(links[r][1]) + '" target="_blank" rel="noopener">' + esc(links[r][0]) + '</a>';
+          else h += '<span>' + esc(links[r][0]) + '</span> ';
+        }
+        h += '</div>';
+      }
+      if (hw) h += '<div class="small" style="margin-top:6px;font-size:13px"><b>要交的：</b>' + esc(hw) + '</div>';
+      if (eg) h += '<div class="eg">' + esc(eg) + '</div>';
+      if (key === 'case') {
+        h += '<div class="sec"><b>本周 2 例（去人性案例页看视频和事实）</b><div class="kbox">';
+        var hw2 = (HUMAN.weeks||[])[wi-1];
+        if (hw2) hw2.cases.forEach(function(c){ h += caseChk('human-cases-v1', c.k, c.title); });
+        h += '</div><div class="links" style="margin-top:4px"><a href="人性案例.html">→ 打开 人性案例</a></div></div>';
+      }
+      if (key === 'ancient') {
+        h += '<div class="sec"><b>本周 2 例（去古人手腕页看视频和事实）</b><div class="kbox">';
+        var aw2 = (ANCIENT.weeks||[])[wi-1];
+        if (aw2) aw2.cases.forEach(function(c){ h += caseChk('ancient-v1', c.id, c.title); });
+        h += '</div><div class="links" style="margin-top:4px"><a href="古人手腕.html">→ 打开 古人手腕</a></div></div>';
+      }
+      if (ph.key === 'winter' && key === 'plan') {
+        h += '<div class="sec"><b>本周复盘 3 问</b><ul class="pts"><li>上周哪一件没做？</li><li>下周七个格子怎么排？</li><li>下周只定三件事是什么？</li></ul></div>';
+      }
+      var noteKey = k + '|' + key;
+      h += '<textarea class="ta" data-nk="' + esc(noteKey) + '" placeholder="我的笔记（自动保存在本机浏览器）...">' + esc(notesStore[noteKey] || '') + '</textarea>';
+      h += '<label class="chk"><input type="checkbox" data-cb="' + i + '"' + (isDone ? ' checked' : '') + '><span>' + (syncKey ? (key === 'sec' ? '今天这块做完了' : '本周完成') : '这块做完了') + '</span></label>';
+      h += '</div>';
+    }
+    dayEl.innerHTML = h;
+    statEl.textContent = '今日完成 ' + done + ' / ' + total + ' 块' + (ph.key === 'next' ? '（课表待定）' : '');
+    // bind textarea
+    dayEl.querySelectorAll('textarea[data-nk]').forEach(function(ta){
+      ta.addEventListener('input', function(){
+        var s = load('notes-v1');
+        s[ta.getAttribute('data-nk')] = ta.value;
+        save('notes-v1', s);
+      });
+    });
+    // bind checkbox
+    dayEl.querySelectorAll('input[data-cb]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var i = +cb.getAttribute('data-cb');
+        var it = items[i];
+        var key = it[3], wi = weekIdx(ds);
+        var d = dataFor(key, wi);
+        var syncKey = null, syncStore = null;
+        if (key === 'sec' && wi >= 1 && wi <= 24) { syncKey = ds + '|' + wi; syncStore = 'sec-course-v1'; }
+        else if ((key === 'prompt' || key === 'flow') && d) {
+          syncStore = key === 'prompt' ? 'prompt-course-v1' : 'flow-course-v1';
+          syncKey = (d.track || '') + '|' + (wi - 1);
+        }
+        if (syncKey) {
+          var st = load(syncStore);
+          if (cb.checked) st[syncKey] = 1; else delete st[syncKey];
+          save(syncStore, st);
+        } else {
+          var dl = load('notes-done-v1');
+          if (cb.checked) dl[ds + '|' + i] = 1; else delete dl[ds + '|' + i];
+          save('notes-done-v1', dl);
+        }
+        render(ds);
+      });
+    });
+    // bind case checkboxes
+    dayEl.querySelectorAll('input[data-case]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var store = cb.getAttribute('data-store'), kk = cb.getAttribute('data-case');
+        var st = load(store);
+        if (cb.checked) st[kk] = 1; else delete st[kk];
+        save(store, st);
+        render(ds);
+      });
+    });
+    // case checkbox states
+    dayEl.querySelectorAll('input[data-case]').forEach(function(cb){
+      var store = cb.getAttribute('data-store'), kk = cb.getAttribute('data-case');
+      cb.checked = !!load(store)[kk];
+    });
+  }
+  function caseChk(store, k, title){
+    var st = load(store);
+    return '<label class="chk" style="font-size:12.5px"><input type="checkbox" data-store="' + store + '" data-case="' + esc(k) + '"' + (st[k] ? ' checked' : '') + '>' + esc(title) + '</label>';
+  }
+  document.getElementById('prev').addEventListener('click', function(){ var v = dateEl.value || today(); var p = addDays(v, -1); render(p); });
+  document.getElementById('next').addEventListener('click', function(){ var v = dateEl.value || today(); var p = addDays(v, 1); render(p); });
+  document.getElementById('today').addEventListener('click', function(){ render(today()); });
+  dateEl.addEventListener('change', function(){ render(dateEl.value || today()); });
+  document.getElementById('export').addEventListener('click', function(){
+    var ds = dateEl.value || today();
+    var ph = phase(ds);
+    var items = itemsFor(ds);
+    var notesStore = load('notes-v1');
+    var md = '# 学习笔记 ' + ds + '（' + ph.name + '）\n\n';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i], key = it[3], wi = weekIdx(ds), d = dataFor(key, wi);
+      md += '## ' + it[0] + ' ' + it[1] + '\n\n' + it[2] + '\n\n';
+      var pts = null, eg = '', links = null, hw = '';
+      if (key === 'sec' && d) { pts = d.points; links = d.course; hw = d.hw; }
+      else if ((key === 'prompt' || key === 'flow') && d) { pts = d.points; links = d.course; hw = (d.tasks||[]).join('；'); }
+      else if (SUBJECT_EXTRA[key] && d) { pts = d.pts; eg = d.eg || ''; }
+      if (pts) { md += '**要点**\n'; pts.forEach(function(p){ md += '- ' + p + '\n'; }); md += '\n'; }
+      if (links) { md += '**资料**\n'; links.forEach(function(l){ md += '- ' + l[0] + (l[1] ? ' ' + l[1] : '') + '\n'; }); md += '\n'; }
+      if (hw) md += '**要交的**：' + hw + '\n\n';
+      if (eg) md += '```\n' + eg + '\n```\n\n';
+      var nk = ds + '|' + i + '|' + key;
+      if (notesStore[nk]) md += '**我的笔记**\n\n' + notesStore[nk] + '\n\n';
+    }
+    var blob = new Blob([md], {type: 'text/markdown;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '笔记_' + ds + '.md';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+  render(today());
+})();
+</script>
+</body>
+</html>
