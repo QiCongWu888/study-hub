@@ -146,7 +146,7 @@ details.lay .rt{color:var(--dim);font-size:12px;font-weight:400}
   </table></div>
   <p class="lead">提示词：按岗位 5 个方向各 6 周（软件开发 / AI 应用 / 安全 / 数据 / 产品），每周 2 小时，见「提示词」。</p>
   <p class="lead">英语：先四级（2027-06 里程碑）再雅思（2028-10 / 11 首考，目标 6.5–7.0）；下学期 6–8 小时/周，见「英语计划」。</p>
-  <p class="lead">外企实习：目标 2027 年暑假（7–8 月）进刚进入中国的外企做 实施 / FDE / 解决方案工程师；2027-02 起准备，见「实习」。</p>
+  <p class="lead">外企实习：目标 2028 年暑假（7–8 月，大二结束）进刚进入中国的外企做 实施 / FDE / 解决方案工程师；2028-02 起准备，大一到大二上先打雅思和技术，见「实习」。</p>
   <details><summary>合规红线（点开）</summary><div class="card"><ul style="margin:0;padding-left:22px"><li>只测自己搭的环境、学校授权的靶场、明确书面授权的系统</li><li>不做未授权扫描、不碰同学账号、不下载来路不明的样本到本机</li><li>被治安处罚一次，5 年内不得从事网络安全关键岗位（网安法 63 条）</li><li>客户数据只在授权范围与授权期内使用，交付后删除副本</li><li>所有涉及钱的承诺写在合同里，口头承诺不算</li></ul></div></details>
 </section>
 
@@ -456,7 +456,7 @@ countdown();
       });
     }
   }
-  // ---- 外企实习（2027 暑假）
+  // ---- 外企实习（2028 暑假 · 大二结束）
   var iBox = document.getElementById('interntoday');
   if (iBox && window.INTERN) {
     var IP = window.INTERN, IKEY = 'intern-v1';
@@ -464,7 +464,7 @@ countdown();
     var istart = fParse(IP.start);
     var iidx = Math.floor((fToday - istart) / 86400000 / 7);
     if (iidx < 0) {
-      iBox.innerHTML = '<div class="card" style="background:var(--soft);border:1px solid var(--line)"><b>外企实习 · 计划还没开始</b><div style="font-size:13.5px;color:var(--dim);margin-top:4px">' + IP.start + ' 开始，共 ' + IP.total + ' 周；目标 2027 年暑假进刚进入中国的外企做 实施 / FDE / 解决方案工程师。现在先列 20 家目标公司、GitHub README 改英文。</div></div>';
+      iBox.innerHTML = '<div class="card" style="background:var(--soft);border:1px solid var(--line)"><b>外企实习 · 计划还没开始</b><div style="font-size:13.5px;color:var(--dim);margin-top:4px">' + IP.start + ' 开始，共 ' + IP.total + ' 周；目标 2028 年暑假（大二结束）进刚进入中国的外企做 实施 / FDE / 解决方案工程师。2028-02 开始投；之前先把雅思和技术打好。</div></div>';
     } else {
       var iw = IP.weeks[Math.min(iidx, IP.total - 1)];
       var ih = '<div class="card" style="background:var(--soft);border:1px solid var(--line)">';
