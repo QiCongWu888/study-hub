@@ -84,7 +84,8 @@ footer a{color:var(--blue);text-decoration:none}
   function phase(ds){
     if (ds < '2027-01-04') return {name:'本学期（剩几天）', key:'term'};
     if (ds >= '2027-01-04' && ds <= '2027-01-17') return {name:'期末考试周', key:'exam'};
-    if (ds >= '2027-01-18' && ds <= '2027-02-28') return {name:'寒假 · 40 小时/周', key:'winter'};
+    if (ds >= '2027-02-01' && ds <= '2027-02-07') return {name:'春节周 · 40 小时/周（不变）', key:'wintercny'};
+    if (ds >= '2027-01-18' && ds <= '2027-02-28') return {name:'寒假 · 50 小时/周', key:'winter'};
     if (ds >= '2027-03-01') return {name:'下学期 · 课表待定', key:'next'};
     return {name:'', key:''};
   }
@@ -100,6 +101,7 @@ footer a{color:var(--blue);text-decoration:none}
       ];
     }
     if (ph.key === 'winter') return (N.winter[wd] || []).map(function(x){ return [x[0], x[1], x[2], keyOf(x[1], x[2])]; });
+    if (ph.key === 'wintercny') return ((N.winterCny || {})[wd] || []).map(function(x){ return [x[0], x[1], x[2], keyOf(x[1], x[2])]; });
     if (ph.key === 'term') return (N.plan[wd] || []).map(function(x){ return [x[0], x[1], x[2], keyOf(x[1], x[2])]; });
     return [];
   }
