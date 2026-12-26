@@ -97,6 +97,7 @@ details.lay .rt{color:var(--dim);font-size:12px;font-weight:400}
   <a href="就业流程计划.html">流程</a>
   <a href="人性案例.html">案例</a>
   <a href="古人手腕.html">古人</a>
+  <a href="日常法律.html">法律</a>
   <a href="学习进度.html">剧集</a>
   <a href="数字人训练.html">数字人</a>
   <a href="笔记.html">笔记</a>
@@ -112,6 +113,7 @@ details.lay .rt{color:var(--dim);font-size:12px;font-weight:400}
   <div id="flowtoday" style="margin-top:14px"></div>
   <div id="humantoday" style="margin-top:14px"></div>
   <div id="ancienttoday" style="margin-top:14px"></div>
+  <div id="lawtoday" style="margin-top:14px"></div>
   <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
     <button onclick="exportCSV()">导出打卡记录 CSV</button>
     <button onclick="clearToday()">清空今天的勾</button>
@@ -165,12 +167,13 @@ details.lay .rt{color:var(--dim);font-size:12px;font-weight:400}
 </section>
 
 <footer>
-  学习总站 v1 · 生成于 2026-12-25 · <a href="https://qicongwu888.github.io/" target="_blank" rel="noopener">博客（启明记）</a> · 文档在 <code>D:\学习总站\文档\</code> · <a href="洛谷刷题表.md">洛谷刷题表</a> · <a href="时间账.md">时间账</a> · <a href="书单-待下单.md">买书清单</a> · <a href="做题笔记/题解.html">做题笔记</a> · <a href="学习进度.html">学习进度（剧集）</a> · <a href="每日5行.html">每日5行</a> · <a href="数字人训练.html">数字人训练</a> · <a href="安全计划.html">安全计划</a> · <a href="提示词计划.html">提示词计划</a> · <a href="就业流程计划.html">就业流程计划</a> · <a href="人性案例.html">人性案例</a> · <a href="古人手腕.html">古人手腕</a>
+  学习总站 v1 · 生成于 2026-12-26 · <a href="https://qicongwu888.github.io/" target="_blank" rel="noopener">博客（启明记）</a> · 文档在 <code>D:\学习总站\文档\</code> · <a href="洛谷刷题表.md">洛谷刷题表</a> · <a href="时间账.md">时间账</a> · <a href="书单-待下单.md">买书清单</a> · <a href="做题笔记/题解.html">做题笔记</a> · <a href="学习进度.html">学习进度（剧集）</a> · <a href="每日5行.html">每日5行</a> · <a href="数字人训练.html">数字人训练</a> · <a href="安全计划.html">安全计划</a> · <a href="提示词计划.html">提示词计划</a> · <a href="就业流程计划.html">就业流程计划</a> · <a href="人性案例.html">人性案例</a> · <a href="古人手腕.html">古人手腕</a> · <a href="日常法律.html">日常法律</a>
 </footer>
 </div>
 <script src="plan-data.js"></script>
 <script src="human-data.js"></script>
 <script src="ancient-data.js"></script>
+<script src="law-data.js"></script>
 <script>
 const PLAN = {"1": [["12:40–12:55", "英语", "听或读 15 分钟，手机放远点", "英语", "所有技术岗", "能读英文文档"], ["22:00–22:10", "记录", "今天 5 行：做完什么、卡在哪、明天三件事", "复盘", "所有岗位", "每周有连续性记录"]], "2": [["12:40–12:55", "英语", "听或读 15 分钟", "英语", "所有技术岗", "能读英文文档"], ["19:00–21:30", "主项目", "蓝桥杯 2 题（洛谷入门题单）+ 每题写一句思路", "算法", "软件开发", "Python 解题 200 题"], ["21:30–21:55", "安全", "25 分钟：本周 W2，按安全计划今日模板做", "安全", "安全运营", "懂基础攻防与法条"], ["22:10–22:20", "记录", "5 行记录 + 明天三件事", "复盘", "所有岗位", "每周有连续性记录"]], "3": [["14:30–17:00", "主项目", "蓝桥杯 4 题（整块时间，先易后难，卡 20 分钟看题解）", "算法", "软件开发", "Python 解题 200 题"], ["17:00–17:30", "案例", "真实案例 30 分钟：本周第 1 例，写判断卡（见「案例」）", "理解人", "用户研究 / 产品", "能拆解事件里的手段与动机"], ["17:30–18:00", "古人", "古人手腕 30 分钟：本周第 1 例，先看视频再写判断卡（见「古人」）", "理解人", "用户研究 / 产品", "能拆解古人手段与动机"], ["19:00–19:15", "英语", "听或读 15 分钟", "英语", "所有技术岗", "能读英文文档"], ["22:00–22:10", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]], "4": [["19:00–20:45", "主项目", "蓝桥杯 2 题 + 把昨天的错题重写一遍", "算法", "软件开发", "Python 解题 200 题"], ["20:45–21:10", "安全", "25 分钟：安全计划今日模板", "安全", "安全运营", "懂基础攻防与法条"], ["21:30–21:40", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]], "5": [["16:30–18:30", "主项目", "本周周测：2 题限时 60 分钟，剩下时间对答案", "算法", "软件开发", "能限时独立解题"], ["18:30–19:15", "健身", "户外或弹力带 45 分钟", "体能", "所有岗位", "能扛住实习强度"], ["20:00–20:25", "安全", "25 分钟：安全计划今日模板", "安全", "安全运营", "懂基础攻防与法条"], ["22:00–22:10", "记录", "5 行记录 + 本周复盘三条", "复盘", "所有岗位", "每周有连续性记录"]], "6": [["09:00–12:00", "主项目", "整块 3 小时：先 4 题，再写一篇题解或博客草稿", "算法+写作", "软件开发", "有公网博客和题解"], ["14:00–14:30", "案例", "真实案例 30 分钟：本周第 2 例 + 复盘判断卡", "理解人", "用户研究 / 产品", "能拆解事件里的手段与动机"], ["14:30–15:00", "古人", "古人手腕 30 分钟：本周第 2 例 + 复盘判断卡", "理解人", "用户研究 / 产品", "能拆解古人手段与动机"], ["15:40–16:40", "写作", "把本周一道题写成 800 字：错在哪、怎么想通的", "写作", "所有岗位", "博客持续更新"], ["17:00–17:45", "健身", "户外或单杠 45 分钟", "体能", "所有岗位", "能扛住实习强度"], ["22:00–22:10", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]], "0": [["09:30–10:15", "健身", "有氧或拉伸 45 分钟", "体能", "所有岗位", "能扛住实习强度"], ["15:00–17:00", "主项目", "补欠的题 + 下周计划：只定三件事", "算法+计划", "软件开发", "每周有明确交付"], ["19:30–20:00", "计划", "30 分钟计划会：上周哪塌了、下周排七个格子", "复盘", "所有岗位", "能自己排优先级"], ["22:00–22:10", "记录", "5 行记录", "复盘", "所有岗位", "每周有连续性记录"]]};
 const CERTS = [["2026-12-18 14:00", "蓝桥杯报名截止", "2026-12-18"], ["2027-01-04 ~ 01-17", "期末考试周", "2027-01-04"], ["2027-04-10 / 11", "蓝桥杯省赛（第 18 届）", "2027-04-10"], ["2027-02 下旬", "软考：寒假最后一周看真题结构", "2027-02-22"], ["2027-03 中下旬", "软考报名（上学期）", "2027-03-15"], ["2027-04 起", "软考冲刺 6–8 周", "2027-04-15"], ["2027-05 下旬", "软考中级：软件设计师", "2027-05-22"], ["2027-11 上旬", "软考中级（顺延档）", "2027-11-01"], ["2028-06", "华为 ICT 大赛", "2028-06-01"], ["2028-09", "HCIA-AI", "2028-09-01"], ["2028 年内", "鸿蒙 HCIA（H14-211）", "2028-10-01"], ["2029-11", "软考高级（试考）", "2029-11-01"]];
@@ -386,6 +389,32 @@ countdown();
         });
       });
     }
+  }
+  // ---- 日常法律
+  var lBox = document.getElementById('lawtoday');
+  if (lBox && window.LAW_PLAN) {
+    var LP = window.LAW_PLAN, LKEY = 'law-v1';
+    var lst = fGet(LKEY); lst.done = lst.done || {};
+    var lstart = fParse(LP.start) || fToday;
+    var lidx = Math.max(0, Math.floor((fToday - lstart) / 86400000));
+    var lc = LP.cases[lidx % LP.cases.length];
+    var ln = Object.keys(lst.done).length;
+    var lh = '<div class="card" style="background:var(--soft);border:1px solid var(--line)">';
+    lh += '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b>日常法律 · 今天 1 条（已读 ' + ln + ' / ' + LP.cases.length + '）</b><a href="日常法律.html" style="font-size:13px">看全部 ' + LP.cases.length + ' 条 →</a></div>';
+    lh += '<div style="font-size:13.5px;margin-top:4px"><span style="display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#eef2ff;color:#1d4ed8;margin-right:6px">' + lc.cat + '</span><a href="日常法律.html#c-' + lc.id + '">' + lc.title + '</a></div>';
+    lh += '<div style="font-size:12.5px;color:var(--dim);margin-top:2px">' + lc.scene + '</div>';
+    lh += '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><input type="checkbox" data-lk="' + lc.id + '"' + (lst.done[lc.id] ? ' checked' : '') + '><span>看完了，记住了</span></label>';
+    lh += '<div style="font-size:12.5px;color:var(--dim);margin-top:4px">按日期轮换，每天 3 分钟看 1 条；遇到事再翻全页。</div></div>';
+    lBox.innerHTML = lh;
+    var lcb = lBox.querySelector('input[data-lk]');
+    if (lcb) lcb.addEventListener('change', function () {
+      var k = lcb.getAttribute('data-lk');
+      if (lcb.checked) lst.done[k] = 1; else delete lst.done[k];
+      fSet(LKEY, lst);
+      var n2 = Object.keys(lst.done).length;
+      var b = lBox.querySelector('b');
+      if (b) b.textContent = '日常法律 · 今天 1 条（已读 ' + n2 + ' / ' + LP.cases.length + '）';
+    });
   }
 })();
 
