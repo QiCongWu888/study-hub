@@ -36,15 +36,15 @@ table.bp th{background:#f1f5f9}
 </style></head><body>
 <div class="wrap">
 <h1>Web 安全 · 24 周课程计划</h1>
-<p class="lead">2027-01-18 开始 · 每周 8–10 小时（24 周课表占 4–6 小时，其余放红蓝实战 / AI 主线 / 周报） · 红队主攻 + 红蓝双修 + AI 主线</p>
+<p class="lead">2027-01-18 开始 · 每周 8–10 小时（24 周课表占 4–6 小时，其余放红蓝实战 / AI 主线 / 周报） · 大一红队打底 → 大二起蓝队逐年加重（大三大四蓝队为主）· AI 贯穿</p>
 
 <details class="bp" id="blueprint" open>
 <summary><b>安全蓝图：2 年 → 5 年 → 10 年</b>（红队主攻 · 红蓝双修 · AI 主线 · 每周 8–10 小时）</summary>
 
 <h3>定位与规矩</h3>
 <div class="note">
-<b>目标</b>：顶尖攻击者 + 顶尖防御者（紫队）。毕业主攻红队 / 渗透，安全 + 开发双修（AIoT 安全 + FDE 交付）。<br>
-<b>训练比例</b>：红队 40% / 蓝队 30% / AI 安全 20% / 写报告 10%。红蓝交替：周中红队，周五蓝队，AI 单独一格，周末两个 90 分钟整块（哪天不固定，按周选）。<br>
+<b>目标</b>：紫队根基，蓝队逐年加重——大一红队打底（懂攻击才防得住），大二蓝队加重，大三、大四蓝队为主（检测工程 / 威胁狩猎 / 应急响应 / AI 安全）。毕业主投蓝队安全工程师 / 安全运营 / 检测工程 / AI 安全。<br>
+<b>训练比例（按年级）</b>：大一 红 40 / 蓝 30 / AI 安全 20 / 报告 10；大二 红 30 / 蓝 40 / 20 / 10；大三 红 20 / 蓝 50 / 20 / 10；大四 红 15 / 蓝 55 / 20 / 10。红蓝交替：周中红队，周五蓝队，AI 单独一格，周末两个 90 分钟整块（哪天不固定，按周选）。<br>
 <b>红线</b>：只打授权靶场（PortSwigger、HTB、VulnHub、DVWA、Juice Shop）、授权 SRC（补天、CNVD 声明范围）、自有资产；不碰非授权目标。
 </div>
 
@@ -71,24 +71,35 @@ table.bp th{background:#f1f5f9}
 <li>比赛：CTF ≥ 3 场（个人 2 + 团队 1）、护网 ≥ 1 次（看时间安排）</li>
 <li>证书：eJPT（2027-09~10 考，¥1–2 千内）；PT1 备选；2027-11 软考中级（大二上）；OSCP 只备考不强考</li>
 <li>作品集：GitHub + 博客 writeup + 视频讲解 各 ≥ 1</li>
+<li>蓝队（大二起加重）：Sigma ≥ 5 条 + IR 报告 ≥ 1 份 + 攻击链 / 检测复现 ≥ 3 篇</li>
 </ul></div>
+
+<h3>大学四年：蓝队逐年加重（大二起加蓝，大三大四蓝队为主）</h3>
+<table class="bp">
+<thead><tr><th>学年</th><th>时间</th><th>重心</th><th>红 / 蓝 / AI / 报告</th><th>主要动作</th><th>交付 / 证书 / 比赛</th></tr></thead>
+<tbody>
+<tr><td>大一</td><td>2026-09 → 2027-06</td><td>地基 + 红队打底 + 蓝队入门</td><td>40 / 30 / 20 / 10</td><td>安全 24 周（2027-01-18 起）；HTTP/Burp/OWASP；建 home lab（AD + Win10 + Ubuntu）装 Wazuh 看日志；蓝队只做入门（看日志 + 写 5 条 Sigma）</td><td>PortSwigger 前 40 题记录；eJPT（2027-09~10）；寒假蓝桥杯</td></tr>
+<tr><td>大二</td><td>2027-09 → 2028-06</td><td>蓝队加重：检测与响应</td><td>30 / 40 / 20 / 10</td><td>蓝队主线：日志 / 流量分析（Sysmon、Zeek、Wazuh、Sigma/YARA）、IR 四剧本；红队保持（内网 AD / CTF / HTB 10 台）；AI 安全：LLM 红队（越狱 / 提示注入）</td><td>5 条 Sigma + 2 份 IR 报告 + 1 篇攻击链检测复现；软考中级（2027-11）；CTF 2 场</td></tr>
+<tr><td>大三</td><td>2028-09 → 2029-06</td><td>蓝队为主 + 安全实习</td><td>20 / 50 / 20 / 10</td><td>检测工程 / 威胁狩猎 / 云与身份安全；护网或 SOC 实习（蓝队）；eCPPT / PNPT 或 OSCP 备选；英语雅思启动（2029-01）</td><td>蓝队实习 1 段；检测规则 ≥ 20 条；1 篇公开蓝队报告；HCIA-AI（2028-09 选做）</td></tr>
+<tr><td>大四</td><td>2029-09 → 2030-06</td><td>蓝队实习 + 毕业入职</td><td>15 / 55 / 20 / 10</td><td>2029 秋招主投蓝队安全工程师 / AI 安全 / 安服与解决方案；2029-08/09 雅思首考；毕业设计选蓝队 / AI 安全方向</td><td>1 个蓝队实习转正或 offer；2 份完整蓝队项目作品；雅思出分</td></tr>
+</tbody></table>
 
 <h3>5 年计划：2027 → 2031（每年一格）</h3>
 <table class="bp">
 <thead><tr><th>年</th><th>位置</th><th>目标（硬指标）</th></tr></thead>
 <tbody>
 <tr><td>2027</td><td>大一 → 大二</td><td>红队 Web + 蓝队地基；软考中级（11 月）；蓝桥杯省赛；PortSwigger 50 lab</td></tr>
-<tr><td>2028</td><td>大二</td><td>双端作品集 1.0；eJPT 已在 2027 考；eCPPT / PNPT 1 张；暑期实习投递；CTF 2–3 场</td></tr>
-<tr><td>2029</td><td>大三</td><td>安全实习（红队 / 安服 / SOC）；CVE ≥ 1；CTF 团队赛前 10；OSCP 应试（用实习工资考）</td></tr>
-<tr><td>2030</td><td>大四 → 毕业</td><td>入职红队 / 安服 / 安全研发；跟完 1 个真实项目；报告 ≥ 3 份</td></tr>
-<tr><td>2031</td><td>工作 1–2 年</td><td>独立负责渗透 / 应急项目；GitHub 工具 ≥ 1 个（100+ star）；CVE 累计 ≥ 3；CISSP 或 OSEP 之一</td></tr>
+<tr><td>2028</td><td>大二</td><td>蓝队加重：作品集 1.0（IR 报告 + 检测规则 + 双端 writeup）；eJPT 已在 2027 考；eCPPT / PNPT 1 张；暑期实习投递；CTF 2–3 场</td></tr>
+<tr><td>2029</td><td>大三</td><td>蓝队为主：安全实习（蓝队 / SOC / 检测）；检测工程 + 威胁狩猎；CVE ≥ 1；CTF 团队赛前 10；OSCP 应试（用实习工资考，备选）</td></tr>
+<tr><td>2030</td><td>大四 → 毕业</td><td>入职蓝队安全工程师 / 安全运营 / 检测工程（或 AI 安全）；跟完 1 个真实项目；报告 ≥ 3 份</td></tr>
+<tr><td>2031</td><td>工作 1–2 年</td><td>独立负责蓝队项目（检测 / IR / 威胁狩猎）；GitHub 工具 ≥ 1 个（100+ star）；CVE 累计 ≥ 3；CISSP 或 CDSA / OSEP 之一</td></tr>
 </tbody></table>
 
 <h3>10 年计划：2032 → 2036</h3>
 <table class="bp">
 <thead><tr><th>阶段</th><th>年</th><th>目标（硬指标）</th></tr></thead>
 <tbody>
-<tr><td>专家期</td><td>2032–2033</td><td>红队 Lead / 检测架构 / 安全研发主程；带 3–5 人；CVE 累计 ≥ 10；安全会议分享 1 次</td></tr>
+<tr><td>专家期</td><td>2032–2033</td><td>蓝队 Lead（检测 / IR / 威胁狩猎）/ 检测架构 / 安全研发主程；带 3–5 人；CVE 累计 ≥ 10；安全会议分享 1 次</td></tr>
 <tr><td>影响期</td><td>2034–2036</td><td>维护行业在用的开源项目（≥ 1 千 star）；或带 10 人团队；或做安全产品 / 咨询；CVE 累计 ≥ 20</td></tr>
 </tbody></table>
 <div class="card">
@@ -99,6 +110,7 @@ table.bp th{background:#f1f5f9}
 <div class="card">
 <ul>
 <li><b>现在 → 2028（¥2000 以内）</b>：免费先用 PortSwigger / VulnHub / TryHackMe 免费房 / picoCTF / HTB 免费机；eJPT（2027-09~10 考，带实操、1–2 千内），PT1 备选；2027-11 软考中级（大二上）。</li>
+<li><b>蓝队证书（2028 起，视预算）</b>：CDSA（HTB 检测方向，实操）、BTL1（Blue Team Level 1）；没预算先用免费靶场 + 自写规则替代。</li>
 <li><b>赚钱以后再考贵的</b>：OSCP（2029–2030，用实习工资）、CRTO、OSWE（2030 后）、CISSP（2031 年后，需 5 年经验）。</li>
 <li><b>平台</b>：先用免费，后面有钱换 HTB / TryHackMe 付费（约 ¥100–200/月）。</li>
 <li><b>比赛</b>：看时间，选几个知名度高的个人赛（CTFtime 线上）和团队赛（校队 / 护网）；不硬排。</li>
