@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 情报站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#1a1a1a;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:26px;margin:0 0 6px}
+.lead{color:#555;font-size:13.5px;margin:6px 0 12px}
+.bar{height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:#1d4ed8;transition:width .3s}
+.stat{font-size:13px;color:#555;margin-bottom:10px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;margin:10px 0}
+.card.now{border-color:#1d4ed8;background:#f8fbff}
+h2{font-size:18px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #1d4ed8}
+a{color:#1d4ed8;text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#eef2ff;color:#1d4ed8;margin-right:6px}
+.kw{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:#f1f5f9;color:#475569;margin:2px 4px 2px 0}
+.small{font-size:12.5px;color:#6b7280}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{border:1px solid #d1d5db;background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font-size:13.5px}
+.tabs button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.note{background:#eef2ff;border-left:3px solid #1d4ed8;padding:8px 12px;border-radius:6px;font-size:13.5px;margin:10px 0}
+.warn{background:#fef2f2;border-left:3px solid #dc2626;padding:8px 12px;border-radius:6px;font-size:13.5px;margin:10px 0}
+.search{border:1px solid #d1d5db;border-radius:8px;padding:6px 10px;font-size:13.5px;width:100%;margin:6px 0 8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.btns button{border:1px solid #1d4ed8;background:#fff;color:#1d4ed8;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btns button:hover{background:#1d4ed8;color:#fff}
+.datehead{font-size:14px;font-weight:700;color:#1e3a8a;margin:18px 0 4px;padding-left:8px;border-left:4px solid #1d4ed8}
+.news .title{font-size:16px;font-weight:700;line-height:1.4}
+.news .title a{color:#111}
+.news .meta{font-size:12.5px;color:#6b7280;margin:2px 0 6px}
+.news .sum{font-size:14px;color:#333}
+.news .impact{font-size:13px;background:#f0f7ff;border-left:3px solid #1d4ed8;padding:4px 8px;border-radius:4px;margin:6px 0}
+.stars{color:#f59e0b;font-size:13px;letter-spacing:1px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:13px}
+.wk{border:1px solid #e5e7eb;border-radius:10px;background:#fff;padding:10px 12px;margin:8px 0}
+.wk b{color:#1e3a8a}
+.wk ul{margin:4px 0 0 18px;padding:0;font-size:13px}
+@media print{.wrap{padding:0}.tabs,.search,.btns,.chk,.bar,.no-print{display:none!important}body{background:#fff}a{color:#000}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>AI 情报站</h1>
+<p class="lead">每天 09:00 更新：来源是官方博客（OpenAI / Anthropic / Google DeepMind 等）、中英文科技媒体（量子位 / IT之家 / 36氪 / 机器之心 / The Verge / TechCrunch / ARS）、Hacker News / GitHub Trending、国内安全社区（FreeBuf / 看雪 / 先知 / 奇安信）以及可靠自媒体。每条 = 标题 + 日期 + 来源 + 150 字摘要 + 分类 + 重要度 + 关键词 + 原文链接 + 「和你」。<a href="index.html">← 回学习总站</a></p>
+<div class="note"><b>怎么用：</b>每天先看上面 3 条，再看分类里你关心的（安全 / AI应用）；每条读完勾「已读」，周报自动按周汇总。<b>来源可信度：</b>官方 &gt; 知名媒体 &gt; 自媒体；自媒体内容已标注来源，自己判断。</div>
+<div id="todaybox"></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="stat" id="stat"></div>
+<div class="tabs" id="tabs"></div>
+<input class="search" id="search" placeholder="搜关键词：360 / 密码学 / Claude / 智能体 / 漏洞 …">
+<div class="btns no-print">
+  <button id="copybtn">一键复制全文</button>
+  <button id="mdbtn">导出 md 到电脑</button>
+  <button id="printbtn">打印成 PDF</button>
+</div>
+<div id="news"></div>
+<h2>每周汇总</h2>
+<div id="weekly"></div>
+<footer style="margin-top:30px;padding-top:14px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12.5px">
+AI 情报站 · 更新于 2026-12-30 · 数据在 ai-news-data.js · 勾选只存在这台电脑的浏览器里（localStorage）。
+</footer>
+</div>
+<script>window.AI_NEWS = {"updated": "2026-12-30", "cats": ["全部", "安全", "模型发布", "公司动态", "论文/技术", "AI应用"], "news": [{"id": "n20261229-360", "date": "2026-12-29", "cat": "安全", "title": "360 披露「银企直联系统遭 AI 攻击」事件", "source": "量子位", "url": "https://www.qbitai.com/2026/12/520070.html", "stars": 3, "summary": "一个 AI 攻击平台的一个任务涉及 700 多个企业域名，部分任务从开始侦察到完成出款通道验证只要约 12 小时。周鸿祎称攻击智能体具备从规划、找突破点、扫漏洞到实施攻击的全流程自主执行能力，人只需下一条指令。360 主推「以模治模、以智能体防御智能体」，并称未来攻击数量可能是过去几年的十倍以上。", "keywords": ["AI攻击", "智能体", "银企直联", "安全"], "impact": "安全线：攻击方已在自动驾驶，你的蓝队 / 检测 / 应急方向正往「智能体防御」走。"}, {"id": "n20261228-gemini", "date": "2026-12-28", "cat": "安全", "title": "谷歌给 Gemini 的数学能力上锁，划三条密码分析红线", "source": "量子位", "url": "https://www.qbitai.com/2026/12/519945.html", "stars": 3, "summary": "Google DeepMind 对 Gemini 4 Carbon、Neon 实施新限制：不能破解广泛使用的密码方案、不能削弱密码学依赖的计算困难性假设、不能以影响密码安全的方式缩小复杂性类差距。为防 AI 破解密码，限制甚至延伸到了部分理论数学研究。一个月内 Anthropic、OpenAI、谷歌三家都开始限制模型的数学研究能力。", "keywords": ["Gemini", "密码学", "AI安全", "数学"], "impact": "安全线：AI 对密码学的冲击已是现实议题，可以当个观察方向。"}, {"id": "n20261228-bsd", "date": "2026-12-28", "cat": "论文/技术", "title": "OpenAI 连发 8 篇数学论文，宣称完整证明 BSD 猜想", "source": "量子位", "url": "https://www.qbitai.com/2026/12/519877.html", "stars": 2, "summary": "OpenAI 在 GitHub 放出 8 篇数学论文，共 2478 页、近 430 万行形式化证明代码，构建了一套新理论「综合算术上同调」。距上次宣布攻克核心部分不到 10 天。注意这是 OpenAI 自己的宣称，数学界尚未验证。", "keywords": ["OpenAI", "BSD猜想", "数学", "形式化证明"], "impact": "英语 / 科研：原始论文都在英文世界，正好顺带练读英文技术长文。"}, {"id": "n20261221-opus", "date": "2026-12-21", "cat": "模型发布", "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6", "source": "Anthropic", "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6", "stars": 2, "summary": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：Opus 5.6 面向复杂编码与 3D 设计，Sonnet 5.6 面向日常报告、评审和 bug 修复。两个型号一高一低，分别覆盖重任务和高频日常任务。", "keywords": ["Claude", "Anthropic", "模型发布"], "impact": "AI 应用 / FDE：选型跟着版本走，别把项目押死在一个模型上。"}, {"id": "n20261221-limit", "date": "2026-12-21", "cat": "公司动态", "title": "Anthropic 给「AI 自我改进」设限：限速试点 + 预训练研究设限", "source": "Anthropic", "url": "https://www.anthropic.com/news/piloting-a-speed-limit", "stars": 2, "summary": "Anthropic 12-21 公布试点：把一个新前沿模型从能力研究中暂扣 14 天做观察。12-18 又宣布对下一代 Opus 的预训练研究设限、放慢 Claude 在 LLM 研发上的提升速度，由 Responsible Scaling Officer Sam McCandlish 负责。", "keywords": ["Anthropic", "AI安全", "监管"], "impact": "安全线：前沿公司开始自我限速，安全治理类岗位需求会增加。"}, {"id": "n20261217-conj", "date": "2026-12-17", "cat": "公司动态", "title": "Anthropic 推出 Claude Conjectures：与 AI 一起发现的生物学想法目录", "source": "Anthropic", "url": "https://www.anthropic.com/conjectures", "stars": 1, "summary": "Anthropic 推出 Claude Conjectures，把与 Claude 一起找到的生物学研究想法公开成目录，并为科学家提供最高 1 亿美元的研究资助。这是把模型用于科学假设生成的一次公开尝试。", "keywords": ["Anthropic", "Claude", "AI for Science"], "impact": "偏观察：AI 进实验室这条线会持续有新闻。"}, {"id": "n20261223-cyber", "date": "2026-12-23", "cat": "安全", "title": "OpenAI 推出 GPT-6.2 Cyber：专做漏洞研究与二进制逆向", "source": "OpenAI", "url": "https://openai.com/index/introducing-gpt-6-2-cyber/", "stars": 3, "summary": "OpenAI 推出面向网络安全的新模型 GPT-6.2 Cyber，主打漏洞研究和二进制逆向，通过 Daybreak Red 项目早期访问。这是主流模型厂商第一次明确推「攻防专用」模型。", "keywords": ["OpenAI", "GPT-6.2 Cyber", "漏洞研究", "二进制"], "impact": "安全线：攻防专用模型出现，学会用它做检测 / 逆向，但绝不碰未授权目标。"}, {"id": "n20261229-codex", "date": "2026-12-29", "cat": "AI应用", "title": "OpenAI Codex 上 iPhone：手机上开发、预览、修改 App", "source": "量子位", "url": "https://www.qbitai.com/2026/12/520014.html", "stars": 1, "summary": "OpenAI 把 Codex 搬上 iPhone，可以在手机上开发、实时预览并修改 iPhone 应用。同一天，OpenAI 初代机器人负责人 Peter Welinder 说端到端学习做了十年，不如让大模型替人写代码。", "keywords": ["Codex", "OpenAI", "移动开发"], "impact": "项目线：以后做 App 原型门槛更低，但把需求说清楚才是你的价值。"}, {"id": "n20261228-bunny", "date": "2026-12-28", "cat": "AI应用", "title": "MiniMax 公开 AI 管家 Bunny 架构：一个窗口同时推 20 项任务", "source": "量子位", "url": "https://www.qbitai.com/2026/12/519897.html", "stars": 1, "summary": "MiniMax 公开 AI 管家 Bunny 的架构：一个可持续数月的主对话窗口，最多同时推进 20 项独立任务。它把「一个助手」做成了长周期、多任务的常驻管家。", "keywords": ["MiniMax", "Agent", "智能体"], "impact": "项目线：做 Agent 应用时可以借鉴「长会话 + 多任务」的架构思路。"}]};</script>
+<script>
+(function () {
+  var P = window.AI_NEWS;
+  var KEY = 'ainews-read-v1';
+  var news = P.news.slice();
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  var cur = '全部';
+  var q = '';
+  var tabs = document.getElementById('tabs');
+  var box = document.getElementById('news');
+  var stat = document.getElementById('stat');
+  var prog = document.getElementById('prog');
+  var todayBox = document.getElementById('todaybox');
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function stars(n) { var s = ''; for (var i = 0; i < 3; i++) s += i < n ? '★' : '☆'; return s; }
+  function byDateDesc(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }
+  news.sort(byDateDesc);
+  function cardHtml(n) {
+    var h = '';
+    h += '<div class="card news" id="n-' + n.id + '">';
+    h += '<div class="title"><a target="_blank" rel="noopener" href="' + n.url + '">' + esc(n.title) + '</a></div>';
+    h += '<div class="meta"><span class="tag">' + esc(n.cat) + '</span><span class="stars">' + stars(n.stars) + '</span> · ' + esc(n.date) + ' · 来源：' + esc(n.source) + ' · <a target="_blank" rel="noopener" href="' + n.url + '">原文 ↗</a></div>';
+    h += '<div class="sum">' + esc(n.summary) + '</div>';
+    h += '<div class="impact">和你：' + esc(n.impact) + '</div>';
+    h += '<div>' + (n.keywords || []).map(function (k) { return '<span class="kw">' + esc(k) + '</span>'; }).join('') + '</div>';
+    h += '<label class="chk" style="margin-top:6px"><input type="checkbox" data-k="' + n.id + '"' + (st[n.id] ? ' checked' : '') + '><span>已读</span></label>';
+    h += '</div>';
+    return h;
+  }
+  function render() {
+    var list = news.filter(function (n) {
+      if (cur !== '全部' && n.cat !== cur) return false;
+      if (q) {
+        var t = (n.title + n.summary + n.impact + n.source + (n.keywords || []).join(' ') + n.cat).toLowerCase();
+        if (t.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    var h = '';
+    var lastDate = '';
+    list.forEach(function (n) {
+      if (n.date !== lastDate) { h += '<div class="datehead">' + esc(n.date) + '</div>'; lastDate = n.date; }
+      h += cardHtml(n);
+    });
+    box.innerHTML = list.length ? h : '<div class="card">没有匹配的新闻。</div>';
+    stat.textContent = '已读 ' + Object.keys(st).length + ' / ' + news.length + ' 条 · 当前显示 ' + list.length + ' 条';
+    prog.style.width = (news.length ? (Object.keys(st).length / news.length * 100) : 0) + '%';
+    box.querySelectorAll('input[data-k]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var k = cb.getAttribute('data-k');
+        if (cb.checked) st[k] = 1; else delete st[k];
+        save();
+        stat.textContent = '已读 ' + Object.keys(st).length + ' / ' + news.length + ' 条 · 当前显示 ' + list.length + ' 条';
+        prog.style.width = (news.length ? (Object.keys(st).length / news.length * 100) : 0) + '%';
+      });
+    });
+  }
+  var all = ['全部'].concat(P.cats.filter(function (x) { return x !== '全部'; }));
+  tabs.innerHTML = all.map(function (t) { return '<button data-t="' + t + '"' + (t === cur ? ' class="on"' : '') + '>' + t + '</button>'; }).join('');
+  tabs.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      cur = b.getAttribute('data-t');
+      tabs.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      render();
+    });
+  });
+  var si = document.getElementById('search');
+  si.addEventListener('input', function () { q = si.value.trim().toLowerCase(); render(); });
+
+  // 今日 / 最新 3 条
+  (function () {
+    var d = new Date();
+    var ymd = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var today = news.filter(function (n) { return n.date === ymd; });
+    var picks = today.length ? today : news.slice(0, 3);
+    var label = today.length ? ('今天 ' + ymd + ' · ' + picks.length + ' 条') : ('最新 3 条（截至 ' + P.updated + '）');
+    var h = '<div class="card now"><b>AI 情报站 · ' + esc(label) + '</b>';
+    picks.forEach(function (n) {
+      h += '<div style="margin-top:6px"><span class="tag">' + esc(n.cat) + '</span><a href="#n-' + n.id + '">' + esc(n.title) + '</a> <span class="small">' + esc(n.date) + ' · ' + esc(n.source) + '</span></div>';
+    });
+    h += '<div class="small" style="margin-top:4px">每天 09:00 自动更新；先看 3 条，剩下的按分类挑。</div></div>';
+    todayBox.innerHTML = h;
+  })();
+
+  // 每周汇总（自动按周分组）
+  (function () {
+    var weeks = {};
+    news.forEach(function (n) {
+      var dt = new Date(n.date + 'T00:00:00');
+      var dow = (dt.getDay() + 6) % 7;              // 0=周一
+      var mon = new Date(dt.getTime() - dow * 86400000);
+      var sun = new Date(mon.getTime() + 6 * 86400000);
+      function f(x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
+      var wk = f(mon) + ' ~ ' + f(sun);
+      (weeks[wk] = weeks[wk] || []).push(n);
+    });
+    var keys = Object.keys(weeks).sort().reverse();
+    var wb = document.getElementById('weekly');
+    var wh = '';
+    keys.forEach(function (k) {
+      var arr = weeks[k];
+      var cnt = {};
+      arr.forEach(function (n) { cnt[n.cat] = (cnt[n.cat] || 0) + 1; });
+      var cs = Object.keys(cnt).map(function (c) { return c + ' ' + cnt[c]; }).join(' · ');
+      wh += '<div class="wk"><b>' + k + '</b> · 本周 ' + arr.length + ' 条（' + cs + '）<ul>';
+      arr.forEach(function (n) { wh += '<li><a href="#n-' + n.id + '">' + esc(n.title) + '</a> <span class="small">' + esc(n.date) + ' · ' + esc(n.source) + '</span></li>'; });
+      wh += '</ul></div>';
+    });
+    wb.innerHTML = wh || '<div class="card">还没有新闻。</div>';
+  })();
+
+  // 一键复制全文 / 导出 md / 打印
+  function plain(md) {
+    var lines = [];
+    news.forEach(function (n) {
+      if (md) {
+        lines.push('## ' + n.title);
+        lines.push('-' + n.date + ' · ' + n.source + ' · ' + n.cat + ' · ' + stars(n.stars) + ' · ' + n.url);
+        lines.push('');
+        lines.push(n.summary);
+        lines.push('');
+        lines.push('**和你：**' + n.impact);
+        lines.push('');
+      } else {
+        lines.push('【' + n.date + '】' + n.title + '（' + n.source + ' · ' + n.cat + '）');
+        lines.push(n.summary);
+        lines.push('和你：' + n.impact);
+        lines.push('原文：' + n.url);
+        lines.push('');
+      }
+    });
+    return lines.join('\n');
+  }
+  var cp = document.getElementById('copybtn');
+  cp.addEventListener('click', function () {
+    var t = 'AI 情报站 · 更新于 ' + P.updated + '\n\n' + plain(false);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { cp.textContent = '已复制 ✓'; setTimeout(function () { cp.textContent = '一键复制全文'; }, 1500); }).catch(function () { fallback(t); });
+    } else fallback(t);
+    function fallback(x) { var ta = document.createElement('textarea'); ta.value = x; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); cp.textContent = '已复制 ✓'; } catch (e) {} document.body.removeChild(ta); }
+  });
+  document.getElementById('mdbtn').addEventListener('click', function () {
+    var md = '# AI 情报站\n\n更新于 ' + P.updated + '\n\n' + plain(true);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
+    a.download = 'AI情报站-' + P.updated + '.md';
+    a.click();
+  });
+  document.getElementById('printbtn').addEventListener('click', function () { window.print(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
